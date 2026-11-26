@@ -1,0 +1,56 @@
+[
+  {
+    "_id": "6af9463c9ba00999de7956ea",
+    "siteNameGujarati": "ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત",
+    "siteNameEnglish": "Zalavadi Sai Suthar Charitable Trust Surat",
+    "sloganGujarati": "સંગઠન એ જ શક્તિ - શિક્ષણ, સંસ્કાર અને સમૃદ્ધિનું સંગમ",
+    "sloganEnglish": "Unity is Strength - Zalavadi Sai Suthar Charitable Trust Surat",
+    "registrationNumber": "GUJ/SND/F-19421/2004",
+    "historyGujarati": "ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની સ્થાપના ઝાલાવાડ તથા સમગ્ર ગુજરાત અને દેશ-વિદેશમાં વસતા સર્વ સાઈ સુથાર જ્ઞાતિ બાંધવોને એક તાંતણે બાંધવા, યુવા પેઢીને શિક્ષણ અને કારકિર્દીમાં સહાયરૂપ બનવા, સંસ્કારોનું જતન કરવા અને સામાજિક કલ્યાણ સુદ્રઢ કરવાના પવિત્ર ઉદ્દેશ્યથી કરવામાં આવી છે.",
+    "historyEnglish": "Zalavadi Sai Suthar Charitable Trust Surat was established to unite community members, empower our youth through education and professional advancement, preserve cultural heritage, and foster harmony and mutual support.",
+    "missionGujarati": "ઝાલાવાડી સાઈ સુથાર જ્ઞાતિના દરેક પરિવાર સુધી શિક્ષણ, સ્વાસ્થ્ય અને સામાજિક કલ્યાણની યોજનાઓ પહોંચાડવી તથા આધુનિક ડિજિટલ ટેકનોલોજીના માધ્યમથી સમાજને ગતિશીલ બનાવવો.",
+    "missionEnglish": "To deliver educational support, healthcare assistance, and community welfare programs to every family, creating an interconnected modern platform.",
+    "visionGujarati": "એક આદર્શ, સુશિક્ષિત, સંસ્કારી અને આત્મનિર્ભર ઝાલાવાડી સાઈ સુથાર સમાજનું નિર્માણ કરવું.",
+    "visionEnglish": "To build an exemplary, educated, culturally grounded, and self-reliant global Zalawadi Sahi Suthar community.",
+    "rulesGujarati": [
+      "સમાજના તમામ સભ્યોએ એકબીજા પ્રત્યે ભાઈચારો અને આદર જાળવવો.",
+      "સમાજની વાર્ષિક સાધારણ સભામાં શક્ય તેટલી હાજરી આપવી.",
+      "સમાજ ભવન અને મિલકતનું જતન કરવું અને ટ્રસ્ટના નિયમોનું પાલન કરવું.",
+      "વિદ્યાર્થીઓને પ્રોત્સાહન આપવું અને જરૂરિયાતમંદ પરિવારોને મદદ કરવી."
+    ],
+    "rulesEnglish": [
+      "Maintain brotherhood, harmony, and mutual respect within the community.",
+      "Actively participate in the Annual General Meetings and community initiatives.",
+      "Preserve community infrastructure and strictly abide by trust guidelines.",
+      "Encourage student education and support underprivileged families."
+    ],
+    "addressGujarati": "ઝાલાવાડી સાઈ સુથાર સમાજ ભવન, સુરત, ગુજરાત",
+    "addressEnglish": "Zalavadi Sai Suthar Samaj Bhavan, Surat, Gujarat, India",
+    "phone": "+91 98250 12345",
+    "email": "contact@zalawadisuthartrust.org",
+    "emergencyHelpline": "+91 98250 12345 (૨૪x૭ રક્તદાન & મેડિકલ હેલ્પલાઇન)",
+    "bankDetails": {
+      "accountName": "ZALAVADI SAI SUTHAR CHARITABLE TRUST SURAT",
+      "accountNumber": "50200084729184",
+      "bankName": "State Bank of India",
+      "ifscCode": "SBIN0001234",
+      "branch": "Main Branch, Gujarat",
+      "upiId": "zalawadisuthartrust@sbi",
+      "qrCodeImage": "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=zalawadisuthartrust@sbi&pn=ZalawadiSutharTrust"
+    },
+    "socialLinks": {
+      "facebook": "https://facebook.com/zalawadisuthar",
+      "youtube": "https://youtube.com/zalawadisuthar",
+      "whatsapp": "https://chat.whatsapp.com/sample",
+      "instagram": "https://instagram.com/zalawadisuthar"
+    },
+    "announcementBanner": {
+      "enabled": true,
+      "textGujarati": "📢 મહત્વપૂર્ણ જાહેરાત: ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત - વાર્ષિક સ્નેહ મિલન અને તેજસ્વી વિદ્યાર્થી સન્માન સમારોહ!",
+      "textEnglish": "📢 Announcement: Zalavadi Sai Suthar Charitable Trust Surat - Annual Gathering & Student Felicitation!",
+      "link": "/events"
+    },
+    "createdAt": "2026-11-15T05:42:20.688Z",
+    "updatedAt": "2026-11-18T15:52:04.746Z"
+  }
+]

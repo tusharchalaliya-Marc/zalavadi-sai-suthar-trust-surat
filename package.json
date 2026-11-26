@@ -1,0 +1,24 @@
+{
+  "name": "gujarati-samaj-portal",
+  "version": "1.0.0",
+  "description": "Complete Gujarati Samaj Community Management Website & Portal (સમાજ પોર્ટલ)",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && npm start",
+    "build:frontend": "cd frontend && npm run build",
+    "seed": "cd backend && npm run seed",
+    "sync-to-mongo": "cd backend && npm run sync-to-mongo"
+  },
+  "keywords": [
+    "gujarati-samaj",
+    "samaj-management",
+    "community-portal",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "ISC"
+}

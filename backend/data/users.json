@@ -1,0 +1,11 @@
+[
+  {
+    "_id": "6b01a8faf766694b8c00ab4d",
+    "email": "tusharchalaliya@gmail.com",
+    "password": "$2a$10$0T9PYdATQQMdlQp.VXS5T.qLV1qw8hf0hJHRYN3N9Gxv67Hl39w42",
+    "role": "super_admin",
+    "status": "approved",
+    "createdAt": "2026-11-21T14:21:46.666Z",
+    "updatedAt": "2026-11-25T09:08:38.443Z"
+  }
+]
