@@ -142,41 +142,7 @@ Open your browser and navigate to:
 
 ---
 
-## 🔑 Pre-Configured Demo Credentials & Dual Logins
 
-The application features **two distinct login portals**:
-
-### 1. સભ્ય પ્રવેશ (Member Login Portal)
-Accessible at: **http://localhost:5173/login** (or `/member/login`)
-Members can sign in using **any** of the 3 identifiers:
-- **Member Code** (e.g. `SMJ-2026-0001`)
-- **Registered Mobile Number** (e.g. `9825012345`)
-- **Email Address** (e.g. `rajesh.patel@gmail.com`)
-
-| Member Name | Member Code | Mobile | Email | Password |
-|---|---|---|---|---|
-| **રાજેશભાઈ પટેલ** | `SMJ-2026-0001` | `9825012345` | `rajesh.patel@gmail.com` | `Member@123` |
-| **કેતનભાઈ મહેતા** | `SMJ-2026-0002` | `9825098765` | `ketan.mehta@gmail.com` | `Member@123` |
-| **પ્રિયાબેન શાહ** | `SMJ-2026-0003` | `9825123456` | `priya.shah@gmail.com` | `Member@123` |
-
-*Redirects to:* `/dashboard` (Member Dashboard with Digital ID Card, Family View, Profile Settings)
-
----
-
-### 2. સંચાલક પ્રવેશ (Administrative Login Portal)
-Accessible at: **http://localhost:5173/admin/login** (or top navbar **"વહીવટી પોર્ટલ (Admin Portal)"** button)
-Protected by strict role checking. If a regular member attempts to log in here, access is denied.
-
-| Role | Officer Name | Email / Username | Password |
-|---|---|---|---|
-| **Super Admin (મુખ્ય સંચાલક)** | મનસુખભાઈ પટેલ | `admin@samastgujarati.org` | `Admin@123` |
-| **Society Admin (મહામંત્રી)** | કિરીટભાઈ દેસાઈ | `secretary@samastgujarati.org` | `Admin@123` |
-
-*Redirects to:* `/admin` (Admin Dashboard with all 12 management modules)
-
-> *Tip: On both login pages, convenient 1-click demo buttons automatically populate the credentials for instant testing!*
-
----
 
 ## 💾 Database Architecture: JSON Files & 1-Click MongoDB Migration
 
