@@ -325,31 +325,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. President's Welcome Message & Samaj Mission */}
+      {/* 3. Samaj Welcome Message & Mission */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-br from-white to-amber-50/50 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 text-center">
-              <div className="relative inline-block">
-                <img
-                  src="/pictures/samaj-08.jpeg"
-                  alt="President"
-                  className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl object-cover shadow-elevated border-4 border-gold-400 mx-auto"
-                />
-                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-navy-900 text-gold-400 text-xs font-bold px-3 py-1 rounded-full border border-gold-400 shadow-sm shrink-0 whitespace-nowrap">
-                  {isGujarati ? 'શ્રી કાંતિભાઈ ડી. પટેલ' : 'Shri Kantibhai D. Patel'}
-                </span>
-              </div>
-              <p className="mt-5 text-xs text-slate-500 font-semibold uppercase tracking-wider">
-                {isGujarati ? 'પ્રમુખશ્રી - કારોબારી સમિતિ' : 'President - Executive Committee'}
-              </p>
+          <div className="space-y-4 text-slate-700 max-w-4xl mx-auto">
+            <div className="flex items-center gap-2 text-xs font-bold text-gold-600 uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{isGujarati ? 'સમાજ પરિચય અને સંદેશ' : 'Community Message & Vision'}</span>
             </div>
-
-            <div className="lg:col-span-8 space-y-4 text-slate-700">
-              <div className="flex items-center gap-2 text-xs font-bold text-gold-600 uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" />
-                <span>{t('presidentsMessage')}</span>
-              </div>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
                 {isGujarati
@@ -380,7 +363,6 @@ export default function Home() {
                   <ChevronRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
           </div>
         </div>
       </section>
