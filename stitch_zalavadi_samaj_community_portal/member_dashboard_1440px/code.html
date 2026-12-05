@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard — Zalavadi Sai Suthar Charitable Trust Surat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'burgundy': '#360C1F',
+        'on-burgundy': '#FFFFFF',
+        'maroon': '#4A152D',
+        'on-maroon': '#FFFFFF',
+        'sand': '#DDC3A5',
+        'on-sand': '#271906',
+        'sand-tint': '#F7EFE6',
+        'on-sand-tint': '#360C1F',
+        'primary': '#360C1F',
+        'on-primary': '#FFFFFF',
+        'secondary': '#4A152D',
+        'on-secondary': '#FFFFFF',
+        'background': '#FBF9F6',
+        'on-background': '#2B2024',
+        'surface': '#FFFFFF',
+        'on-surface': '#2B2024',
+        'surface-container': '#F5EFE8',
+        'on-surface-container': '#2B2024',
+        'on-surface-muted': '#504348',
+        'outline': '#DDC3A5',
+        'outline-subtle': '#E6DDD2',
+        'success': '#1B6B43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#0F452A',
+        'warning': '#8F4F0C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF3E7',
+        'on-warning-container': '#5C3508',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'besnu-surface': '#F5F2EE',
+        'on-besnu-surface': '#2B2024',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif"', 'sans-serif'],
+        'headline': ['"Noto Serif"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['19px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Gujarati:wght@400;500;600;700&amp;family=Noto+Serif:wght@600;700&amp;family=Noto+Serif+Gujarati:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>html, body { background-color: #FBF9F6; color: #2B2024; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- GLOBAL HEADER -->
+  <header class="bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#home" class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded bg-primary text-sand flex items-center justify-center border border-outline font-headline text-headline-md">ॐ</div>
+        <div>
+          <div class="font-headline text-title-lg text-primary">Zalavadi Sai Suthar Charitable Trust Surat</div>
+          <div class="font-label text-label-sm text-secondary">Member Dashboard</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-primary">Maheshbhai H. Gohil</span>
+        <button type="button" class="min-h-[48px] px-gutter-md rounded border border-outline text-error font-label text-label-md">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-sm">
+    <div class="max-w-[1280px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- WELCOME BANNER -->
+      <section class="bg-primary text-on-primary border border-outline rounded p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjLkoD5JXFq2yG1WdBwoPinYCTeavlZIDjALcy8kMOs-Iq-2e9gHB2k251YKHAh9XignZjtSS2Kma4p-yshnAgP0qbDwhbjRKCB6C788b-_PqurnZ4cFUkxU6oDr62adHsRWt77__zoqUVMf-Y2kL08_VWLNvfQKg_FSG67Vu1i-kT9x__Loaoe-yySPO2EHM4Xt-3D2-Zd24xvwD0HMEFKdW81rNT3ypc5Ipb8wskLybuMEbhEHfVR4jJaO07" alt="Maheshbhai H. Gohil" class="w-20 h-20 rounded-full object-cover border-2 border-sand shrink-0">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-display text-headline-lg text-on-primary">Maheshbhai Haribhai Gohil</h1>
+              <span class="px-gutter-md py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Approved</span>
+              <span class="px-gutter-md py-0.5 rounded-full bg-sand text-on-sand font-label text-label-sm">Family Head</span>
+            </div>
+            <p class="font-body text-body-md text-on-primary/85">mahesh.gohil@email.com • Family Code: ZSS-FAM-104 • Native: Wadhwan</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" onclick="switchDashTab(&#39;idcard&#39;)" class="min-h-[48px] px-gutter-lg rounded bg-sand text-on-sand font-label text-label-md inline-flex items-center gap-1"><i data-lucide="id-card" class="w-5 h-5"></i><span>Digital ID</span></button>
+          <button type="button" onclick="switchDashTab(&#39;family&#39;)" class="min-h-[48px] px-gutter-lg rounded bg-secondary text-on-secondary border border-outline/40 font-label text-label-md inline-flex items-center gap-1"><i data-lucide="users" class="w-5 h-5"></i><span>Manage Family</span></button>
+        </div>
+      </section>
+
+      <!-- DASHBOARD TABS -->
+      <div class="flex flex-wrap gap-gutter-xs border-b border-outline pb-gutter-sm">
+        <button type="button" onclick="switchDashTab(&#39;profile&#39;)" id="dt-profile" class="min-h-[48px] px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md">Edit Profile</button>
+        <button type="button" onclick="switchDashTab(&#39;family&#39;)" id="dt-family" class="min-h-[48px] px-gutter-lg rounded bg-surface border border-outline font-label text-label-md">My Family (Head)</button>
+        <button type="button" onclick="switchDashTab(&#39;idcard&#39;)" id="dt-idcard" class="min-h-[48px] px-gutter-lg rounded bg-surface border border-outline font-label text-label-md">Digital ID Card</button>
+        <button type="button" onclick="switchDashTab(&#39;privacy&#39;)" id="dt-privacy" class="min-h-[48px] px-gutter-lg rounded bg-surface border border-outline font-label text-label-md">Privacy Toggles</button>
+        <button type="button" onclick="switchDashTab(&#39;password&#39;)" id="dt-password" class="min-h-[48px] px-gutter-lg rounded bg-surface border border-outline font-label text-label-md">Change Password</button>
+      </div>
+
+      <!-- TAB 1: EDIT PROFILE -->
+      <section id="dp-profile" class="bg-surface border border-outline rounded p-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="md:col-span-2 flex items-center gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjLkoD5JXFq2yG1WdBwoPinYCTeavlZIDjALcy8kMOs-Iq-2e9gHB2k251YKHAh9XignZjtSS2Kma4p-yshnAgP0qbDwhbjRKCB6C788b-_PqurnZ4cFUkxU6oDr62adHsRWt77__zoqUVMf-Y2kL08_VWLNvfQKg_FSG67Vu1i-kT9x__Loaoe-yySPO2EHM4Xt-3D2-Zd24xvwD0HMEFKdW81rNT3ypc5Ipb8wskLybuMEbhEHfVR4jJaO07" alt="Profile Photo" class="w-16 h-16 rounded-full object-cover border border-outline">
+          <label class="min-h-[48px] px-gutter-lg rounded border border-secondary text-secondary font-label text-label-md inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i><span>Upload New Photo</span><input type="file" class="hidden">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Full Name (English)</span><input type="text" value="Maheshbhai Haribhai Gohil" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Full Name (Gujarati)</span><input type="text" value="મહેશભાઈ હરિભાઈ ગોહિલ" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Occupation</span><input type="text" value="Furniture &amp; Interior Craft" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Blood Group</span><input type="text" value="O+" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></label>
+        <div class="md:col-span-2 pt-gutter-sm">
+          <button type="button" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg">Save Profile Changes</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: MY FAMILY (HEAD ONLY) -->
+      <section id="dp-family" class="hidden bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary">My Family Roots &amp; Members</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Native: Wadhwan • Kuldevi: Shri Chamunda Mataji</p>
+          </div>
+          <button type="button" class="min-h-[48px] px-gutter-lg rounded bg-secondary text-on-secondary font-label text-label-md inline-flex items-center gap-1"><i data-lucide="user-plus" class="w-4 h-4"></i><span>Add Family Member</span></button>
+        </div>
+        <div class="divide-y divide-outline-subtle border border-outline-subtle rounded">
+          <div class="p-gutter-md flex items-center justify-between"><div><strong>Meenaben M. Gohil</strong> <span class="text-on-surface-muted">(Spouse)</span></div><button type="button" class="min-h-[48px] px-gutter-md text-error font-label text-label-md">Remove</button></div>
+          <div class="p-gutter-md flex items-center justify-between"><div><strong>Aarav M. Gohil</strong> <span class="text-on-surface-muted">(Son • B.Tech)</span></div><button type="button" class="min-h-[48px] px-gutter-md text-error font-label text-label-md">Remove</button></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DIGITAL ID CARD -->
+      <section id="dp-idcard" class="hidden flex flex-col items-center gap-gutter-lg">
+        <div class="w-full max-w-md bg-surface border-2 border-primary rounded overflow-hidden">
+          <div class="bg-primary text-on-primary p-gutter-md text-center">
+            <div class="font-headline text-title-md text-sand">Zalavadi Sai Suthar Charitable Trust Surat</div>
+            <div class="font-label text-label-sm">OFFICIAL DIGITAL MEMBER ID CARD</div>
+          </div>
+          <div class="p-gutter-lg flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjLkoD5JXFq2yG1WdBwoPinYCTeavlZIDjALcy8kMOs-Iq-2e9gHB2k251YKHAh9XignZjtSS2Kma4p-yshnAgP0qbDwhbjRKCB6C788b-_PqurnZ4cFUkxU6oDr62adHsRWt77__zoqUVMf-Y2kL08_VWLNvfQKg_FSG67Vu1i-kT9x__Loaoe-yySPO2EHM4Xt-3D2-Zd24xvwD0HMEFKdW81rNT3ypc5Ipb8wskLybuMEbhEHfVR4jJaO07" alt="Member Photo" class="w-24 h-24 rounded object-cover border border-outline shrink-0">
+            <div class="flex flex-col gap-1 font-label text-label-md">
+              <strong class="font-headline text-title-lg text-primary">Maheshbhai H. Gohil</strong>
+              <span class="text-secondary">ID: ZSS-MEM-2026-0104</span>
+              <span class="text-on-surface-muted">mahesh.gohil@email.com</span>
+              <span class="text-on-surface-muted">Wadhwan • Blood Group: O+</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="window.print()" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg inline-flex items-center gap-2"><i data-lucide="printer" class="w-5 h-5"></i><span>Print ID Card</span></button>
+      </section>
+
+      <!-- TAB 4: PRIVACY TOGGLES -->
+      <section id="dp-privacy" class="hidden bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-md max-w-xl">
+        <h2 class="font-headline text-headline-md text-primary">Directory Privacy Controls</h2>
+        <label class="flex items-center justify-between p-gutter-md rounded border border-outline-subtle cursor-pointer">
+          <span class="font-body text-body-md">Show Mobile Number to Approved Members</span>
+          <input type="checkbox" class="w-6 h-6 rounded text-secondary">
+        </label>
+        <label class="flex items-center justify-between p-gutter-md rounded border border-outline-subtle cursor-pointer">
+          <span class="font-body text-body-md">Show Full Residential Address</span>
+          <input type="checkbox" class="w-6 h-6 rounded text-secondary">
+        </label>
+        <label class="flex items-center justify-between p-gutter-md rounded border border-outline-subtle cursor-pointer">
+          <span class="font-body text-body-md">Show Email Address on Profile</span>
+          <input type="checkbox" checked class="w-6 h-6 rounded text-secondary">
+        </label>
+      </section>
+
+      <!-- TAB 5: CHANGE PASSWORD -->
+      <section id="dp-password" class="hidden bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-md max-w-xl">
+        <h2 class="font-headline text-headline-md text-primary">Change Account Password</h2>
+        <input type="password" placeholder="Current Password" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+        <input type="password" placeholder="New Password" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+        <input type="password" placeholder="Confirm New Password" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+        <button type="button" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg self-start">Update Password</button>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+    function switchDashTab(t) {
+      ['profile', 'family', 'idcard', 'privacy', 'password'].forEach(x => {
+        document.getElementById('dp-' + x).classList.toggle('hidden', x !== t);
+        document.getElementById('dt-' + x).className = x === t ? 'min-h-[48px] px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md' : 'min-h-[48px] px-gutter-lg rounded bg-surface border border-outline font-label text-label-md';
+      });
+    }
+  </script>
+
+
+</body></html>

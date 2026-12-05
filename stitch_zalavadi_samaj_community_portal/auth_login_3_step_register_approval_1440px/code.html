@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication — Login, 3-Step Register &amp; Approval</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'burgundy': '#360C1F',
+        'on-burgundy': '#FFFFFF',
+        'maroon': '#4A152D',
+        'on-maroon': '#FFFFFF',
+        'sand': '#DDC3A5',
+        'on-sand': '#271906',
+        'sand-tint': '#F7EFE6',
+        'on-sand-tint': '#360C1F',
+        'primary': '#360C1F',
+        'on-primary': '#FFFFFF',
+        'secondary': '#4A152D',
+        'on-secondary': '#FFFFFF',
+        'background': '#FBF9F6',
+        'on-background': '#2B2024',
+        'surface': '#FFFFFF',
+        'on-surface': '#2B2024',
+        'surface-container': '#F5EFE8',
+        'on-surface-container': '#2B2024',
+        'on-surface-muted': '#504348',
+        'outline': '#DDC3A5',
+        'outline-subtle': '#E6DDD2',
+        'success': '#1B6B43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#0F452A',
+        'warning': '#8F4F0C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDF3E7',
+        'on-warning-container': '#5C3508',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'besnu-surface': '#F5F2EE',
+        'on-besnu-surface': '#2B2024',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif"', 'sans-serif'],
+        'headline': ['"Noto Serif"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['19px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Gujarati:wght@400;500;600;700&amp;family=Noto+Serif:wght@600;700&amp;family=Noto+Serif+Gujarati:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { background-color: #FBF9F6; color: #2B2024; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Auth Header -->
+  <header class="bg-surface border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="#home" class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded bg-primary text-sand flex items-center justify-center border border-outline font-headline text-headline-md shrink-0">ॐ</div>
+        <div>
+          <div class="font-headline text-title-lg text-primary">Zalavadi Sai Suthar Charitable Trust Surat</div>
+          <div class="font-label text-label-sm text-secondary">Member &amp; Family Portal Authentication</div>
+        </div>
+      </a>
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" onclick="showAuthView(&#39;login&#39;)" id="nav-login" class="min-h-[48px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-md">Sign In</button>
+        <button type="button" onclick="showAuthView(&#39;register&#39;)" id="nav-register" class="min-h-[48px] px-gutter-md rounded bg-surface text-secondary border border-secondary font-label text-label-md">3-Step Register</button>
+        <button type="button" onclick="showAuthView(&#39;pending&#39;)" id="nav-pending" class="min-h-[48px] px-gutter-md rounded bg-sand-tint text-primary border border-outline font-label text-label-md">Approval Status</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section-lg px-gutter-xl">
+    <div class="max-w-[960px] mx-auto">
+
+      <!-- VIEW 1: LOGIN -->
+      <section id="view-login" class="max-w-[520px] mx-auto bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <h1 class="font-display text-headline-lg text-primary">Sign In to Samaj Portal</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Access your family directory, digital ID card, and member services.</p>
+        </div>
+
+        <!-- Member / Admin Toggle -->
+        <div class="grid grid-cols-2 gap-gutter-xs p-1 bg-surface-container rounded border border-outline-subtle">
+          <button type="button" onclick="setLoginRole(&#39;member&#39;)" id="role-member" class="min-h-[48px] rounded bg-primary text-on-primary font-label text-label-md">Member Login</button>
+          <button type="button" onclick="setLoginRole(&#39;admin&#39;)" id="role-admin" class="min-h-[48px] rounded text-on-surface font-label text-label-md">Admin Login</button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); showAuthView(&#39;pending&#39;);" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Email or Mobile Number</span>
+            <input type="text" placeholder="e.g. +91 98250 12345 or name@email.com" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <a href="#forgot" class="font-label text-label-sm text-secondary hover:text-primary">Forgot Password?</a>
+            </div>
+            <input type="password" placeholder="Enter your password" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <button type="submit" class="min-h-[48px] rounded bg-secondary text-on-secondary hover:bg-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+            <i data-lucide="log-in" aria-hidden="true" class="w-5 h-5"></i>
+            <span id="login-submit-label">Sign In as Member</span>
+          </button>
+        </form>
+
+        <div class="relative flex items-center justify-center">
+          <div class="border-t border-outline-subtle w-full"></div>
+          <span class="bg-surface px-gutter-md font-label text-label-sm text-on-surface-muted shrink-0">OR</span>
+          <div class="border-t border-outline-subtle w-full"></div>
+        </div>
+
+        <button type="button" class="min-h-[48px] rounded bg-surface text-on-surface border border-outline hover:border-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+          <i data-lucide="globe" aria-hidden="true" class="w-5 h-5 text-secondary"></i>
+          <span>Continue with Google</span>
+        </button>
+      </section>
+
+      <!-- VIEW 2: 3-STEP REGISTRATION -->
+      <section id="view-register" class="hidden bg-surface border border-outline rounded p-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div>
+            <h1 class="font-display text-headline-lg text-primary">New Member Registration</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Complete all 3 steps for committee verification.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="setRegStep(1)" id="step-btn-1" class="min-h-[48px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-md">1. Personal</button>
+            <button type="button" onclick="setRegStep(2)" id="step-btn-2" class="min-h-[48px] px-gutter-md rounded bg-surface-container text-on-surface font-label text-label-md">2. Roots &amp; Address</button>
+            <button type="button" onclick="setRegStep(3)" id="step-btn-3" class="min-h-[48px] px-gutter-md rounded bg-surface-container text-on-surface font-label text-label-md">3. Account</button>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="reg-step-1" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Full Name (English) *</span>
+            <input type="text" placeholder="First Father/Husband Surname" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Full Name (Gujarati) • પૂરું નામ *</span>
+            <input type="text" placeholder="ગુજરાતીમાં પૂરું નામ" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Relation with Family Head *</span>
+            <select class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+              <option>Self (Family Head)</option><option>Spouse</option><option>Son</option><option>Daughter</option><option>Father / Mother</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Gender *</span>
+            <select class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">DOB / Age (Optional)</span>
+            <input type="date" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Mosal / Piyar Surname *</span>
+            <input type="text" placeholder="e.g. Parmar, Rathod, Makwana" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Education</span>
+            <input type="text" placeholder="e.g. B.E. Civil, B.Com, Std 12" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Occupation</span>
+            <input type="text" placeholder="e.g. Furniture Business, Teacher" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Marital Status</span>
+            <select class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+              <option>Married</option><option>Unmarried</option><option>Widowed</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Blood Group</span>
+            <select class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+              <option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option><option>A-</option><option>B-</option><option>AB-</option>
+            </select>
+          </label>
+          <div class="md:col-span-2 flex justify-end pt-gutter-md">
+            <button type="button" onclick="setRegStep(2)" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg">Next: Native Roots &amp; Address</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="reg-step-2" class="hidden grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Native Village (વતન) *</span>
+            <input type="text" placeholder="e.g. Wadhwan, Limbdi, Dhrangadhra" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Kuldevi (કુળદેવી) *</span>
+            <input type="text" placeholder="e.g. Shri Chamunda Mataji" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Current City *</span>
+            <input type="text" value="Surat, Gujarat" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Family Address *</span>
+            <textarea id="family-addr" rows="2" placeholder="House/Flat No., Society, Area, Surat" class="p-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></textarea>
+          </label>
+          <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Personal Address</span>
+              <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary cursor-pointer">
+                <input type="checkbox" onchange="if(this.checked) document.getElementById(&#39;personal-addr&#39;).value = document.getElementById(&#39;family-addr&#39;).value;" class="w-5 h-5 rounded text-secondary">
+                <span>Same as Home</span>
+              </label>
+            </div>
+            <textarea id="personal-addr" rows="2" placeholder="Personal residence address if different" class="p-gutter-md rounded bg-background border border-on-surface-muted text-body-md"></textarea>
+          </div>
+          <div class="md:col-span-2 flex justify-between pt-gutter-md">
+            <button type="button" onclick="setRegStep(1)" class="min-h-[48px] px-gutter-lg rounded border border-secondary text-secondary font-label text-label-lg">Back</button>
+            <button type="button" onclick="setRegStep(3)" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg">Next: Account Setup</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="reg-step-3" class="hidden grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Mobile Number *</span>
+            <input type="tel" placeholder="+91 98250 00000" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Email (User ID) *</span>
+            <input type="email" placeholder="you@example.com" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Create Password *</span>
+            <input type="password" placeholder="Minimum 8 characters" class="min-h-[48px] px-gutter-md rounded bg-background border border-on-surface-muted text-body-md">
+          </label>
+          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md">
+            <button type="button" onclick="setRegStep(2)" class="min-h-[48px] px-gutter-lg rounded border border-secondary text-secondary font-label text-label-lg">Back</button>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" class="min-h-[48px] px-gutter-lg rounded border border-outline bg-surface text-on-surface font-label text-label-md inline-flex items-center gap-gutter-xs">
+                <i data-lucide="globe" class="w-5 h-5 text-secondary"></i><span>Google Sign-Up</span>
+              </button>
+              <button type="button" onclick="showAuthView(&#39;pending&#39;)" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg">Submit Registration</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PENDING ADMIN APPROVAL -->
+      <section id="view-pending" class="hidden max-w-[600px] mx-auto bg-surface border border-outline rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+        <div class="w-16 h-16 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+          <i data-lucide="clock" aria-hidden="true" class="w-8 h-8"></i>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="self-center px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending Admin Approval</span>
+          <h1 class="font-display text-headline-lg text-primary">Your Family Registration is Under Review</h1>
+          <p class="font-body text-body-md text-on-surface-muted">
+            Thank you for registering with Zalavadi Sai Suthar Charitable Trust Surat. Our committee verifies native village and family details within 24–48 hours. You will receive an SMS &amp; email once approved.
+          </p>
+        </div>
+        <div class="w-full bg-sand-tint border border-outline rounded p-gutter-md text-left font-label text-label-md text-on-surface flex flex-col gap-1">
+          <span>Application ID: <strong class="tabular-nums">ZSS-REG-2026-892</strong></span>
+          <span>Need urgent verification? Call Helpline: <strong class="tabular-nums">+91 98250 00108</strong></span>
+        </div>
+        <button type="button" onclick="showAuthView(&#39;login&#39;)" class="min-h-[48px] px-gutter-xl rounded bg-secondary text-on-secondary font-label text-label-lg">Return to Sign In</button>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+    function showAuthView(view) {
+      ['login', 'register', 'pending'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+      });
+      document.getElementById('view-' + view).classList.remove('hidden');
+    }
+    function setLoginRole(role) {
+      const m = document.getElementById('role-member');
+      const a = document.getElementById('role-admin');
+      const lbl = document.getElementById('login-submit-label');
+      if (role === 'admin') {
+        a.className = 'min-h-[48px] rounded bg-primary text-on-primary font-label text-label-md';
+        m.className = 'min-h-[48px] rounded text-on-surface font-label text-label-md';
+        lbl.textContent = 'Sign In as Admin';
+      } else {
+        m.className = 'min-h-[48px] rounded bg-primary text-on-primary font-label text-label-md';
+        a.className = 'min-h-[48px] rounded text-on-surface font-label text-label-md';
+        lbl.textContent = 'Sign In as Member';
+      }
+    }
+    function setRegStep(step) {
+      [1, 2, 3].forEach(s => {
+        document.getElementById('reg-step-' + s).classList.add('hidden');
+        document.getElementById('step-btn-' + s).className = 'min-h-[48px] px-gutter-md rounded bg-surface-container text-on-surface font-label text-label-md';
+      });
+      document.getElementById('reg-step-' + step).classList.remove('hidden');
+      document.getElementById('step-btn-' + step).className = 'min-h-[48px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-md';
+    }
+  </script>
+
+
+</body></html>

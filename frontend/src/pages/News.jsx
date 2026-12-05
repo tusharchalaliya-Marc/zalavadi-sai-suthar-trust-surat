@@ -47,17 +47,17 @@ export default function News() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-subtle pb-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
             {t('news')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'સમાચાર, પરિપત્રો અને શોક સંદેશ' : 'News, Circulars & Announcements'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati ? 'સમાજની નવીનતમ માહિતી, પરિપત્રો અને બેસણાંની વિગત' : 'Official society circulars, announcements, and condolences.'}
           </p>
         </div>
@@ -69,10 +69,10 @@ export default function News() {
           <button
             key={c.id}
             onClick={() => setSelectedCategory(c.id)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+            className={`px-4 min-h-[44px] rounded text-label-md font-semibold transition ${
               selectedCategory === c.id
-                ? 'bg-navy-950 text-gold-400 shadow-sm'
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface text-on-surface-muted hover:bg-sand-tint hover:text-primary border border-outline'
             }`}
           >
             {c.label}
@@ -82,56 +82,56 @@ export default function News() {
 
       {/* News Grid */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : newsList.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <Newspaper className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-navy-950">{isGujarati ? 'કોઈ સમાચાર મળ્યા નથી' : 'No news found'}</p>
+        <div className="text-center py-20 bg-surface rounded border border-outline">
+          <Newspaper className="w-12 h-12 text-outline mx-auto mb-2" />
+          <p className="text-sm font-bold text-primary">{isGujarati ? 'કોઈ સમાચાર મળ્યા નથી' : 'No news found'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {newsList.map(item => (
             <div
               key={item._id}
-              className={`bg-white rounded-3xl border p-6 shadow-card hover-lift flex flex-col justify-between space-y-4 ${
-                item.category === 'besnu' ? 'border-amber-300 bg-amber-50/15' : 'border-slate-200/80'
+              className={`rounded border p-6 hover-lift flex flex-col justify-between space-y-4 ${
+                item.category === 'besnu' ? 'border-outline bg-besnu-surface' : 'bg-surface border-outline'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    className={`px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${
                       item.category === 'besnu'
-                        ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                        ? 'bg-surface-container text-primary border border-outline'
                         : item.category === 'notice'
-                        ? 'bg-blue-100 text-blue-900'
-                        : 'bg-emerald-100 text-emerald-900'
+                        ? 'bg-sand-tint text-primary border border-outline'
+                        : 'bg-success-container text-success'
                     }`}
                   >
                     {item.category === 'besnu' ? 'શ્રદ્ધાંજલિ / સાદડી' : item.category}
                   </span>
 
-                  <span className="text-[11px] text-slate-400 font-medium">{item.publishDate}</span>
+                  <span className="text-[11px] text-on-surface-muted font-medium">{item.publishDate}</span>
                 </div>
 
                 {item.image && (
-                  <div className="h-44 rounded-2xl overflow-hidden shadow-inner">
+                  <div className="h-44 rounded overflow-hidden border border-outline-subtle">
                     <img src={item.image} alt="" className="w-full h-full object-cover" />
                   </div>
                 )}
 
-                <h3 className="font-bold text-base text-navy-950 leading-snug">
+                <h3 className="font-headline font-bold text-lg text-primary leading-snug">
                   {isGujarati ? item.titleGujarati : item.titleEnglish}
                 </h3>
 
-                <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                <p className="text-sm text-on-surface-muted leading-relaxed line-clamp-3">
                   {isGujarati ? item.contentGujarati : item.contentEnglish}
                 </p>
 
                 {item.besnuDetails?.deceasedName && (
-                  <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 space-y-1">
-                    <p className="font-bold">બેસણું: {item.besnuDetails.besnuDate} ({item.besnuDetails.besnuTime})</p>
-                    <p className="text-[11px] text-slate-600">{item.besnuDetails.besnuVenue}</p>
+                  <div className="p-3 rounded bg-surface border border-outline-subtle text-xs text-on-surface space-y-1">
+                    <p className="font-bold text-primary">બેસણું: {item.besnuDetails.besnuDate} ({item.besnuDetails.besnuTime})</p>
+                    <p className="text-[11px] text-on-surface-muted">{item.besnuDetails.besnuVenue}</p>
                   </div>
                 )}
               </div>

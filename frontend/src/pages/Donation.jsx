@@ -90,16 +90,16 @@ export default function Donation() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 space-y-12">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="px-3.5 py-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+        <span className="px-3.5 py-1.5 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
           {t('donations')} • સેવા પરમો ધર્મ:
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-navy-950">
+        <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary">
           {isGujarati ? 'સમાજ સેવા યોજનાઓ અને દાન ફંડ' : 'Community Welfare & Donation Funds'}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
+        <p className="text-body-md text-on-surface-muted">
           {isGujarati
             ? 'આપનું દરેક દાન સમાજના વિકાસ, વિદ્યાર્થી શિક્ષણ સહાય અને તબીબી રાહત માટે વપરાય છે.'
             : 'Your contribution transparently empowers student education, medical relief, and community hall expansion.'}
@@ -120,8 +120,8 @@ export default function Donation() {
             amount: getSum('temple_bhavan'),
             target: 5000000,
             targetLabel: '₹ ૫૦ લાખ',
-            colorText: 'text-gold-600',
-            barBg: 'bg-gold-500',
+            colorText: 'text-primary',
+            barBg: 'bg-primary',
             Icon: Building,
           },
           {
@@ -129,8 +129,8 @@ export default function Donation() {
             amount: getSum('education_aid'),
             target: 1500000,
             targetLabel: '₹ ૧૫ લાખ',
-            colorText: 'text-blue-600',
-            barBg: 'bg-blue-600',
+            colorText: 'text-primary',
+            barBg: 'bg-maroon',
             Icon: Award,
           },
           {
@@ -138,8 +138,8 @@ export default function Donation() {
             amount: getSum('medical_fund'),
             target: 1000000,
             targetLabel: '₹ ૧૦ લાખ',
-            colorText: 'text-red-600',
-            barBg: 'bg-red-500',
+            colorText: 'text-error',
+            barBg: 'bg-error',
             Icon: Heart,
           },
           {
@@ -147,8 +147,8 @@ export default function Donation() {
             amount: getSum('gau_seva'),
             target: 500000,
             targetLabel: '₹ ૫ લાખ',
-            colorText: 'text-emerald-600',
-            barBg: 'bg-emerald-600',
+            colorText: 'text-success',
+            barBg: 'bg-success',
             Icon: Sparkles,
           },
         ];
@@ -159,18 +159,18 @@ export default function Donation() {
               const pct = Math.min(100, Math.round((c.amount / c.target) * 100));
               const Icon = c.Icon;
               return (
-                <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft space-y-3">
+                <div key={idx} className="bg-surface rounded p-6 border border-outline space-y-3">
                   <div className={`flex items-center justify-between text-xs ${c.colorText} font-bold uppercase`}>
                     <span>{c.title}</span>
                     <Icon className="w-4 h-4" />
                   </div>
-                  <div className="text-2xl font-extrabold text-navy-950">
+                  <div className="font-headline text-2xl font-bold text-primary">
                     ₹ {c.amount.toLocaleString('en-IN')}
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div className={`${c.barBg} h-2 rounded-full transition-all`} style={{ width: `${pct}%` }}></div>
+                  <div className="w-full bg-surface-container rounded h-2 overflow-hidden">
+                    <div className={`${c.barBg} h-2 rounded transition-all`} style={{ width: `${pct}%` }}></div>
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-on-surface-muted">
                     લક્ષ્યાંક: {c.targetLabel} • {pct}% પૂર્ણ
                   </p>
                 </div>
@@ -183,7 +183,7 @@ export default function Donation() {
       {/* 2. Bank Details & Online Donation Form Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Bank Transfer & UPI QR Card */}
-        <div className="lg:col-span-5 bg-navy-950 text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-elevated border-2 border-gold-500">
+        <div className="lg:col-span-5 bg-primary text-on-primary rounded p-6 sm:p-8 space-y-6 border border-outline">
           <div className="space-y-1">
             <span className="text-xs font-bold text-gold-400 uppercase tracking-wider">
               બેંક ખાતા વિગત (Official Bank Account)

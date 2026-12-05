@@ -28,16 +28,16 @@ export default function About() {
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm sm:py-section-lg space-y-10">
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="px-3.5 py-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+        <span className="inline-block px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline font-label text-label-sm uppercase tracking-wider">
           {t('about')}
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-navy-950">
+        <h1 className="font-display text-display-lg-mobile sm:text-headline-lg text-primary">
           {isGujarati ? 'સમાજનો ઇતિહાસ, ધ્યેય અને બંધારણ' : 'Society History, Mission & Constitution'}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
+        <p className="font-body text-body-md text-on-surface-muted">
           {isGujarati
             ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની ગૌરવશાળી યાત્રા અને મૂલ્યો'
             : 'The inspiring journey, vision, and core foundation of Zalavadi Sai Suthar Charitable Trust Surat.'}
@@ -45,20 +45,20 @@ export default function About() {
       </div>
 
       {/* 1. History & Origin Card */}
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="bg-surface rounded p-gutter-lg sm:p-gutter-xl border border-outline grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-gold-600 uppercase tracking-wider">
+          <div className="flex items-center gap-2 font-label text-label-sm text-secondary uppercase tracking-wider">
             <Building2 className="w-4 h-4" />
             <span>{isGujarati ? 'સ્થાપના અને ઇતિહાસ' : 'Heritage & History'}</span>
           </div>
-          <h2 className="text-2xl font-bold text-navy-950">
-            {isGujarati ? 'સૌહાર્દ અને સેવાના ૨૦ વર્ષ (૨૦૦૪ થી ૨૦૨૬)' : 'Over 20 Years of Community Excellence'}
+          <h2 className="font-headline text-headline-md text-primary">
+            {isGujarati ? 'સૌહાર્દ અને સેવાના વર્ષો' : 'Decades of Community Excellence'}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="font-body text-body-md text-on-surface leading-relaxed">
             {settings?.historyGujarati ||
               'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની સ્થાપના જ્ઞાતિના વડીલો, શ્રેષ્ઠીઓ અને સેવાભાવી અગ્રણીઓના માર્ગદર્શન હેઠળ ઝાલાવાડ તથા સર્વત્ર વસતા સાઈ સુથાર પરિવારોને સંગઠિત કરવા, પરસ્પર સહયોગ વધારવા અને સમાજ ઉત્થાનના પવિત્ર ઉદ્દેશ્યથી કરવામાં આવી છે.'}
           </p>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="font-body text-body-md text-on-surface-muted leading-relaxed">
             {isGujarati
               ? 'આજે સમાજ ભવનમાં અધ્યતન ઓડિટોરિયમ, ડિજિટલ સ્ટુડન્ટ લાયબ્રેરી, મેડિકલ સહાય સેન્ટર અને વરિષ્ઠ નાગરિક કેન્દ્ર કાર્યરત છે.'
               : 'Today, the Samaj Bhavan houses a modern auditorium, student library, medical diagnostic support, and a vibrant youth wing.'}
@@ -66,7 +66,7 @@ export default function About() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-2xl overflow-hidden shadow-elevated border-4 border-slate-100">
+          <div className="rounded overflow-hidden border border-outline">
             <img
               src="/pictures/samaj-14.jpeg"
               alt="ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
@@ -77,44 +77,44 @@ export default function About() {
       </div>
 
       {/* 2. Mission & Vision Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
         {/* Mission */}
-        <div className="bg-navy-950 text-white rounded-3xl p-8 space-y-4 shadow-elevated border-t-4 border-gold-500">
-          <div className="w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center">
+        <div className="bg-primary text-on-primary rounded p-gutter-lg sm:p-gutter-xl space-y-4 border border-outline">
+          <div className="w-12 h-12 rounded bg-secondary text-sand border border-outline/40 flex items-center justify-center">
             <Target className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-white">
+          <h3 className="font-headline text-title-lg text-on-primary">
             {isGujarati ? 'અમારું ધ્યેય (Mission)' : 'Our Mission'}
           </h3>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="font-body text-body-md text-on-primary/90 leading-relaxed">
             {settings?.missionGujarati ||
               'સમાજના દરેક પરિવાર સુધી શિક્ષણ, સ્વાસ્થ્ય અને સામાજિક કલ્યાણની યોજનાઓ પહોંચાડવી. આધુનિક ટેકનોલોજીના માધ્યમથી સમાજને પારદર્શક અને ગતિશીલ બનાવવો.'}
           </p>
         </div>
 
         {/* Vision */}
-        <div className="bg-gradient-to-br from-gold-50 to-amber-100/60 rounded-3xl p-8 space-y-4 border border-gold-300 shadow-soft">
-          <div className="w-12 h-12 rounded-2xl bg-navy-950 text-gold-400 flex items-center justify-center">
+        <div className="bg-sand-tint rounded p-gutter-lg sm:p-gutter-xl space-y-4 border border-outline">
+          <div className="w-12 h-12 rounded bg-primary text-sand flex items-center justify-center">
             <Compass className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-navy-950">
+          <h3 className="font-headline text-title-lg text-primary">
             {isGujarati ? 'આપણું વિઝન (Vision)' : 'Our Vision'}
           </h3>
-          <p className="text-sm text-slate-700 leading-relaxed">
+          <p className="font-body text-body-md text-on-surface leading-relaxed">
             {settings?.visionGujarati ||
-              'એક આદર્શ, સુશિક્ષિત, સંસ્કારી, આત્મનિર્ભર અને સાંસ્કૃતિક મૂલ્યો ધરાવતા ગ્લોબલ ગુજરાતી સમાજનું નિર્માણ કરવું.'}
+              'એક આદર્શ, સુશિક્ષિત, સંસ્કારી, આત્મનિર્ભર અને સાંસ્કૃતિક મૂલ્યો ધરાવતા ગ્લોબલ સમાજનું નિર્માણ કરવું.'}
           </p>
         </div>
       </div>
 
       {/* 3. Rules & Code of Conduct */}
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-soft space-y-6">
-        <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider">
-          <ShieldCheck className="w-4 h-4 text-gold-600" />
+      <div className="bg-surface rounded p-gutter-lg sm:p-gutter-xl border border-outline space-y-6">
+        <div className="flex items-center gap-2 font-label text-label-sm text-secondary uppercase tracking-wider">
+          <ShieldCheck className="w-4 h-4" />
           <span>{isGujarati ? 'સમાજનું બંધારણ અને નિયમાવલી' : 'Rules & Regulations'}</span>
         </div>
 
-        <h2 className="text-2xl font-bold text-navy-950">
+        <h2 className="font-headline text-headline-md text-primary">
           {isGujarati ? 'આદર્શ આચારસંહિતા અને માર્ગદર્શિકા' : 'Community Code of Conduct'}
         </h2>
 

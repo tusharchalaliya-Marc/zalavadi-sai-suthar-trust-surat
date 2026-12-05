@@ -46,25 +46,25 @@ export default function ProtectedRoute({ children, requiredRole, requireApproved
 
     if (!isAdmin && !isApproved) {
       return (
-        <div className="min-h-[70vh] max-w-2xl mx-auto px-4 py-16 flex items-center justify-center">
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border-2 border-amber-300 shadow-elevated text-center space-y-6">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-inner">
+        <div className="min-h-[70vh] max-w-2xl mx-auto px-gutter-md py-section-lg flex items-center justify-center">
+          <div className="bg-surface rounded p-gutter-lg sm:p-gutter-xl border border-warning text-center space-y-6">
+            <div className="w-16 h-16 mx-auto rounded bg-warning-container text-warning border border-warning/30 flex items-center justify-center">
               <ShieldAlert className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 inline-block">
+              <span className="font-label text-label-sm uppercase tracking-wider px-gutter-md py-1 rounded-full bg-warning-container text-on-warning-container border border-warning/30 inline-block">
                 વહીવટી ચકાસણી પ્રક્રિયા હેઠળ (Admin Verification Pending)
               </span>
-              <h2 className="text-2xl font-extrabold text-navy-950">
+              <h2 className="font-headline text-headline-md text-primary">
                 સંચાલક મંડળની મંજૂરી બાકી છે
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="font-label text-label-md text-on-surface-muted">
                 ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત
               </p>
             </div>
 
-            <div className="bg-amber-50/80 rounded-2xl p-4 text-xs text-amber-950 leading-relaxed text-left border border-amber-200/60 space-y-2">
+            <div className="bg-warning-container rounded p-gutter-md font-body text-body-md text-on-warning-container text-left border border-warning/30 space-y-2">
               <p className="font-semibold">જ્ઞાતિજનોની સુરક્ષા અને પ્રાઇવસી માટે નિયમ:</p>
               <p>
                 સમાજ ડિરેક્ટરી, પારિવારિક વૃક્ષ અને વ્યવસાય (વેપાર) વિગતો ફક્ત સંચાલક મંડળ દ્વારા <strong>માન્ય (Approved)</strong> થયેલા સભ્યો માટે જ ઉપલબ્ધ છે.
@@ -74,10 +74,10 @@ export default function ProtectedRoute({ children, requiredRole, requireApproved
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-gutter-sm pt-2">
               <Link
                 to="/dashboard"
-                className="px-5 py-2.5 rounded-xl bg-navy-950 text-gold-400 font-bold text-xs hover:bg-navy-900 transition flex items-center gap-2"
+                className="min-h-[48px] px-gutter-lg rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary transition-colors inline-flex items-center gap-2"
               >
                 <UserIcon className="w-4 h-4" />
                 <span>મારું ડેશબોર્ડ (My Profile)</span>
@@ -85,15 +85,15 @@ export default function ProtectedRoute({ children, requiredRole, requireApproved
 
               <Link
                 to="/contact"
-                className="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200 transition flex items-center gap-2"
+                className="min-h-[48px] px-gutter-lg rounded bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-sand-tint transition-colors inline-flex items-center gap-2"
               >
-                <Phone className="w-4 h-4 text-slate-500" />
+                <Phone className="w-4 h-4 text-secondary" />
                 <span>સંપર્ક / હેલ્પલાઇન</span>
               </Link>
 
               <Link
                 to="/"
-                className="px-4 py-2.5 rounded-xl text-slate-500 font-medium text-xs hover:text-navy-950 transition flex items-center gap-1.5"
+                className="min-h-[48px] px-gutter-md rounded text-on-surface-muted font-label text-label-md hover:text-primary transition-colors inline-flex items-center gap-1.5"
               >
                 <Home className="w-4 h-4" />
                 <span>મુખ્ય પૃષ્ઠ</span>

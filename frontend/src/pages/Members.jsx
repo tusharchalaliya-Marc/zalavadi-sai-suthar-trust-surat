@@ -101,17 +101,17 @@ export default function Members() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 space-y-8">
       {/* Top Banner & Title */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-subtle pb-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
             {t('directory')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'સભ્ય ડિરેક્ટરી (Member Directory)' : 'Member Directory'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati
               ? `કુલ નોંધાયેલા સભ્યો: ${totalCount}`
               : `Total Registered Members: ${totalCount}`}
@@ -120,7 +120,7 @@ export default function Members() {
 
         <Link
           to="/register"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-500 to-amber-400 text-navy-950 hover:from-gold-400 hover:to-amber-300 shadow-sm transition"
+          className="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded font-bold text-sm bg-primary text-on-primary hover:bg-maroon transition"
         >
           <Plus className="w-4 h-4" />
           <span>{isGujarati ? 'નવી સભ્ય નોંધણી' : 'Register as Member'}</span>
@@ -129,33 +129,33 @@ export default function Members() {
 
       {/* Privacy Notice Banner if not logged in */}
       {!isAuthenticated && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="p-4 rounded bg-warning-container border border-outline text-warning flex items-center justify-between gap-4 text-xs sm:text-sm">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-amber-600 shrink-0" />
+            <Lock className="w-4 h-4 text-warning shrink-0" />
             <span>
               {isGujarati
                 ? 'સભ્યોના અંગત સંપર્ક નંબર અને સરનામું સુરક્ષિત છે. સંપૂર્ણ સંપર્ક વિગત જોવા માટે સભ્ય તરીકે લૉગિન કરો.'
                 : 'Direct phone numbers and addresses are protected for privacy. Log in as a registered member to view full details.'}
             </span>
           </div>
-          <Link to="/login" className="font-bold underline shrink-0 hover:text-amber-950">
+          <Link to="/login" className="font-bold underline shrink-0 text-primary hover:text-maroon">
             {t('login')}
           </Link>
         </div>
       )}
 
       {/* Filter & Search Bar */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft space-y-4">
+      <div className="bg-surface p-5 rounded border border-outline space-y-4">
         <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Keyword Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-on-surface-muted absolute left-3 top-3.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isGujarati ? 'નામ, ગામ કે ઈમેલ વડે શોધો...' : 'Name, village, email...'}
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="w-full pl-9 pr-3 min-h-[44px] text-sm rounded border border-outline bg-background focus:outline-none focus:border-primary"
             />
           </div>
 
@@ -164,7 +164,7 @@ export default function Members() {
             <select
               value={village}
               onChange={(e) => { setVillage(e.target.value); setPage(1); }}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white"
+              className="w-full px-3 min-h-[44px] text-sm rounded border border-outline bg-background focus:outline-none focus:border-primary"
             >
               <option value="">{isGujarati ? 'બધા ગામો (All Villages)' : 'All Villages'}</option>
               {filterLists.villages.map((v, i) => (

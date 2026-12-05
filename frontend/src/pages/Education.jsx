@@ -124,7 +124,7 @@ export default function Education() {
             }
             setIsSubmitModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-950 text-gold-400 hover:bg-navy-900 transition shadow-card"
+          className="inline-flex items-center gap-2 px-5 min-h-[48px] rounded font-bold text-sm bg-primary text-on-primary hover:bg-maroon transition"
         >
           <Plus className="w-4 h-4" />
           <span>{isGujarati ? 'સિદ્ધિ / સન્માન ફોર્મ સબમિટ કરો' : 'Submit Achievement'}</span>
@@ -132,17 +132,17 @@ export default function Education() {
       </div>
 
       {/* Scholarship Highlight Banner */}
-      <div className="bg-gradient-to-r from-blue-950 via-navy-900 to-navy-950 text-white rounded-3xl p-8 sm:p-10 border border-blue-800 shadow-elevated relative overflow-hidden">
+      <div className="bg-primary text-on-primary rounded p-8 sm:p-10 border border-outline relative overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">
-              <Award className="w-3.5 h-3.5 text-gold-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-maroon text-sand text-xs font-bold border border-outline/40">
+              <Award className="w-3.5 h-3.5 text-sand" />
               <span>{isGujarati ? 'સમાજ સ્કોલરશિપ યોજના ૨૦૨૬-૨૭' : 'Samaj Scholarship Scheme 2026-27'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold">
+            <h2 className="font-headline text-2xl sm:text-3xl font-bold">
               {isGujarati ? 'મેડિકલ, એન્જિનિયરિંગ અને વિદેશ અભ્યાસ શિક્ષણ સહાય' : 'Higher Education Financial Aid & Mentorship'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm text-sand/90 leading-relaxed max-w-2xl">
               {isGujarati
                 ? 'જરૂરિયાતમંદ તેજસ્વી દીકરા-દીકરીઓ માટે વાર્ષિક ₹ ૨૫ લાખ સુધીનું શિક્ષણ સહાય ફંડ. ઓનલાઇન ફોર્મ ભરીને લાભ મેળવી શકો છો.'
                 : 'Annual scholarship fund of ₹ 25 Lakhs supporting deserving students pursuing professional degrees in India and abroad.'}
@@ -152,7 +152,7 @@ export default function Education() {
           <div className="lg:col-span-4 flex items-center lg:justify-end">
             <button
               onClick={() => alert(isGujarati ? 'સ્કોલરશિપ અરજી ફોર્મ ડાઉનલોડ થયું!' : 'Scholarship guide downloaded!')}
-              className="px-6 py-3.5 rounded-xl font-bold text-navy-950 bg-gold-400 hover:bg-gold-300 transition text-sm shadow-md"
+              className="px-6 min-h-[48px] rounded font-bold text-primary bg-surface hover:bg-sand-tint transition text-sm"
             >
               {isGujarati ? 'સ્કોલરશિપ નિયમો & ફોર્મ' : 'Scholarship Rules & Form'}
             </button>
@@ -166,10 +166,10 @@ export default function Education() {
           <button
             key={c.id}
             onClick={() => setSelectedCategory(c.id)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+            className={`px-4 min-h-[44px] rounded text-label-md font-semibold transition ${
               selectedCategory === c.id
-                ? 'bg-navy-950 text-gold-400 shadow-md'
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface text-on-surface-muted hover:bg-sand-tint hover:text-primary border border-outline'
             }`}
           >
             {c.label}
@@ -179,18 +179,18 @@ export default function Education() {
 
       {/* Achievements Cards Grid */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-navy-950">{isGujarati ? 'આ કેટેગરીમાં કોઈ રેકોર્ડ નથી' : 'No records found'}</p>
+        <div className="text-center py-20 bg-surface rounded border border-outline">
+          <Trophy className="w-12 h-12 text-outline mx-auto mb-2" />
+          <p className="text-sm font-bold text-primary">{isGujarati ? 'આ કેટેગરીમાં કોઈ રેકોર્ડ નથી' : 'No records found'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map(item => (
             <div
               key={item._id}
-              className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-card hover-lift flex flex-col justify-between space-y-4"
+              className="bg-surface rounded border border-outline p-6 hover-lift flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">

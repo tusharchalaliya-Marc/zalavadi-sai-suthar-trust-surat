@@ -240,25 +240,25 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-subtle pb-5">
         <div>
-          <span className="px-3 py-1 rounded-full bg-navy-950 text-gold-400 text-xs font-bold uppercase tracking-wider inline-block">
+          <span className="px-3 py-1 rounded bg-primary text-on-primary text-xs font-bold uppercase tracking-wider inline-block">
             {t('adminDashboard')}
           </span>
-          <h1 className="text-xl sm:text-3xl font-extrabold text-navy-950 mt-1.5">
+          <h1 className="font-headline text-xl sm:text-3xl font-bold text-primary mt-2">
             {isGujarati ? 'સમાજ વહીવટી નિયંત્રણ કેન્દ્ર (Admin Panel)' : 'Samaj Management Admin Panel'}
           </h1>
-          <p className="text-xs text-slate-500">
-            {user?.email} • રોલ: <span className="font-bold text-navy-900 uppercase">{user?.role}</span>
+          <p className="text-xs text-on-surface-muted mt-0.5">
+            {user?.email} • રોલ: <span className="font-bold text-primary uppercase">{user?.role}</span>
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={fetchAdminStats}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+            className="min-h-[44px] px-3 rounded bg-surface border border-outline hover:bg-sand-tint text-primary transition"
             title="Refresh"
           >
             <RefreshCw className="w-4 h-4" />
@@ -267,17 +267,17 @@ export default function AdminDashboard() {
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded bg-primary text-on-primary text-xs font-bold hover:bg-maroon transition"
           >
             <span>લાઇવ સાઇટ જુઓ</span>
-            <ExternalLink className="w-3.5 h-3.5 text-gold-400" />
+            <ExternalLink className="w-3.5 h-3.5 text-sand" />
           </a>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Admin Navigation Sidebar (Horizontal scrollable tabs on mobile/tablet, vertical sidebar on lg) */}
-        <div className="lg:col-span-3 bg-white rounded-2xl lg:rounded-3xl p-2.5 lg:p-4 border border-slate-200 shadow-soft flex lg:flex-col overflow-x-auto no-scrollbar lg:overflow-visible gap-1.5 lg:gap-1">
+        <div className="lg:col-span-3 bg-surface rounded p-2.5 lg:p-4 border border-outline flex lg:flex-col overflow-x-auto no-scrollbar lg:overflow-visible gap-1.5 lg:gap-1">
           {navModules.map(mod => {
             const Icon = mod.icon;
             const isActive = activeTab === mod.id;
@@ -285,17 +285,17 @@ export default function AdminDashboard() {
               <button
                 key={mod.id}
                 onClick={() => setActiveTab(mod.id)}
-                className={`lg:w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive
-                    ? 'bg-navy-950 text-gold-400 shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
+                className={`lg:w-full flex items-center justify-between gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${isActive
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
                   }`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-gold-400' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sand' : 'text-on-surface-muted'}`} />
                   <span>{mod.name}</span>
                 </div>
                 {mod.badge > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-red-500 text-white font-bold">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-error text-on-primary font-bold">
                     {mod.badge}
                   </span>
                 )}
@@ -305,19 +305,19 @@ export default function AdminDashboard() {
         </div>
 
         {/* Admin Work Area */}
-        <div className="lg:col-span-9 bg-white rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 border border-slate-200 shadow-soft min-h-[500px]">
+        <div className="lg:col-span-9 bg-surface rounded p-4 sm:p-6 lg:p-8 border border-outline min-h-[500px]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-8">
-              <h2 className="text-xl font-bold text-navy-950">
+              <h2 className="font-headline text-xl font-bold text-primary">
                 {isGujarati ? 'સિસ્ટમ આંકડાકીય વિહંગાવલોકન (System KPIs)' : 'System Overview'}
               </h2>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-navy-50 border border-navy-100 space-y-1">
-                  <p className="text-xs text-slate-500 font-medium">કુલ સભ્યો</p>
-                  <p className="text-2xl font-extrabold text-navy-950">{stats?.members?.total || 0}</p>
-                  <p className="text-[11px] text-amber-700 font-semibold">{stats?.members?.pending || 0} મંજૂરી બાકી</p>
+                <div className="p-4 rounded bg-surface-container border border-outline space-y-1">
+                  <p className="text-xs text-on-surface-muted font-medium">કુલ સભ્યો</p>
+                  <p className="font-headline text-2xl font-bold text-primary">{stats?.members?.total || 0}</p>
+                  <p className="text-[11px] text-warning font-semibold">{stats?.members?.pending || 0} મંજૂરી બાકી</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-1">

@@ -53,13 +53,13 @@ export default function Gallery() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <span className="px-3 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
             {t('gallery')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'સમાજ તસવીર ગેલેરી અને આલ્બમ્સ' : 'Photo & Video Gallery'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati ? 'સમાજના સ્નેહ મિલન, ઉત્સવો અને કાર્યક્રમોના ફોટો અને વિડિયો' : 'Photos and videos from society events and celebrations.'}
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function Gallery() {
         {isAdmin && (
           <Link
             to="/admin"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-950 text-gold-400 text-xs font-bold hover:bg-navy-900 transition shadow-sm shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded bg-primary text-on-primary text-sm font-bold hover:bg-maroon transition shrink-0"
           >
             <Upload className="w-4 h-4" />
             <span>{isGujarati ? '+ ફોટો / વિડિયો અપલોડ કરો (Admin)' : '+ Upload Photos / Videos'}</span>
@@ -77,7 +77,7 @@ export default function Gallery() {
 
       {/* Single All Albums Pill */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="px-4 py-2 rounded-xl text-xs font-bold bg-navy-950 text-gold-400 shadow-sm inline-flex items-center gap-2">
+        <div className="px-4 min-h-[42px] rounded text-label-md font-bold bg-primary text-on-primary inline-flex items-center gap-2">
           <Layers className="w-3.5 h-3.5" />
           <span>{isGujarati ? 'બધા આલ્બમ્સ (All Albums)' : 'All Albums'}</span>
         </div>
@@ -85,14 +85,14 @@ export default function Gallery() {
 
       {/* Photos Masonry / Grid */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : photos.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft space-y-3">
-          <Image className="w-12 h-12 text-slate-300 mx-auto" />
-          <p className="text-sm font-bold text-navy-950">
+        <div className="text-center py-20 bg-surface rounded border border-outline space-y-3">
+          <Image className="w-12 h-12 text-outline mx-auto" />
+          <p className="text-sm font-bold text-primary">
             {isGujarati ? 'હજુ સુધી કોઈ ફોટો કે વિડિયો ઉમેરેલ નથી' : 'No photos or videos uploaded yet'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-on-surface-muted">
             {isGujarati
               ? 'ફક્ત Admin અથવા Super Admin દ્વારા ગેલેરીમાં ફોટો અને વિડિયો અપલોડ કરી શકાય છે.'
               : 'Only Admin or Super Admin can upload photos and videos to the gallery.'}
@@ -106,7 +106,7 @@ export default function Gallery() {
               <div
                 key={p._id}
                 onClick={() => setActivePhotoIndex(idx)}
-                className="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-navy-950 cursor-pointer shadow-card hover-lift border border-slate-200"
+                className="group relative rounded overflow-hidden aspect-[4/3] bg-primary cursor-pointer hover-lift border border-outline"
               >
                 {isVid ? (
                   <video

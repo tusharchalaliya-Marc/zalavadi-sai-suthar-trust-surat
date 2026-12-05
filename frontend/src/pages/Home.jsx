@@ -5,19 +5,24 @@ import {
   Home as HomeIcon,
   Calendar,
   Briefcase,
-  Heart,
+  HeartHandshake,
   GraduationCap,
   Sparkles,
   ArrowRight,
   MapPin,
-  Clock,
-  ChevronRight,
   ShieldCheck,
   Search,
-  ExternalLink,
-  Award,
-  AlertTriangle,
-  Flame
+  UserPlus,
+  BookOpen,
+  Heart,
+  Newspaper,
+  Ticket,
+  Images,
+  CheckCircle2,
+  Trees,
+  Store,
+  UserSearch,
+  Play
 } from 'lucide-react';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
@@ -31,6 +36,7 @@ export default function Home() {
   const [featuredPhotos, setFeaturedPhotos] = useState([]);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [homeSearchTerm, setHomeSearchTerm] = useState('');
+  const [selectedPill, setSelectedPill] = useState('Members');
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -38,660 +44,670 @@ export default function Home() {
   };
 
   useEffect(() => {
-    // Fetch public home stats
     api.get('/stats/public')
-      .then(res => res.success && setStats(res.stats))
+      .then((res) => res.success && setStats(res.stats))
       .catch(console.error);
 
-    // Fetch upcoming events
     api.get('/events', { status: 'upcoming' })
-      .then(res => res.success && setUpcomingEvents(res.events.slice(0, 3)))
+      .then((res) => res.success && setUpcomingEvents(res.events.slice(0, 3)))
       .catch(console.error);
 
-    // Fetch latest news
     api.get('/news')
-      .then(res => res.success && setLatestNews(res.news.slice(0, 4)))
+      .then((res) => res.success && setLatestNews(res.news.slice(0, 4)))
       .catch(console.error);
 
-    // Fetch featured gallery
     api.get('/gallery', { featured: 'true' })
-      .then(res => res.success && setFeaturedPhotos(res.photos.slice(0, 4)))
+      .then((res) => res.success && setFeaturedPhotos(res.photos.slice(0, 4)))
       .catch(console.error);
   }, []);
 
+  const regularNews = latestNews.filter((n) => n.category !== 'besnu').slice(0, 2);
+  const besnuNotices = latestNews.filter((n) => n.category === 'besnu').slice(0, 2);
+
+  const searchPills = [
+    { id: 'Members', label: isGujarati ? 'સભ્યો' : 'Members', icon: UserSearch },
+    { id: 'Families', label: isGujarati ? 'પરિવારો' : 'Families', icon: Trees },
+    { id: 'Business', label: isGujarati ? 'વેપાર' : 'Business', icon: Store },
+    { id: 'Events', label: isGujarati ? 'કાર્યક્રમો' : 'Events', icon: Calendar },
+  ];
+
   return (
-    <div className="space-y-16 pb-16">
-      {/* Seamless Top Header Block: Search Bar + Hero Section (Zero white gap) */}
-      <div className="!mt-0">
-        {/* Centered Main Page Search Bar - Directly below menu bar */}
-        <section className="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 border-b border-navy-800/80 py-5 px-4 shadow-md">
-          <div className="max-w-3xl mx-auto space-y-3">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="relative flex items-center bg-white rounded-2xl shadow-elevated border-2 border-gold-400 overflow-hidden p-1.5 focus-within:ring-4 focus-within:ring-gold-400/30 transition-all"
-            >
-              <div className="pl-3.5 pr-2 text-gold-600">
-                <Search className="w-5 h-5" />
-              </div>
+    <div className="bg-background text-on-background">
+      {/* SECTION 1: CENTERED SEARCH WITH CATEGORY PILLS */}
+      <section className="bg-sand-tint border-b border-outline py-gutter-lg">
+        <div className="max-w-[920px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col items-center gap-gutter-md">
+          <div className="flex flex-wrap items-center justify-center gap-gutter-sm" role="tablist" aria-label="Search Category">
+            {searchPills.map((pill) => {
+              const Icon = pill.icon;
+              const isSelected = selectedPill === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => setSelectedPill(pill.id)}
+                  className={`min-h-[44px] sm:min-h-[48px] px-gutter-md sm:px-gutter-lg rounded-full font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change ${
+                    isSelected
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface text-on-surface border border-outline hover:border-primary'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${isSelected ? 'text-sand' : 'text-secondary'}`} aria-hidden="true" />
+                  <span>{pill.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <form
+            onSubmit={handleSearchSubmit}
+            className="w-full flex items-center gap-gutter-sm bg-surface border border-on-surface-muted rounded p-gutter-xs"
+          >
+            <div className="relative flex-1 flex items-center min-w-0">
+              <Search className="w-5 h-5 text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true" />
               <input
-                type="text"
+                type="search"
                 value={homeSearchTerm}
                 onChange={(e) => setHomeSearchTerm(e.target.value)}
-                placeholder={isGujarati ? "સભ્ય, પરિવાર, ગામ, વ્યવસાય કે સમાચાર શોધો..." : "Search members, families, village, business..."}
-                className="w-full py-2 sm:py-2.5 px-2 text-slate-800 text-xs sm:text-base placeholder-slate-400 focus:outline-none bg-transparent min-w-0"
+                placeholder={
+                  isGujarati
+                    ? 'સભ્ય, પરિવાર, ગામ, વ્યવસાય કે સમાચાર શોધો...'
+                    : `Search ${selectedPill} by name, native village, blood group, or profession...`
+                }
+                className="w-full min-h-[48px] pl-11 pr-gutter-md bg-transparent text-on-surface text-body-md placeholder-on-surface-muted border-0 focus:ring-0 outline-none"
               />
-              <button
-                type="submit"
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-gold-500 to-amber-400 hover:from-gold-400 hover:to-amber-300 text-navy-950 font-bold text-xs sm:text-sm rounded-xl transition shadow-sm flex items-center gap-1.5 shrink-0"
-              >
-                <span>{isGujarati ? 'શોધો' : 'Search'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
+            </div>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md sm:px-gutter-lg rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change shrink-0 font-label text-label-lg"
+            >
+              <span>{t('search')}</span>
+            </button>
+          </form>
+        </div>
+      </section>
 
-            {/* Quick Categories Pills below the search input */}
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-              <span className="text-slate-400 font-medium text-[11px] hidden sm:inline">
-                {isGujarati ? 'ઝડપી શોધ:' : 'Quick Search:'}
+      {/* SECTION 2: HERO WITH COMMUNITY BHAVAN CARD */}
+      <section className="py-section-sm sm:py-section-lg bg-background">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div className="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline">
+              <Sparkles className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
+              <span className="font-label text-label-sm sm:text-label-md">
+                {isGujarati
+                  ? 'સંગઠન એ જ શક્તિ • ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
+                  : 'Unity is Strength • Zalavadi Sai Suthar Charitable Trust Surat'}
               </span>
+            </div>
+
+            <h1 className="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance">
+              {isGujarati
+                ? 'શિક્ષણ, સંસ્કાર અને સમૃદ્ધિનું સંગમ'
+                : 'United in Heritage, Advancing Through Education & Service'}
+            </h1>
+
+            <p className="font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty">
+              {isGujarati
+                ? 'ઝાલાવાડ તથા સમગ્ર વિશ્વમાં વસતા ઝાલાવાડી સાઈ સુથાર જ્ઞાતિ પરિવારોનું સત્તાવાર ડિજિટલ પોર્ટલ. સભ્ય નોંધણી, પારિવારિક વૃક્ષ, વિદ્યાર્થી શિષ્યવૃત્તિ, વ્યવસાય નેટવર્ક અને સમાજ કલ્યાણ પ્રવૃત્તિઓ.'
+                : 'Welcome to the official digital home of Zalavadi Sai Suthar Charitable Trust Surat — connecting every generation with our verified family directory, student scholarships, community events, and transparent charitable seva.'}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <Link
                 to="/members"
-                className="px-3 py-1 rounded-lg bg-navy-900/90 hover:bg-gold-500 hover:text-navy-950 border border-navy-700 text-slate-300 text-xs transition font-medium flex items-center gap-1"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface text-secondary border border-secondary hover:bg-sand-tint transition-colors duration-state-change font-label text-label-lg"
               >
-                <Users className="w-3.5 h-3.5 text-gold-400" />
-                <span>{isGujarati ? 'સભ્યો' : 'Members'}</span>
+                <Users className="w-5 h-5" aria-hidden="true" />
+                <span>{t('members')}</span>
               </Link>
               <Link
-                to="/families"
-                className="px-3 py-1 rounded-lg bg-navy-900/90 hover:bg-gold-500 hover:text-navy-950 border border-navy-700 text-slate-300 text-xs transition font-medium flex items-center gap-1"
+                to="/register"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change font-label text-label-lg"
               >
-                <HomeIcon className="w-3.5 h-3.5 text-gold-400" />
-                <span>{isGujarati ? 'પરિવારો' : 'Families'}</span>
+                <UserPlus className="w-5 h-5" aria-hidden="true" />
+                <span>{t('register')}</span>
               </Link>
               <Link
-                to="/business"
-                className="px-3 py-1 rounded-lg bg-navy-900/90 hover:bg-gold-500 hover:text-navy-950 border border-navy-700 text-slate-300 text-xs transition font-medium flex items-center gap-1"
+                to="/donations"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change font-label text-label-lg"
               >
-                <Briefcase className="w-3.5 h-3.5 text-gold-400" />
-                <span>{isGujarati ? 'વેપાર' : 'Business'}</span>
-              </Link>
-              <Link
-                to="/events"
-                className="px-3 py-1 rounded-lg bg-navy-900/90 hover:bg-gold-500 hover:text-navy-950 border border-navy-700 text-slate-300 text-xs transition font-medium flex items-center gap-1"
-              >
-                <Calendar className="w-3.5 h-3.5 text-gold-400" />
-                <span>{isGujarati ? 'કાર્યક્રમો' : 'Events'}</span>
+                <HeartHandshake className="w-5 h-5 text-sand" aria-hidden="true" />
+                <span>{t('donateNow')}</span>
               </Link>
             </div>
           </div>
-        </section>
 
-        {/* 1. Hero Section with Gujarati Slogan & Cultural Temple Backdrop */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white py-10 sm:py-16 lg:py-24 border-b-4 border-gold-500">
-        {/* Cultural Background Graphic Elements */}
-        <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#F59E0B_1px,transparent_1px)] [background-size:24px_24px]"></div>
-        
-        {/* Subtle Decorative Gujarati Mandir / Rangoli Motifs */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold-600/10 blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-[11px] sm:text-sm font-semibold tracking-wide max-w-full">
-                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400 shrink-0" />
-                <span className="truncate">{isGujarati ? 'સંગઠન એ જ શક્તિ • ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત' : 'Unity is Strength • Zalavadi Sai Suthar Charitable Trust Surat'}</span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                {isGujarati ? (
-                  <>
-                    શિક્ષણ, સંસ્કાર અને <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-gold-500">સમૃદ્ધિનું સંગમ</span>
-                  </>
-                ) : (
-                  <>
-                    Uniting Hearts, Empowering <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-gold-500">Communities</span>
-                  </>
-                )}
-              </h1>
-
-              <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                {isGujarati
-                  ? 'ઝાલાવાડ તથા સમગ્ર વિશ્વમાં વસતા ઝાલાવાડી સાઈ સુથાર જ્ઞાતિ પરિવારોનું એકીકૃત સત્તાવાર ડિજિટલ પોર્ટલ. સભ્ય નોંધણી, પારિવારિક વૃક્ષ, વિદ્યાર્થી કારકિર્દી સહાય, વ્યવસાય નેટવર્કિંગ અને સામાજિક કલ્યાણ પ્રવૃત્તિઓ.'
-                  : 'A premier digital gateway connecting Zalavadi Sai Suthar families worldwide. Facilitating verified member directories, family trees, student scholarships, and community welfare programs.'}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
-                <Link
-                  to="/members"
-                  className="w-full sm:w-auto justify-center px-6 py-3 sm:py-3.5 rounded-xl font-bold text-navy-950 bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 hover:from-gold-300 hover:to-amber-300 shadow-elevated transition-all flex items-center gap-2 text-sm sm:text-base"
-                >
-                  <Users className="w-5 h-5" />
-                  <span>{t('members')}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-
-                <Link
-                  to="/register"
-                  className="w-full sm:w-auto justify-center px-6 py-3 sm:py-3.5 rounded-xl font-bold text-white bg-navy-800/80 hover:bg-navy-800 border border-navy-700 transition flex items-center gap-2 text-sm sm:text-base"
-                >
-                  <span>{t('register')}</span>
-                </Link>
-
-                <Link
-                  to="/donations"
-                  className="px-5 py-2.5 sm:py-3.5 rounded-xl font-semibold text-gold-300 hover:text-white transition flex items-center gap-1.5 text-sm sm:text-base"
-                >
-                  <Heart className="w-4 h-4 text-red-400 fill-red-400" />
-                  <span>{t('donateNow')}</span>
-                </Link>
-              </div>
-
-              {/* Quick Trust Badges */}
-              <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-gold-400" />
-                  <span>{isGujarati ? 'સરકારી રજિસ્ટર્ડ ટ્રસ્ટ' : 'Govt Registered Trust'}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-gold-400" />
-                  <span>{isGujarati ? '૮૦-જી કરમુક્તિ માન્ય' : '80G Tax Exempted'}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-gold-400" />
-                  <span>{isGujarati ? 'સંપૂર્ણ વેરિફાઇડ સભ્યો' : 'Verified Community'}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Feature Card: Community Bhavan Spotlight */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl p-1 bg-gradient-to-tr from-gold-500/40 via-amber-400/20 to-transparent shadow-elevated">
-                <div className="relative rounded-[22px] overflow-hidden bg-navy-900 border border-navy-700/60 p-6 space-y-5">
-                  <div className="relative h-56 rounded-xl overflow-hidden shadow-inner">
-                    <img
-                      src="/pictures/samaj-06.jpeg"
-                      alt="ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
-                      className="w-full h-full object-cover transform hover:scale-105 transition duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 text-white">
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-gold-500 text-navy-950">
-                        {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન સુરત' : 'Zalavadi Sai Suthar Samaj Bhavan Surat'}
-                      </span>
-                      <p className="text-sm font-bold mt-1">ગુજરાત</p>
-                    </div>
+          {/* Community Bhavan Photo Card */}
+          <div className="lg:col-span-5">
+            <article className="bg-surface border border-outline rounded overflow-hidden">
+              <img
+                src="/pictures/samaj-06.jpeg"
+                alt="ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
+                className="w-full h-64 sm:h-72 object-cover"
+              />
+              <div className="p-gutter-lg flex flex-col gap-gutter-md">
+                <div className="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 className="font-headline text-title-lg text-primary">
+                      {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન' : 'Zalavadi Sai Suthar Samaj Bhavan'}
+                    </h2>
+                    <p className="font-body text-body-md text-on-surface-muted">
+                      {isGujarati ? 'સુરત, ગુજરાત' : 'Surat, Gujarat'}
+                    </p>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-3 text-center">
-                    <div className="p-3 rounded-xl bg-navy-950/60 border border-navy-800">
-                      <p className="text-xs text-slate-400">{isGujarati ? 'કુલ નોંધાયેલા સભ્યો' : 'Registered Members'}</p>
-                      <p className="text-lg font-bold text-gold-400">{stats ? stats.totalMembers : '...'}</p>
-                    </div>
-                    <div className="p-3 rounded-xl bg-navy-950/60 border border-navy-800">
-                      <p className="text-xs text-slate-400">{isGujarati ? 'સક્રિય પરિવારો' : 'Active Families'}</p>
-                      <p className="text-lg font-bold text-gold-400">{stats ? stats.totalFamilies : '...'}</p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-gold-500/10 border border-gold-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-bold text-gold-300">
-                        {isGujarati ? 'નવું સભ્યપદ ફોર્મ ખુલ્લું છે' : 'New Membership Open'}
-                      </p>
-                      <p className="text-[11px] text-slate-400">ઓનલાઇન અરજી કરી વેરિફાઇડ સભ્ય બનો</p>
-                    </div>
-                    <Link
-                      to="/register"
-                      className="w-full sm:w-auto text-center px-3.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold hover:bg-gold-400 transition shrink-0"
-                    >
-                      {t('register')}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      </div>
-
-      {/* 2. Live Real Statistics Banner (કુલ સભ્યો અને વાસ્તવિક આંકડા) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
-        <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/80 p-4 sm:p-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-5 lg:gap-6 text-center lg:divide-x divide-slate-100">
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-navy-50 text-navy-800 flex items-center justify-center mb-2">
-                <Users className="w-5 h-5 text-navy-700" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950">
-                {stats ? stats.totalMembers : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('totalMembers')}</div>
-            </div>
-
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-gold-50 text-gold-700 flex items-center justify-center mb-2">
-                <HomeIcon className="w-5 h-5 text-gold-600" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950">
-                {stats ? stats.totalFamilies : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('totalFamilies')}</div>
-            </div>
-
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2">
-                <MapPin className="w-5 h-5 text-emerald-600" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950">
-                {stats ? stats.villagesCount : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('connectedVillages')}</div>
-            </div>
-
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
-                <Calendar className="w-5 h-5 text-blue-600" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950">
-                {stats ? stats.totalEvents : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('eventsOrganized')}</div>
-            </div>
-
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-purple-50 text-purple-700 flex items-center justify-center mb-2">
-                <Briefcase className="w-5 h-5 text-purple-600" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950">
-                {stats ? stats.totalBusinesses : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('businessesCount')}</div>
-            </div>
-
-            <div className="space-y-1 p-3 sm:p-2 lg:p-0 rounded-xl bg-slate-50/80 lg:bg-transparent">
-              <div className="w-10 h-10 mx-auto rounded-full bg-amber-50 text-amber-700 flex items-center justify-center mb-2">
-                <Heart className="w-5 h-5 text-red-500 fill-red-500" />
-              </div>
-              <div className="text-xl sm:text-2xl xl:text-3xl font-extrabold text-navy-950 break-words">
-                {stats ? '₹ ' + Number(stats.totalDonationAmount || 0).toLocaleString('en-IN') : '...'}
-              </div>
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">{t('totalDonations')}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Samaj Welcome Message & Mission */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-white to-amber-50/50 rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft">
-          <div className="space-y-4 text-slate-700 max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 text-xs font-bold text-gold-600 uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4" />
-              <span>{isGujarati ? 'સમાજ પરિચય અને સંદેશ' : 'Community Message & Vision'}</span>
-            </div>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-                {isGujarati
-                  ? 'સમસ્ત જ્ઞાતિજનોને જય શ્રી કૃષ્ણ અને ભાવભર્યું સ્વાગત'
-                  : 'Warm Greetings & Welcome to All Community Families'}
-              </h2>
-
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-                {isGujarati
-                  ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતના આ ડિજિટલ માધ્યમ દ્વારા આપણી જ્ઞાતિની પરંપરા, એકતા અને ભાવિ પેઢીના વિકાસનો સંકલ્પ સાકાર થઈ રહ્યો છે. દેશ-વિદેશમાં વસતા દરેક પરિવાર આપસમાં જોડાયેલા રહે, યુવા વર્ગને ઉચ્ચ શિક્ષણ અને રોજગારના ઉત્તમ અવસરો મળે, અને સમાજની પરંપરાઓનું જતન થાય એ જ અમારો સંકલ્પ છે.'
-                  : 'Our Samaj Management Portal bridges our rich heritage with modern possibilities for the Zalavadi Sai Suthar community. We are dedicated to ensuring that every family stays closely connected, and our promising students and entrepreneurs achieve excellence.'}
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 hover:text-gold-600 transition"
-                >
-                  <span>{isGujarati ? 'સમાજનો ઇતિહાસ અને ધ્યેય વાંચો' : 'Read Society History & Mission'}</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-                <span className="text-slate-300">|</span>
-                <Link
-                  to="/committee"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 hover:text-gold-600 transition"
-                >
-                  <span>{isGujarati ? 'કારોબારી સમિતિ સભ્યો' : 'Executive Committee'}</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Quick Navigation Modules */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold text-navy-950">{t('quickLinks')}</h2>
-            <p className="text-xs text-slate-500">{isGujarati ? 'સમાજ પોર્ટલના મુખ્ય વિભાગો' : 'Key Portal Services'}</p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          <Link
-            to="/members"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-navy-50 text-navy-800 group-hover:bg-navy-900 group-hover:text-gold-400 flex items-center justify-center transition-colors mb-3">
-              <Users className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('members')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'સભ્યોની શોધ' : 'Find Members'}</p>
-          </Link>
-
-          <Link
-            to="/families"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-gold-700 group-hover:bg-gold-500 group-hover:text-navy-950 flex items-center justify-center transition-colors mb-3">
-              <HomeIcon className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('families')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'પરિવાર વૃક્ષ' : 'Family Tree'}</p>
-          </Link>
-
-          <Link
-            to="/education"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-blue-700 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-colors mb-3">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('education')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'સ્કોલરશિપ & તેજસ્વી' : 'Scholarships'}</p>
-          </Link>
-
-          <Link
-            to="/business"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors mb-3">
-              <Briefcase className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('business')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'વેપાર ડિરેક્ટરી' : 'Yellow Pages'}</p>
-          </Link>
-
-          <Link
-            to="/events"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-colors mb-3">
-              <Calendar className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('events')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'આગામી મેળાવડા' : 'Community Events'}</p>
-          </Link>
-
-          <Link
-            to="/donations"
-            className="p-5 rounded-2xl bg-white border border-slate-200/80 hover-lift text-center group"
-          >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-purple-50 text-purple-700 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center transition-colors mb-3">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-sm text-navy-950 group-hover:text-gold-600 transition-colors">
-              {t('donations')}
-            </h3>
-            <p className="text-[11px] text-slate-400 mt-1">{isGujarati ? 'સેવા ફંડ & રસીદ' : 'Support Samaj'}</p>
-          </Link>
-        </div>
-      </section>
-
-      {/* 5. Upcoming Events Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold text-navy-950">{t('upcomingEvents')}</h2>
-            <p className="text-xs text-slate-500">{isGujarati ? 'સમાજના ભવ્ય કાર્યક્રમો અને મહોત્સવો' : 'Mark your calendars for community events'}</p>
-          </div>
-          <Link
-            to="/events"
-            className="text-xs sm:text-sm font-bold text-gold-600 hover:text-gold-700 transition flex items-center gap-1"
-          >
-            <span>{t('viewAll')}</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {upcomingEvents.map(event => (
-            <div
-              key={event._id}
-              className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-card hover-lift flex flex-col"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={event.bannerImage}
-                  alt={event.titleGujarati}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold bg-navy-950/80 text-gold-400 border border-gold-400/40 uppercase">
-                  {event.category}
-                </span>
-                <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-lg text-xs font-bold text-navy-950 shadow-sm flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-gold-600" />
-                  <span>{event.date}</span>
-                </div>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="font-bold text-base text-navy-950 leading-snug line-clamp-2">
-                    {isGujarati ? event.titleGujarati : event.titleEnglish}
-                  </h3>
-                  <div className="flex items-start gap-1.5 text-xs text-slate-500">
-                    <MapPin className="w-3.5 h-3.5 text-gold-600 shrink-0 mt-0.5" />
-                    <span className="line-clamp-1">{event.venue}, {event.city}</span>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    to={`/events`}
-                    className="w-full py-2 px-4 rounded-xl text-center font-bold text-xs bg-navy-950 text-gold-400 hover:bg-navy-900 transition"
-                  >
-                    {t('registerNow')}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. Latest News & Announcements + Besnu Notices */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold text-navy-950">{t('latestNews')}</h2>
-            <p className="text-xs text-slate-500">{isGujarati ? 'સમાચાર, પરિપત્રો અને શોક સંદેશ' : 'Announcements, circulars, and notices'}</p>
-          </div>
-          <Link
-            to="/news"
-            className="text-xs sm:text-sm font-bold text-gold-600 hover:text-gold-700 transition flex items-center gap-1"
-          >
-            <span>{t('viewAll')}</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {latestNews.map(item => (
-            <div
-              key={item._id}
-              className={`bg-white rounded-2xl border p-5 shadow-card hover-lift flex flex-col justify-between space-y-4 ${
-                item.category === 'besnu' ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200/80'
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span
-                    className={`px-2 py-0.5 rounded-full font-bold uppercase text-[10px] ${
-                      item.category === 'besnu'
-                        ? 'bg-amber-100 text-amber-800'
-                        : item.category === 'notice'
-                        ? 'bg-blue-100 text-blue-800'
-                        : 'bg-emerald-100 text-emerald-800'
-                    }`}
-                  >
-                    {item.category === 'besnu' ? 'શ્રદ્ધાંજલિ / સાદડી' : item.category}
+                  <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    <span className="font-label text-label-sm">
+                      {isGujarati ? 'સત્તાવાર પોર્ટલ' : 'Verified Trust'}
+                    </span>
                   </span>
-                  <span className="text-slate-400 text-[11px]">{item.publishDate}</span>
                 </div>
 
-                <h3 className="font-bold text-sm text-navy-950 leading-snug line-clamp-2">
-                  {isGujarati ? item.titleGujarati : item.titleEnglish}
-                </h3>
-
-                <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
-                  {isGujarati ? item.contentGujarati : item.contentEnglish}
-                </p>
+                <div className="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-subtle">
+                  <div className="flex flex-col">
+                    <span className="font-headline text-title-lg text-primary tabular-nums">
+                      {stats ? stats.totalMembers : '...'}
+                    </span>
+                    <span className="font-label text-label-sm text-on-surface-muted">
+                      {isGujarati ? 'સભ્યો' : 'Members'}
+                    </span>
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-headline text-title-lg text-primary tabular-nums">
+                      {stats ? stats.totalFamilies : '...'}
+                    </span>
+                    <span className="font-label text-label-sm text-on-surface-muted">
+                      {isGujarati ? 'પરિવારો' : 'Families'}
+                    </span>
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-headline text-title-lg text-primary tabular-nums">
+                      {stats ? stats.villagesCount : '...'}
+                    </span>
+                    <span className="font-label text-label-sm text-on-surface-muted">
+                      {isGujarati ? 'ગામડા' : 'Villages'}
+                    </span>
+                  </div>
+                </div>
               </div>
-
-              <Link
-                to={`/news`}
-                className="pt-2 text-xs font-bold text-gold-600 hover:text-gold-700 flex items-center gap-1"
-              >
-                <span>{t('readMore')}</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          ))}
+            </article>
+          </div>
         </div>
       </section>
 
-      {/* 7. Photo Gallery Preview */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-extrabold text-navy-950">{t('photoSpotlight')}</h2>
-            <p className="text-xs text-slate-500">{isGujarati ? 'સમાજના મહોત્સવો અને કાર્યક્રમોની સ્મૃતિઓ' : 'Glimpses of community celebrations'}</p>
-          </div>
-          <Link
-            to="/gallery"
-            className="text-xs sm:text-sm font-bold text-gold-600 hover:text-gold-700 transition flex items-center gap-1"
-          >
-            <span>{t('viewAll')}</span>
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </div>
+      {/* SECTION 3: 6 LIVE COMMUNITY STATS */}
+      <section className="py-section-sm bg-surface border-y border-outline-subtle">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <Users className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('totalMembers')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums">
+                {stats ? stats.totalMembers : '...'}
+              </span>
+            </div>
 
-        {featuredPhotos.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 shadow-soft">
-            {isGujarati
-              ? 'હજુ સુધી કોઈ ફોટો કે વિડિયો ઉમેરેલ નથી. એડમિન / સુપર એડમિન દ્વારા અપલોડ કરવામાં આવશે.'
-              : 'No photos or videos added yet. Admin / Super Admin will upload soon.'}
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <HomeIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('totalFamilies')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums">
+                {stats ? stats.totalFamilies : '...'}
+              </span>
+            </div>
+
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <MapPin className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('connectedVillages')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums">
+                {stats ? stats.villagesCount : '...'}
+              </span>
+            </div>
+
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <Calendar className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('eventsOrganized')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums">
+                {stats ? stats.totalEvents : '...'}
+              </span>
+            </div>
+
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <Briefcase className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('businessesCount')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums">
+                {stats ? stats.totalBusinesses : '...'}
+              </span>
+            </div>
+
+            <div className="bg-background border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div className="flex items-center gap-gutter-xs text-secondary">
+                <HeartHandshake className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-md truncate">{t('totalDonations')}</span>
+              </div>
+              <span className="font-headline text-headline-md sm:text-headline-lg text-primary tabular-nums break-words">
+                {stats ? `₹${Number(stats.totalDonationAmount || 0).toLocaleString('en-IN')}` : '...'}
+              </span>
+            </div>
           </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {featuredPhotos.map(photo => {
-              const isVideo =
-                photo.mediaType === 'video' ||
-                /\.(mp4|webm|mov|avi|mkv|m4v)(\?|$)/i.test(photo.imageUrl || '');
+        </div>
+      </section>
+
+      {/* SECTION 4: WELCOME & 3 PILLARS */}
+      <section className="py-section-sm sm:py-section-lg bg-background">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5 bg-sand-tint border border-outline rounded p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <span className="font-label text-label-md text-secondary">
+              {isGujarati ? 'સુસ્વાગતમ્ • સમાજ પરિચય' : 'સુસ્વાગતમ્ • Welcome'}
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              {isGujarati
+                ? 'સમસ્ત ઝાલાવાડી સાઈ સુથાર પરિવારોનું ડિજિટલ ઘર'
+                : 'A Warm Home for Every Zalavadi Sai Suthar Family'}
+            </h2>
+            <p className="font-body text-body-md text-on-surface text-pretty">
+              {isGujarati
+                ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતના આ ડિજિટલ માધ્યમ દ્વારા આપણી જ્ઞાતિની પરંપરા, એકતા અને ભાવિ પેઢીના વિકાસનો સંકલ્પ સાકાર થઈ રહ્યો છે.'
+                : 'Our Charitable Trust exists to honor elders with dignity, empower youth through education, and preserve our shared traditions across generations.'}
+            </p>
+            <div className="flex flex-wrap gap-gutter-md pt-gutter-xs">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-gutter-xs text-secondary hover:text-primary font-label text-label-lg"
+              >
+                <span>{isGujarati ? 'ઇતિહાસ અને બંધારણ વાંચો' : 'Read Our History & Rules'}</span>
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <article className="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <div className="w-12 h-12 rounded bg-sand-tint text-primary flex items-center justify-center border border-outline">
+                <Users className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <h3 className="font-headline text-title-lg text-primary">
+                {isGujarati ? 'એકતા • Unity' : 'Unity • એકતા'}
+              </h3>
+              <p className="font-body text-body-md text-on-surface-muted">
+                {isGujarati
+                  ? 'વેરિફાઇડ પરિવાર વૃક્ષ દ્વારા વતન અને શહેરના દરેક પરિવારોને જોડવું.'
+                  : 'Strengthening family bonds across native villages and Surat through verified family trees.'}
+              </p>
+            </article>
+
+            <article className="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <div className="w-12 h-12 rounded bg-sand-tint text-primary flex items-center justify-center border border-outline">
+                <BookOpen className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <h3 className="font-headline text-title-lg text-primary">
+                {isGujarati ? 'શિક્ષણ • Education' : 'Education • શિક્ષણ'}
+              </h3>
+              <p className="font-body text-body-md text-on-surface-muted">
+                {isGujarati
+                  ? 'તેજસ્વી વિદ્યાર્થી સન્માન, નોટબુક વિતરણ અને ઉચ્ચ શિક્ષણ શિષ્યવૃત્તિ.'
+                  : 'Merit awards, notebook distribution, and higher-education scholarships for deserving students.'}
+              </p>
+            </article>
+
+            <article className="bg-surface border border-outline rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <div className="w-12 h-12 rounded bg-sand-tint text-primary flex items-center justify-center border border-outline">
+                <Heart className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <h3 className="font-headline text-title-lg text-primary">
+                {isGujarati ? 'સેવા • Service' : 'Service • સેવા'}
+              </h3>
+              <p className="font-body text-body-md text-on-surface-muted">
+                {isGujarati
+                  ? 'તબીબી રાહત, વરિષ્ઠ નાગરિક સહાય, ગૌ સેવા અને પારદર્શક કલ્યાણ ફંડ.'
+                  : 'Medical relief, senior citizen support, Gau Seva, and transparent community welfare funds.'}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: 6 EXPLORE PORTAL CARDS */}
+      <section className="py-section-sm sm:py-section-lg bg-surface border-y border-outline-subtle">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div>
+            <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+              {t('quickLinks')}
+            </h2>
+            <p className="font-body text-body-md text-on-surface-muted">
+              {isGujarati
+                ? 'પરિવારો, વિદ્યાર્થીઓ અને વેપારીઓ માટે સમાજ પોર્ટલના મુખ્ય વિભાગો'
+                : 'Direct access to every service for families, students, and businesses.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            {[
+              {
+                to: '/members',
+                icon: Users,
+                title: isGujarati ? 'સભ્ય અને પરિવાર ડિરેક્ટરી' : 'Member & Family Directory',
+                desc: isGujarati
+                  ? 'ગામ, વ્યવસાય કે બ્લડ ગ્રૂપ મુજબ સભ્યો અને પરિવાર વૃક્ષ શોધો.'
+                  : 'Find members by village, profession, or blood group and view family trees.',
+              },
+              {
+                to: '/education',
+                icon: GraduationCap,
+                title: isGujarati ? 'શિક્ષણ અને શિષ્યવૃત્તિ' : 'Education & Scholarships',
+                desc: isGujarati
+                  ? 'વિદ્યાર્થી સિદ્ધિઓ અને ટ્રસ્ટની વાર્ષિક શિષ્યવૃત્તિ યોજનાઓ.'
+                  : 'Submit student achievements and apply for annual Trust scholarships.',
+              },
+              {
+                to: '/business',
+                icon: Briefcase,
+                title: isGujarati ? 'વેપાર અને ઉદ્યોગ ડિરેક્ટરી' : 'Business Directory',
+                desc: isGujarati
+                  ? 'સમાજના ઉદ્યોગસાહસિકો, કારીગરો અને વ્યાવસાયિકોનો સંપર્ક કરો.'
+                  : 'Support community entrepreneurs, artisans, and professionals.',
+              },
+              {
+                to: '/events',
+                icon: Calendar,
+                title: isGujarati ? 'કાર્યક્રમો અને સ્નેહમિલન' : 'Events & Snehmilan',
+                desc: isGujarati
+                  ? 'આગામી મેળાવડા, મેડિકલ કેમ્પ અને ઓનલાઇન RSVP પાસ મેળવો.'
+                  : 'View upcoming gatherings, medical camps, and download your RSVP pass.',
+              },
+              {
+                to: '/news',
+                icon: Newspaper,
+                title: isGujarati ? 'સમાચાર અને બેસણું નોટિસ' : 'News & Besnu Notices',
+                desc: isGujarati
+                  ? 'ટ્રસ્ટની જાહેરાતો, પરિપત્રો અને શ્રદ્ધાંજલિ નોટિસો.'
+                  : 'Official trust announcements, family celebrations, and condolence notices.',
+              },
+              {
+                to: '/donations',
+                icon: HeartHandshake,
+                title: isGujarati ? 'દાન અને સેવા ફંડ' : 'Donations & Seva',
+                desc: isGujarati
+                  ? 'UPI અથવા બેંક દ્વારા દાન કરો અને 80G રસીદ ડાઉનલોડ કરો.'
+                  : 'Contribute via UPI or bank transfer and download verified 80G receipts.',
+              },
+            ].map((card) => {
+              const Icon = card.icon;
               return (
                 <Link
-                  key={photo._id}
-                  to="/gallery"
-                  className="group relative rounded-2xl overflow-hidden aspect-square shadow-soft border border-slate-200 bg-navy-950"
+                  key={card.to}
+                  to={card.to}
+                  className="bg-background border border-outline hover:border-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change"
                 >
-                  {isVideo ? (
-                    <video
-                      src={photo.imageUrl}
-                      className="w-full h-full object-cover"
-                      muted
-                      playsInline
-                    />
-                  ) : (
-                    <img
-                      src={photo.imageUrl}
-                      alt={photo.titleGujarati}
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
-                    />
-                  )}
-                  {isVideo && (
-                    <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-navy-950/80 text-gold-400 text-[10px] font-bold border border-gold-400/40">
-                      ▶ VIDEO
-                    </span>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end text-white">
-                    <span className="text-[11px] font-bold text-gold-400">
-                      {photo.albumName || (isGujarati ? 'વાર્ષિક મહોત્સવ' : 'Annual Fest')}
-                    </span>
-                    <p className="text-xs font-semibold mt-0.5 line-clamp-1">
-                      {isGujarati ? photo.titleGujarati : (photo.titleEnglish || photo.titleGujarati)}
-                    </p>
-                    {photo.caption && (
-                      <p className="text-[11px] text-slate-300 mt-0.5 line-clamp-2">{photo.caption}</p>
-                    )}
+                  <div className="flex flex-col gap-gutter-sm">
+                    <div className="flex items-center justify-between">
+                      <Icon className="w-6 h-6 text-secondary" aria-hidden="true" />
+                      <ArrowRight className="w-5 h-5 text-secondary" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-headline text-title-lg text-primary">{card.title}</h3>
+                    <p className="font-body text-body-md text-on-surface-muted">{card.desc}</p>
                   </div>
                 </Link>
               );
             })}
           </div>
-        )}
+        </div>
       </section>
 
-      {/* 8. Donation Callout & Transparency */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white p-8 sm:p-12 border-2 border-gold-500/50 shadow-elevated relative overflow-hidden">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold">
-                <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-                <span>{isGujarati ? 'સમાજ સેવા અને દાન ફંડ' : 'Community Seva & Welfare'}</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {isGujarati
-                  ? 'સમાજ વાડી ફેઝ-૨ નિર્માણ અને વિદ્યાર્થી શિક્ષણ સહાય'
-                  : 'Support Samaj Vadi Phase-2 & Student Scholarships'}
+      {/* SECTION 6: UPCOMING EVENTS */}
+      <section className="py-section-sm sm:py-section-lg bg-background">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div className="flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+                {t('upcomingEvents')}
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              <p className="font-body text-body-md text-on-surface-muted">
                 {isGujarati
-                  ? 'આપના ઉદાર દાનથી સમાજ ભવનના વિસ્તરણ, વિદ્યાર્થી લાયબ્રેરી અને તબીબી સહાય ફંડને નવી ઊંચાઈ મળશે. દાનની તમામ વિગતો પારદર્શક રાખવામાં આવે છે.'
-                  : 'Your generous contribution directly fuels youth education, medical assistance, and modern infrastructure for future generations.'}
+                  ? 'સમાજના ભવ્ય કાર્યક્રમો, સ્નેહમિલન અને સેવાકીય શિબિરો'
+                  : 'Gatherings, health camps, and cultural programs for the whole family.'}
               </p>
             </div>
+            <Link
+              to="/events"
+              className="inline-flex items-center gap-gutter-xs text-secondary hover:text-primary font-label text-label-lg shrink-0"
+            >
+              <span>{t('viewAll')}</span>
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </Link>
+          </div>
 
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+          {upcomingEvents.length === 0 ? (
+            <div className="bg-surface border border-outline rounded p-gutter-xl text-center text-body-md text-on-surface-muted">
+              {isGujarati
+                ? 'હાલમાં કોઈ આગામી કાર્યક્રમ જાહેર થયેલ નથી.'
+                : 'No upcoming events scheduled at the moment.'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              {upcomingEvents.map((event) => (
+                <article
+                  key={event._id}
+                  className="bg-surface border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                >
+                  <div className="flex flex-col gap-gutter-sm">
+                    <span className="self-start px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline font-label text-label-sm">
+                      {event.date}
+                    </span>
+                    <h3 className="font-headline text-title-lg text-primary line-clamp-2">
+                      {isGujarati ? event.titleGujarati : event.titleEnglish || event.titleGujarati}
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-muted">
+                      {event.venue}
+                      {event.city ? `, ${event.city}` : ''}
+                    </p>
+                  </div>
+                  <footer className="pt-gutter-md border-t border-outline-subtle">
+                    <Link
+                      to="/events"
+                      className="inline-flex items-center justify-center gap-gutter-sm w-full min-h-[48px] px-gutter-lg rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change font-label text-label-lg"
+                    >
+                      <Ticket className="w-5 h-5" aria-hidden="true" />
+                      <span>{t('registerNow')}</span>
+                    </Link>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 7: COMMUNITY NEWS & CALM BESNU NOTICES */}
+      <section className="py-section-sm sm:py-section-lg bg-surface border-y border-outline-subtle">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          {/* Community News */}
+          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div className="flex items-end justify-between gap-gutter-sm">
+              <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+                {t('latestNews')}
+              </h2>
               <Link
-                to="/donations"
-                className="py-3.5 px-6 rounded-xl text-center font-bold text-navy-950 bg-gradient-to-r from-gold-400 to-amber-300 hover:from-gold-300 hover:to-amber-200 transition shadow-md flex items-center justify-center gap-2"
+                to="/news"
+                className="inline-flex items-center gap-1 text-secondary hover:text-primary font-label text-label-md shrink-0"
               >
-                <Heart className="w-4 h-4 text-red-600 fill-red-600" />
-                <span>{t('donateNow')}</span>
-              </Link>
-              <Link
-                to="/donations"
-                className="py-3 px-6 rounded-xl text-center font-semibold text-xs text-slate-300 hover:text-white bg-navy-800/80 border border-navy-700 transition"
-              >
-                {isGujarati ? 'મુખ્ય દાતાઓની યાદી જુઓ' : 'View Donors Honor Roll'}
+                <span>{t('viewAll')}</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+
+            {regularNews.length === 0 ? (
+              <div className="bg-background border border-outline rounded p-gutter-lg text-body-md text-on-surface-muted">
+                {isGujarati ? 'હાલમાં કોઈ નવા સમાચાર નથી.' : 'No announcements posted yet.'}
+              </div>
+            ) : (
+              regularNews.map((item) => (
+                <article
+                  key={item._id}
+                  className="bg-background border border-outline rounded p-gutter-lg flex flex-col gap-gutter-xs"
+                >
+                  <span className="font-label text-label-sm text-secondary">
+                    {item.category} • {item.publishDate}
+                  </span>
+                  <h3 className="font-headline text-title-lg text-primary">
+                    {isGujarati ? item.titleGujarati : item.titleEnglish || item.titleGujarati}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface-muted line-clamp-2">
+                    {isGujarati ? item.contentGujarati : item.contentEnglish || item.contentGujarati}
+                  </p>
+                </article>
+              ))
+            )}
+          </div>
+
+          {/* Calm Besnu Notices */}
+          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+              {isGujarati ? 'બેસણું / શ્રદ્ધાંજલિ નોટિસ' : 'Besnu Notices • બેસણું'}
+            </h2>
+
+            {besnuNotices.length === 0 ? (
+              <div className="bg-besnu-surface border border-outline-subtle rounded p-gutter-lg text-body-md text-on-surface-muted">
+                {isGujarati ? 'હાલમાં કોઈ બેસણું નોટિસ નથી.' : 'No condolence notices at present.'}
+              </div>
+            ) : (
+              besnuNotices.map((item) => (
+                <article
+                  key={item._id}
+                  className="bg-besnu-surface border border-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-xs"
+                >
+                  <span className="font-label text-label-sm text-on-surface-muted">
+                    {isGujarati ? 'શ્રદ્ધાંજલિ' : 'Shraddhanjali'} • {item.publishDate}
+                  </span>
+                  <h3 className="font-headline text-title-lg text-primary">
+                    {isGujarati ? item.titleGujarati : item.titleEnglish || item.titleGujarati}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface line-clamp-3">
+                    {isGujarati ? item.contentGujarati : item.contentEnglish || item.contentGujarati}
+                  </p>
+                </article>
+              ))
+            )}
           </div>
         </div>
       </section>
 
-      {/* Global Community Search Modal */}
+      {/* SECTION 8: COMMUNITY GALLERY PREVIEW */}
+      <section className="py-section-sm sm:py-section-lg bg-background">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div className="flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+                {t('photoSpotlight')}
+              </h2>
+              <p className="font-body text-body-md text-on-surface-muted">
+                {isGujarati
+                  ? 'સમાજના મહોત્સવો, સન્માન સમારોહ અને સેવાકીય પ્રવૃત્તિઓની સ્મૃતિઓ'
+                  : 'Moments from our gatherings, student awards, and seva initiatives.'}
+              </p>
+            </div>
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-gutter-xs text-secondary hover:text-primary font-label text-label-lg shrink-0"
+            >
+              <span>{t('viewAll')}</span>
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {featuredPhotos.length === 0 ? (
+            <div className="bg-surface border border-outline rounded p-gutter-xl text-center space-y-2">
+              <Images className="w-10 h-10 text-on-surface-muted mx-auto" aria-hidden="true" />
+              <p className="font-body text-body-md text-on-surface-muted">
+                {isGujarati
+                  ? 'હજુ સુધી કોઈ ફોટો કે વિડિયો ઉમેરેલ નથી. એડમિન / સુપર એડમિન દ્વારા અપલોડ કરવામાં આવશે.'
+                  : 'No photos or videos added yet. Admin / Super Admin will upload soon.'}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+              {featuredPhotos.map((photo) => {
+                const isVideo =
+                  photo.mediaType === 'video' ||
+                  /\.(mp4|webm|mov|avi|mkv|m4v)(\?|$)/i.test(photo.imageUrl || '');
+                return (
+                  <Link
+                    key={photo._id}
+                    to="/gallery"
+                    className="group bg-surface border border-outline hover:border-primary rounded overflow-hidden flex flex-col transition-colors duration-state-change"
+                  >
+                    <div className="relative h-52 bg-primary">
+                      {isVideo ? (
+                        <video src={photo.imageUrl} className="w-full h-full object-cover" muted playsInline />
+                      ) : (
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.titleGujarati}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                      {isVideo && (
+                        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary text-sand border border-outline font-label text-label-sm">
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>VIDEO</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-gutter-md flex flex-col gap-gutter-xs">
+                      <span className="font-title text-title-md text-primary line-clamp-1">
+                        {isGujarati ? photo.titleGujarati : photo.titleEnglish || photo.titleGujarati}
+                      </span>
+                      <span className="font-label text-label-sm text-on-surface-muted line-clamp-1">
+                        {photo.albumName || (isGujarati ? 'વાર્ષિક મહોત્સવ' : 'Annual Fest')}
+                        {photo.caption ? ` • ${photo.caption}` : ''}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 9: DONATION CALLOUT BANNER */}
+      <section className="py-section-sm bg-background pb-section-lg">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl">
+          <div className="bg-primary text-on-primary border border-outline rounded p-gutter-lg sm:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+            <div className="flex flex-col gap-gutter-sm max-w-2xl">
+              <span className="font-label text-label-md text-sand">
+                {isGujarati ? 'દાન અને સેવા • Seva & Contribution' : 'Seva & Contribution • દાન અને સેવા'}
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
+                {isGujarati
+                  ? 'સમાજ ભવન, વિદ્યાર્થી શિક્ષણ સહાય, તબીબી રાહત અને ગૌ સેવામાં સહયોગ આપો'
+                  : 'Support Samaj Bhavan, Education Aid, Medical Relief & Gau Seva'}
+              </h2>
+              <p className="font-body text-body-md text-on-primary/90">
+                {isGujarati
+                  ? 'આપનું દરેક દાન ટ્રસ્ટ દ્વારા ચકાસવામાં આવે છે અને પારદર્શક રસીદ તથા દાતાઓની યાદી ઉપલબ્ધ રહે છે.'
+                  : 'Every contribution is verified by Trust administrators with instant downloadable receipts and transparent honor roll records.'}
+              </p>
+            </div>
+            <Link
+              to="/donations"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-sm rounded bg-sand text-on-sand hover:bg-surface transition-colors duration-state-change font-label text-label-lg shrink-0"
+            >
+              <HeartHandshake className="w-5 h-5" aria-hidden="true" />
+              <span>{t('donateNow')}</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <GlobalSearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}

@@ -35,7 +35,7 @@ export default function App() {
       <LanguageProvider>
         <NotificationProvider>
           <AuthProvider>
-            <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-hidden">
+            <div className="min-h-screen flex flex-col bg-background text-on-background overflow-x-hidden">
               <Navbar />
 
               <main className="flex-1">

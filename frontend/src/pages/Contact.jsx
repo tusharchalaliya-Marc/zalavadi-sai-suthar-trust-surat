@@ -51,72 +51,72 @@ export default function Contact() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm sm:py-section-lg space-y-10">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="px-3.5 py-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+        <span className="inline-block px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline font-label text-label-sm uppercase tracking-wider">
           {t('contact')}
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-navy-950">
+        <h1 className="font-display text-display-lg-mobile sm:text-headline-lg text-primary">
           {isGujarati ? 'સમાજ કાર્યાલય સંપર્ક અને રજૂઆત' : 'Contact Society Bhavan & Administration'}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
+        <p className="font-body text-body-md text-on-surface-muted">
           {isGujarati
             ? 'કોઈપણ પૂછપરછ, સૂચન અથવા સેવાકીય સહાયતા માટે અમારો સંપર્ક કરો.'
             : 'Reach out to our committee for inquiries, grievance submissions, or community services.'}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left: Contact Info & Committee Office */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="bg-navy-950 text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-elevated border-t-4 border-gold-500">
-            <h3 className="text-xl font-bold text-white">
+        <div className="lg:col-span-5 space-y-gutter-lg">
+          <div className="bg-primary text-on-primary rounded p-gutter-lg sm:p-gutter-xl space-y-5 border border-outline">
+            <h3 className="font-headline text-title-lg text-on-primary">
               {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન સુરત' : 'Zalavadi Sai Suthar Samaj Bhavan Surat'}
             </h3>
 
-            <div className="space-y-4 text-xs text-slate-300">
+            <div className="space-y-4 font-body text-body-md text-on-primary/90">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
+                <MapPin className="w-5 h-5 text-sand shrink-0 mt-1" />
+                <span>
                   ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ કાર્યાલય, સુરત, ગુજરાત, ભારત.
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-gold-400 shrink-0" />
-                <span>+91 79 2685 4321 / +91 98250 12345</span>
+                <Phone className="w-5 h-5 text-sand shrink-0" />
+                <span className="tabular-nums">+91 98250 12345</span>
               </div>
 
               <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-gold-400 shrink-0" />
-                <span>info@samastgujarati.org</span>
+                <Mail className="w-5 h-5 text-sand shrink-0" />
+                <span className="break-all">contact@zalawadisuthartrust.org</span>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-sand shrink-0 mt-1" />
                 <span>
-                  <strong>કાર્યાલય સમય:</strong> સોમવાર થી શનિવાર: સવારે ૯:૩૦ થી સાંજે ૬:૩૦ (રવિવારે પૂર્વ મંજૂરીથી)
+                  <strong>કાર્યાલય સમય:</strong> સોમવાર થી શનિવાર: સવારે ૯:૩૦ થી સાંજે ૬:૩૦
                 </span>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-navy-800">
+            <div className="pt-gutter-sm border-t border-outline/25">
               <a
                 href="https://maps.google.com"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 underline font-semibold"
+                className="inline-flex items-center gap-1.5 font-label text-label-md text-sand hover:text-on-primary underline"
               >
-                <span>ગૂગલ મેપ પર ડિરેક્શન જુઓ</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>{isGujarati ? 'ગૂગલ મેપ પર ડિરેક્શન જુઓ' : 'View Directions on Google Maps'}</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           {/* Key Office Bearers Quick Card */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft space-y-3 text-xs">
-            <h4 className="font-bold text-sm text-navy-950 uppercase tracking-wider">મુખ્ય સંપર્ક અગ્રણીઓ</h4>
+          <div className="bg-surface rounded p-gutter-lg border border-outline space-y-3 font-body text-label-md">
+            <h4 className="font-headline text-title-md text-primary uppercase tracking-wider">મુખ્ય સંપર્ક અગ્રણીઓ</h4>
             <div className="divide-y divide-slate-100">
               <div className="py-2.5 flex items-center justify-between">
                 <div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, Mail, MapPin, MessageSquare, ShieldCheck, Users, Award } from 'lucide-react';
 import { api } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
+import { getMemberAvatar } from '../utils/avatar';
 
 export default function Committee() {
   const { t, isGujarati } = useLanguage();
@@ -35,32 +36,32 @@ export default function Committee() {
     : members.filter(m => m.roleCategory === selectedCategory);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-section-sm sm:py-section-lg space-y-8">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="px-3.5 py-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+        <span className="inline-block px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline font-label text-label-sm uppercase tracking-wider">
           {t('committee')}
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-navy-950">
+        <h1 className="font-display text-display-lg-mobile sm:text-headline-lg text-primary">
           {isGujarati ? 'સમાજ કારોબારી સમિતિ અને ટ્રસ્ટી મંડળ' : 'Executive Committee & Board of Trustees'}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
+        <p className="font-body text-body-md text-on-surface-muted">
           {isGujarati
-            ? 'સમાજ સેવા, સંગઠન અને સુવહીવટ માટે સમર્પિત આગેવાનો (સત્ર: ૨૦૨૪-૨૦૨૭)'
+            ? 'સમાજ સેવા, સંગઠન અને સુવહીવટ માટે સમર્પિત આગેવાનો'
             : 'Dedicated leaders and office bearers serving the community with transparency and integrity.'}
         </p>
       </div>
 
       {/* Category Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
         {categories.map(cat => (
           <button
             key={cat.id}
             onClick={() => setSelectedCategory(cat.id)}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+            className={`min-h-[44px] px-gutter-md rounded-full font-label text-label-md transition-colors duration-state-change ${
               selectedCategory === cat.id
-                ? 'bg-navy-950 text-gold-400 shadow-md'
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface text-on-surface hover:bg-sand-tint border border-outline'
             }`}
           >
             {isGujarati ? cat.nameGujarati : cat.nameEnglish}
@@ -70,39 +71,41 @@ export default function Committee() {
 
       {/* Grid of Committee Members */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-body text-body-md">{t('loading')}</div>
       ) : filteredMembers.length === 0 ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('noData')}</div>
+        <div className="bg-surface border border-outline rounded p-gutter-xl text-center text-on-surface-muted font-body text-body-md">
+          {isGujarati ? 'કારોબારી સમિતિની વિગતો ટૂંક સમયમાં અપડેટ કરવામાં આવશે.' : t('noData')}
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
           {filteredMembers.map(member => (
             <div
               key={member._id}
-              className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-card hover-lift flex flex-col justify-between space-y-5 text-center relative overflow-hidden"
+              className="bg-surface rounded border border-outline hover:border-primary p-gutter-lg flex flex-col justify-between space-y-5 text-center relative overflow-hidden transition-colors"
             >
               {/* Designation Ribbon */}
-              <div className="absolute top-0 right-0 left-0 bg-gradient-to-r from-navy-950 to-navy-900 text-gold-400 py-1.5 px-4 text-xs font-bold uppercase tracking-wider shadow-sm">
+              <div className="bg-primary text-sand py-1.5 px-4 font-label text-label-sm uppercase tracking-wider rounded">
                 {isGujarati ? member.designationGujarati : member.designationEnglish}
               </div>
 
               {/* Photo & Identity */}
-              <div className="pt-6 space-y-4">
+              <div className="space-y-4">
                 <div className="relative inline-block mx-auto">
                   <img
-                    src={member.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'}
+                    src={getMemberAvatar(member)}
                     alt={member.nameGujarati}
-                    className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-cover shadow-md border-4 border-gold-400 mx-auto"
+                    className="w-32 h-32 rounded object-cover border border-outline mx-auto"
                   />
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-navy-950">
+                  <h3 className="font-headline text-title-lg text-primary">
                     {isGujarati ? member.nameGujarati : member.nameEnglish}
                   </h3>
                   {isGujarati && (
-                    <p className="text-xs text-slate-500 font-medium mt-0.5">{member.nameEnglish}</p>
+                    <p className="font-label text-label-sm text-on-surface-muted mt-0.5">{member.nameEnglish}</p>
                   )}
-                  <p className="text-xs text-gold-600 font-semibold mt-1 flex items-center justify-center gap-1">
+                  <p className="font-label text-label-sm text-secondary mt-1 flex items-center justify-center gap-1">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{member.village || 'ગુજરાત'}</span>
                   </p>

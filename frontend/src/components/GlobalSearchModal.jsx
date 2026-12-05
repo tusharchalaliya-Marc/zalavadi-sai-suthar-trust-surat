@@ -65,23 +65,24 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-navy-950/70 backdrop-blur-sm flex items-start justify-center p-4 sm:p-6 md:p-20">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-elevated overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-primary/60 flex items-start justify-center p-4 sm:p-6 md:p-20">
+      <div className="relative w-full max-w-2xl bg-surface rounded border border-primary overflow-hidden">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-slate-200 bg-slate-50/50">
-          <Search className="w-5 h-5 text-gold-600 shrink-0" />
+        <div className="flex items-center px-gutter-md py-gutter-sm border-b border-outline bg-sand-tint">
+          <Search className="w-5 h-5 text-secondary shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={isGujarati ? "સભ્ય, પરિવાર, વ્યવસાય, ગામ કે સમાચાર શોધો..." : "Search members, families, business, events..."}
-            className="w-full px-3 py-1.5 bg-transparent border-none text-slate-800 text-base placeholder-slate-400 focus:outline-none focus:ring-0"
+            className="w-full min-h-[48px] px-3 bg-transparent border-none text-on-surface text-body-md placeholder-on-surface-muted focus:outline-none focus:ring-0"
           />
-          {loading && <Loader2 className="w-5 h-5 text-gold-500 animate-spin shrink-0 mr-2" />}
+          {loading && <Loader2 className="w-5 h-5 text-secondary animate-spin shrink-0 mr-2" />}
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-on-surface-muted hover:text-primary hover:bg-surface transition-colors"
+            aria-label="Close Search"
           >
             <X className="w-5 h-5" />
           </button>

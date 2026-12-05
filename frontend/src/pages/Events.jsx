@@ -94,35 +94,35 @@ export default function Events() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-subtle pb-6">
         <div>
-          <span className="px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
             {t('events')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'સમાજ કાર્યક્રમો અને મહોત્સવો' : 'Events & Programs'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati ? 'સમાજના આગામી ઉત્સવો, વાર્ષિક સભા અને સેવાકીય પ્રવૃત્તિઓ' : 'Community gatherings, sports tournaments, and annual meets.'}
           </p>
         </div>
 
         {/* Status Tabs: Upcoming vs Past */}
-        <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+        <div className="flex items-center gap-2 bg-surface-container p-1 rounded border border-outline">
           <button
             onClick={() => setActiveTab('upcoming')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-              activeTab === 'upcoming' ? 'bg-navy-950 text-gold-400 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            className={`px-4 min-h-[42px] rounded text-label-md font-semibold transition ${
+              activeTab === 'upcoming' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:text-primary'
             }`}
           >
             {isGujarati ? 'આગામી કાર્યક્રમો' : 'Upcoming Events'}
           </button>
           <button
             onClick={() => setActiveTab('completed')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-              activeTab === 'completed' ? 'bg-navy-950 text-gold-400 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            className={`px-4 min-h-[42px] rounded text-label-md font-semibold transition ${
+              activeTab === 'completed' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:text-primary'
             }`}
           >
             {isGujarati ? 'ભૂતકાળના કાર્યક્રમો' : 'Past Events'}
@@ -136,10 +136,10 @@ export default function Events() {
           <button
             key={c.id}
             onClick={() => setSelectedCategory(c.id)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+            className={`px-4 min-h-[42px] rounded text-label-md font-semibold transition ${
               selectedCategory === c.id
-                ? 'bg-gold-500 text-navy-950 shadow-sm'
-                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                ? 'bg-secondary text-on-secondary'
+                : 'bg-surface text-on-surface-muted hover:bg-sand-tint hover:text-primary border border-outline'
             }`}
           >
             {c.label}
@@ -149,18 +149,18 @@ export default function Events() {
 
       {/* Events Grid */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : events.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-navy-950">{isGujarati ? 'આ શ્રેણીમાં કોઈ કાર્યક્રમ નથી' : 'No events found'}</p>
+        <div className="text-center py-20 bg-surface rounded border border-outline">
+          <Calendar className="w-12 h-12 text-outline mx-auto mb-2" />
+          <p className="text-sm font-bold text-primary">{isGujarati ? 'આ શ્રેણીમાં કોઈ કાર્યક્રમ નથી' : 'No events found'}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {events.map(event => (
             <div
               key={event._id}
-              className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-card hover-lift flex flex-col justify-between"
+              className="bg-surface rounded border border-outline overflow-hidden hover-lift flex flex-col justify-between"
             >
               <div>
                 <div className="relative h-52 overflow-hidden">

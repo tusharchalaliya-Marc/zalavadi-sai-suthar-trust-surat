@@ -114,10 +114,10 @@ export default function Business() {
           <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
             {t('business')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'સમાજ વેપાર અને ઉદ્યોગ ડિરેક્ટરી' : 'Community Business Directory'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati
               ? 'સમાજના ઉદ્યોગપતિઓ, વેપારીઓ અને પ્રોફેશનલ્સનું નેટવર્કિંગ પ્લેટફોર્મ'
               : 'Connecting community entrepreneurs, manufacturers, and professionals.'}
@@ -132,7 +132,7 @@ export default function Business() {
             }
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-500 to-amber-400 text-navy-950 hover:from-gold-400 hover:to-amber-300 shadow-sm transition"
+          className="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded font-bold text-sm bg-primary text-on-primary hover:bg-maroon transition"
         >
           <Plus className="w-4 h-4" />
           <span>{isGujarati ? 'મારો વ્યવસાય ઉમેરો' : 'Add My Business'}</span>
@@ -140,17 +140,17 @@ export default function Business() {
       </div>
 
       {/* Filter Tabs & Search */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft space-y-4">
+      <div className="bg-surface p-5 rounded border border-outline space-y-4">
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-outline-subtle pb-3">
           {categories.map(c => (
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              className={`px-3.5 min-h-[40px] rounded text-label-md font-semibold transition ${
                 category === c.id
-                  ? 'bg-navy-950 text-gold-400 shadow-sm'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-background text-on-surface-muted hover:bg-sand-tint hover:text-primary border border-outline-subtle'
               }`}
             >
               {c.label}
@@ -161,21 +161,21 @@ export default function Business() {
         {/* Search input */}
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-on-surface-muted absolute left-3 top-3.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isGujarati ? 'વ્યવસાયનું નામ, માલિકનું નામ અથવા કીવર્ડ...' : 'Business name, owner, keyword...'}
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="w-full pl-9 pr-3 min-h-[44px] text-sm rounded border border-outline bg-background focus:outline-none focus:border-primary"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full sm:w-auto py-2 px-5 rounded-xl bg-navy-950 text-gold-400 font-bold text-xs hover:bg-navy-900 transition flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto min-h-[44px] px-6 rounded bg-primary text-on-primary font-bold text-sm hover:bg-maroon transition flex items-center justify-center gap-1.5"
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="w-4 h-4" />
             <span>{t('search')}</span>
           </button>
         </form>
@@ -183,25 +183,25 @@ export default function Business() {
 
       {/* Businesses Grid */}
       {loading ? (
-        <div className="text-center py-20 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-20 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : businesses.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-navy-950">{isGujarati ? 'કોઈ વ્યવસાય મળ્યો નથી' : 'No businesses found'}</p>
+        <div className="text-center py-20 bg-surface rounded border border-outline">
+          <Briefcase className="w-12 h-12 text-outline mx-auto mb-2" />
+          <p className="text-sm font-bold text-primary">{isGujarati ? 'કોઈ વ્યવસાય મળ્યો નથી' : 'No businesses found'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {businesses.map(b => (
             <div
               key={b._id}
-              className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-card hover-lift flex flex-col justify-between space-y-4"
+              className="bg-surface rounded border border-outline p-6 hover-lift flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-start gap-3.5">
                   <img
                     src={b.logo || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80'}
                     alt={b.businessName}
-                    className="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0"
+                    className="w-16 h-16 rounded object-cover border border-outline shrink-0"
                   />
                   <div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 uppercase tracking-wider">

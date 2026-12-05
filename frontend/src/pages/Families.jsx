@@ -48,39 +48,39 @@ export default function Families() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-subtle pb-6">
         <div>
-          <span className="px-3 py-1 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded bg-sand-tint text-primary text-xs font-bold uppercase tracking-wider border border-outline">
             {t('directory')}
           </span>
-          <h1 className="text-3xl font-extrabold text-navy-950 mt-1">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
             {isGujarati ? 'પરિવાર ડિરેક્ટરી (Family Directory)' : 'Family Directory'}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati ? 'સમાજના પરિવાર વૃક્ષ અને મોભીઓની યાદી' : 'Community families and registered households'}
           </p>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft">
+      <div className="bg-surface p-5 rounded border border-outline">
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-on-surface-muted absolute left-3 top-3.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isGujarati ? 'પરિવારનું નામ, મોભીનું નામ અથવા ગામ...' : 'Family name, head, village...'}
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="w-full pl-9 pr-3 min-h-[44px] text-sm rounded border border-outline bg-background focus:outline-none focus:border-primary"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full sm:w-auto py-2 px-5 rounded-xl bg-navy-950 text-gold-400 font-bold text-xs hover:bg-navy-900 transition flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto min-h-[44px] px-6 rounded bg-primary text-on-primary font-bold text-sm hover:bg-maroon transition flex items-center justify-center gap-1.5"
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="w-4 h-4" />
             <span>{t('search')}</span>
           </button>
         </form>
@@ -88,50 +88,50 @@ export default function Families() {
 
       {/* Families Grid */}
       {loading ? (
-        <div className="text-center py-24 text-slate-500 font-medium">{t('loading')}</div>
+        <div className="text-center py-24 text-on-surface-muted font-medium">{t('loading')}</div>
       ) : families.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-soft">
-          <Home className="w-12 h-12 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-lg font-bold text-navy-950">{isGujarati ? 'કોઈ પરિવાર મળ્યો નથી' : 'No Families Found'}</h3>
-          <p className="text-xs text-slate-500 mt-1">{isGujarati ? 'શોધ શબ્દ બદલીને ફરી તપાસો.' : 'Try a different search query.'}</p>
+        <div className="text-center py-20 bg-surface rounded border border-outline">
+          <Home className="w-12 h-12 text-outline mx-auto mb-2" />
+          <h3 className="font-headline text-lg font-bold text-primary">{isGujarati ? 'કોઈ પરિવાર મળ્યો નથી' : 'No Families Found'}</h3>
+          <p className="text-xs text-on-surface-muted mt-1">{isGujarati ? 'શોધ શબ્દ બદલીને ફરી તપાસો.' : 'Try a different search query.'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {families.map(family => (
             <div
               key={family._id}
-              className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-card hover-lift flex flex-col justify-between space-y-4"
+              className="bg-surface rounded border border-outline p-6 hover-lift flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-gold-100 text-gold-900">
+                  <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-sand-tint text-primary border border-outline">
                     {family.familyCode}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 bg-navy-50 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-primary bg-surface-container px-2.5 py-0.5 rounded border border-outline-subtle">
                     <Users className="w-3.5 h-3.5" />
                     <span>{family.totalMembers || (family.members && family.members.length) || 1} સભ્યો</span>
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-navy-950">
+                  <h3 className="font-headline text-lg font-bold text-primary">
                     {isGujarati ? family.familyNameGujarati : family.familyNameEnglish}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-on-surface-muted mt-0.5">
                     {isGujarati ? 'પરિવારના મોભી:' : 'Family Head:'}{' '}
-                    <strong className="text-slate-800">{family.headName}</strong>
+                    <strong className="text-on-surface">{family.headName}</strong>
                   </p>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
+                <div className="space-y-1.5 text-xs text-on-surface-muted pt-2 border-t border-outline-subtle">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-gold-600 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span>{family.nativeVillage} • {family.currentCity}</span>
                   </div>
 
                   {family.contactPhone && (
                     <div className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
                       <span className="font-mono">{family.contactPhone}</span>
                     </div>
                   )}

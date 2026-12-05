@@ -3,25 +3,28 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Menu,
   X,
-  Globe,
   User,
   LogOut,
   ChevronDown,
-  Phone,
-  Heart,
+  PhoneCall,
+  HeartHandshake,
   ShieldCheck,
   Building2,
   Users,
   GraduationCap,
   Calendar,
   Newspaper,
-  Image,
+  Images,
   Layers,
-  Sparkles,
   Settings,
-  HelpCircle,
-  Lock,
-  Mail
+  Mail,
+  Home,
+  Briefcase,
+  LogIn,
+  UserPlus,
+  Megaphone,
+  LayoutDashboard,
+  Shield
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -93,101 +96,108 @@ export default function Navbar() {
     navigate('/');
   };
 
-  const toggleLanguage = () => {
-    setLanguage(language === 'gu' ? 'en' : 'gu');
-  };
-
   const navLinkClass = ({ isActive }) =>
-    `px-2 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-sm font-medium rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap ${isActive
-      ? 'text-gold-600 bg-navy-900/60 font-semibold shadow-inner'
-      : 'text-slate-200 hover:text-gold-400 hover:bg-navy-800/50'
+    `inline-flex items-center gap-1.5 min-h-[44px] px-2.5 xl:px-3 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
+      isActive
+        ? 'bg-primary text-on-primary'
+        : 'text-on-surface hover:bg-sand-tint hover:text-primary'
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full shadow-elevated bg-navy-950 border-b border-navy-800/80">
-        {/* Cultural Top Saffron Strip with Announcements & Emergency Helpline */}
-        <div className="bg-gradient-to-r from-gold-600 via-amber-500 to-gold-600 text-navy-950 px-4 py-1.5 text-xs font-semibold shadow-sm">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 overflow-hidden truncate min-w-0">
-              <span className="bg-navy-950 text-gold-400 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0">
-                {t('urgentNotice')}
-              </span>
-              <span className="truncate text-[11px] sm:text-xs">
-                {isGujarati
-                  ? 'વાર્ષિક સ્નેહ મિલન અને તેજસ્વી વિદ્યાર્થી સન્માન સમારોહ આગામી રવિવારે - સર્વ જ્ઞાતિજનોને હાર્દિક આમંત્રણ!'
-                  : 'Annual Gathering & Merit Student Felicitation Ceremony this Sunday - Warm welcome to all members!'}
-              </span>
-            </div>
+      {/* GLOBAL TOP STRIP */}
+      <div className="bg-primary text-on-primary border-b border-outline/30">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm min-w-0 flex-1">
+            <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary border border-outline/40 shrink-0">
+              <Megaphone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="font-label text-label-sm">{t('urgentNotice')}</span>
+            </span>
+            <p className="font-label text-label-sm sm:text-label-md text-on-primary truncate">
+              {isGujarati
+                ? 'વાર્ષિક સ્નેહ મિલન અને તેજસ્વી વિદ્યાર્થી સન્માન સમારોહ — સર્વ જ્ઞાતિજનોને હાર્દિક આમંત્રણ!'
+                : 'Annual Snehmilan & Education Scholarship Applications open — Warm welcome to all families!'}
+            </p>
+          </div>
 
-            <div className="hidden md:flex items-center gap-3 shrink-0 text-navy-950">
-              <a href="tel:+919825012345" className="flex items-center gap-1 hover:underline">
-                <Phone className="w-3.5 h-3.5" />
-                <span>{isGujarati ? '+91 98250 12345 (૨૪x૭ હેલ્પલાઇન)' : '+91 98250 12345 (24x7 Helpline)'}</span>
-              </a>
+          <div className="hidden md:flex items-center gap-gutter-lg shrink-0">
+            <a
+              href="tel:+919825012345"
+              className="inline-flex items-center gap-gutter-xs text-on-primary hover:text-sand transition-colors duration-state-change"
+            >
+              <PhoneCall className="w-4 h-4 text-sand" aria-hidden="true" />
+              <span className="font-label text-label-md tabular-nums">
+                {isGujarati ? '૨૪x૭ હેલ્પલાઇન: +91 98250 12345' : '24x7 Helpline: +91 98250 12345'}
+              </span>
+            </a>
 
-              {/* Direct Admin Portal Gateway */}
-              <Link
-                to="/admin/login"
-                className="flex items-center gap-1 px-2.5 py-0.5 rounded bg-navy-950 text-gold-300 hover:text-white transition text-xs font-semibold shadow-xs"
-                title="Administrator Portal"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-                <span>{isGujarati ? 'સંચાલક પ્રવેશ (Admin)' : 'Admin Portal'}</span>
-              </Link>
-            </div>
+            <Link
+              to="/admin/login"
+              className="inline-flex items-center gap-gutter-xs text-sand hover:text-on-primary transition-colors duration-state-change"
+              title="Administrator Portal"
+            >
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span className="font-label text-label-md">
+                {isGujarati ? 'સંચાલક પ્રવેશ' : 'Admin Portal'}
+              </span>
+            </Link>
           </div>
         </div>
+      </div>
 
-        {/* Main Header / Brand row */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Logo & Samaj Name */}
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 flex items-center justify-center shadow-md border-2 border-gold-300 transform group-hover:scale-105 transition-transform duration-300 shrink-0">
-              <span className="text-navy-950 text-lg sm:text-2xl font-black font-serif">ॐ</span>
+      {/* GLOBAL HEADER & NAVIGATION */}
+      <header className="sticky top-0 z-40 w-full bg-surface border-b border-outline">
+        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-sm sm:py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
+          {/* Brand: Om Emblem + Trust Name + Tagline */}
+          <Link to="/" className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0 group">
+            <div
+              className="w-11 h-11 sm:w-14 sm:h-14 rounded bg-primary text-sand flex items-center justify-center border border-outline shrink-0"
+              aria-hidden="true"
+            >
+              <span className="font-headline text-2xl sm:text-3xl font-bold leading-none">ॐ</span>
             </div>
-            <div className="min-w-0">
-              <div className="text-sm sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight text-white group-hover:text-gold-400 transition-colors leading-snug line-clamp-2 sm:line-clamp-1">
-                {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત' : 'Zalavadi Sai Suthar Charitable Trust Surat'}
-              </div>
-              <div className="text-[10px] sm:text-xs text-gold-400 font-medium tracking-wide flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                <span>{isGujarati ? 'સંગઠન • શિક્ષણ • સેવા' : 'Unity • Education • Service'}</span>
-                <span className="text-slate-500 hidden sm:inline">•</span>
-                <span className="text-slate-400 text-[10px] sm:text-[11px] hidden sm:inline">Reg: GUJ/SND/F-19421</span>
-              </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-headline text-title-md sm:text-title-lg text-primary leading-tight line-clamp-2 sm:line-clamp-1 group-hover:text-secondary transition-colors duration-state-change">
+                {isGujarati
+                  ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
+                  : 'Zalavadi Sai Suthar Charitable Trust Surat'}
+              </span>
+              <span className="font-label text-label-sm sm:text-label-md text-secondary truncate">
+                {isGujarati ? 'સંગઠન • શિક્ષણ • સેવા' : 'Unity • Education • Service'}
+              </span>
             </div>
           </Link>
 
-          {/* Right Action Icons: Auth Buttons & Settings */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* User Account / Login State */}
+          {/* Right Auth & Settings Controls */}
+          <div className="flex items-center gap-gutter-sm shrink-0">
             {isAuthenticated ? (
               <div className="relative user-dropdown-container">
                 <button
+                  type="button"
                   onClick={() => {
                     setUserDropdownOpen(!userDropdownOpen);
                     setSettingsDropdownOpen(false);
                     setActiveNavDropdown(null);
                   }}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 transition text-sm"
+                  className="inline-flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm sm:px-gutter-md py-gutter-xs rounded bg-sand-tint text-primary border border-outline hover:border-primary transition-colors duration-state-change"
                 >
-                  <div className="w-7 h-7 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center text-xs">
+                  <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm shrink-0">
                     {user?.memberProfile?.fullNameEnglish?.[0] || user?.email?.[0]?.toUpperCase() || 'U'}
-                  </div>
-                  <span className="hidden md:inline font-medium text-xs max-w-[120px] truncate">
+                  </span>
+                  <span className="hidden md:inline font-label text-label-md max-w-[140px] truncate">
                     {user?.memberProfile?.fullNameGujarati || user?.email?.split('@')[0]}
                   </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                  <ChevronDown className="w-4 h-4 shrink-0" />
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white text-slate-800 shadow-elevated border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-4 py-2 border-b border-slate-100">
-                      <p className="text-xs font-medium text-slate-500">{t('login')}</p>
-                      <p className="text-sm font-bold text-navy-900 truncate">
+                  <div className="absolute right-0 top-14 w-64 bg-surface border border-outline rounded p-gutter-sm z-50">
+                    <div className="px-gutter-sm py-gutter-sm border-b border-outline-subtle mb-gutter-xs">
+                      <p className="font-label text-label-sm text-on-surface-muted">{t('login')}</p>
+                      <p className="font-title text-title-md text-primary truncate">
                         {user?.memberProfile?.fullNameEnglish || user?.email}
                       </p>
-                      <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-semibold rounded-full bg-navy-100 text-navy-800 capitalize">
+                      <span className="inline-block mt-1 px-2.5 py-0.5 font-label text-label-sm rounded-full bg-sand-tint text-primary border border-outline capitalize">
                         {t(user?.role)}
                       </span>
                     </div>
@@ -195,447 +205,408 @@ export default function Navbar() {
                     <Link
                       to={isAdmin ? '/admin' : '/dashboard'}
                       onClick={() => setUserDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 font-medium transition"
+                      className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors duration-state-change"
                     >
-                      <Layers className="w-4 h-4 text-gold-600" />
-                      {isAdmin ? t('adminDashboard') : t('memberDashboard')}
+                      {isAdmin ? (
+                        <Shield className="w-5 h-5 text-secondary shrink-0" />
+                      ) : (
+                        <LayoutDashboard className="w-5 h-5 text-secondary shrink-0" />
+                      )}
+                      <span>{isAdmin ? t('adminDashboard') : t('memberDashboard')}</span>
                     </Link>
 
                     {!isAdmin && (
                       <Link
                         to="/dashboard"
                         onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 font-medium transition"
+                        className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors duration-state-change"
                       >
-                        <User className="w-4 h-4 text-navy-600" />
-                        {isGujarati ? 'મારું પ્રોફાઇલ & સભ્ય કાર્ડ' : 'My Profile & Card'}
+                        <User className="w-5 h-5 text-secondary shrink-0" />
+                        <span>{isGujarati ? 'મારું પ્રોફાઇલ & ID' : 'My Profile & ID'}</span>
                       </Link>
                     )}
 
-                    <div className="border-t border-slate-100 my-1"></div>
+                    <div className="border-t border-outline-subtle my-gutter-xs" />
 
                     <button
+                      type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-medium transition text-left"
+                      className="w-full flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-error-container text-error font-label text-label-md transition-colors duration-state-change text-left"
                     >
-                      <LogOut className="w-4 h-4" />
-                      {t('logout')}
+                      <LogOut className="w-5 h-5 shrink-0" />
+                      <span>{t('logout')}</span>
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="hidden sm:flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-gutter-sm">
                 <Link
                   to="/login"
-                  className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 border border-navy-700 transition shadow-sm whitespace-nowrap"
-                  title="Sign In"
+                  className="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md lg:px-gutter-lg rounded bg-surface text-secondary border border-secondary hover:bg-sand-tint transition-colors duration-state-change font-label text-label-md whitespace-nowrap"
                 >
-                  {isGujarati ? 'પ્રવેશ (Sign In)' : 'Sign In'}
+                  <LogIn className="w-4 h-4" aria-hidden="true" />
+                  <span>{isGujarati ? 'પ્રવેશ' : 'Sign In'}</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-navy-950 bg-gradient-to-r from-gold-500 to-amber-400 hover:from-gold-400 hover:to-amber-300 shadow-sm transition whitespace-nowrap"
-                  title="Sign Up"
+                  className="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md lg:px-gutter-lg rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change font-label text-label-md whitespace-nowrap"
                 >
-                  {isGujarati ? 'નોંધણી (Sign Up)' : 'Sign Up'}
+                  <UserPlus className="w-4 h-4" aria-hidden="true" />
+                  <span>{isGujarati ? 'નોંધણી' : 'Sign Up'}</span>
                 </Link>
               </div>
             )}
 
-            {/* Settings Dropdown (Beside Sign In / Sign Up) */}
+            {/* Settings Button (Beside Sign In / Sign Up) */}
             <div className="relative settings-dropdown-container">
               <button
+                type="button"
                 onClick={() => {
                   setSettingsDropdownOpen(!settingsDropdownOpen);
                   setUserDropdownOpen(false);
                   setActiveNavDropdown(null);
                 }}
-                className={`p-2 rounded-xl border transition text-sm flex items-center justify-center ${
+                className={`inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-sm sm:px-gutter-md rounded border transition-colors duration-state-change ${
                   settingsDropdownOpen
-                    ? 'bg-gold-500 text-navy-950 border-gold-400 shadow-sm'
-                    : 'bg-navy-900 text-slate-300 hover:text-white hover:bg-navy-850 border-navy-700'
+                    ? 'bg-primary text-on-primary border-primary'
+                    : 'bg-surface text-on-surface border-outline hover:bg-sand-tint'
                 }`}
-                title={isGujarati ? 'સેટિંગ્સ & વિકલ્પો' : 'Settings & Options'}
+                aria-label="Settings"
               >
-                <Settings className="w-4 h-4" />
+                <Settings className={`w-5 h-5 ${settingsDropdownOpen ? 'text-sand' : 'text-primary'}`} />
+                <span className="hidden md:inline font-label text-label-md">
+                  {isGujarati ? 'સેટિંગ્સ' : 'Settings'}
+                </span>
               </button>
 
               {settingsDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white text-slate-800 shadow-elevated border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-4 py-2 border-b border-slate-100">
-                    <p className="text-xs font-bold text-navy-950 uppercase tracking-wider">
-                      {isGujarati ? 'સેટિંગ્સ & સેવાઓ' : 'Settings & Services'}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત
-                    </p>
+                <div className="absolute right-0 top-14 w-72 bg-surface border border-outline rounded p-gutter-md z-50 flex flex-col gap-gutter-xs">
+                  {/* Language Toggle inside Settings */}
+                  <div className="flex items-center justify-between pb-gutter-sm border-b border-outline-subtle mb-gutter-xs">
+                    <span className="font-label text-label-md text-on-surface-muted">
+                      Language • ભાષા
+                    </span>
+                    <div className="inline-flex rounded border border-outline overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setLanguage('en')}
+                        className={`px-3 py-1 font-label text-label-sm transition-colors ${
+                          language === 'en'
+                            ? 'bg-primary text-on-primary'
+                            : 'bg-surface text-on-surface hover:bg-sand-tint'
+                        }`}
+                      >
+                        EN
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLanguage('gu')}
+                        className={`px-3 py-1 font-label text-label-sm transition-colors ${
+                          language === 'gu'
+                            ? 'bg-primary text-on-primary'
+                            : 'bg-surface text-on-surface hover:bg-sand-tint'
+                        }`}
+                      >
+                        ગુજરાતી
+                      </button>
+                    </div>
                   </div>
 
-                  {/* 1. Admin Login Option */}
                   <Link
                     to="/login?type=admin"
                     onClick={() => setSettingsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-navy-50 transition border-b border-slate-50"
+                    className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors duration-state-change"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-navy-100 text-navy-950 flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-4 h-4 text-gold-600" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-navy-950">
-                        {isGujarati ? 'સંચાલક પ્રવેશ (Admin Login)' : 'Admin Login'}
-                      </p>
-                      <p className="text-[10px] text-slate-500 font-normal">ટ્રસ્ટી & કારોબારી સમિતિ અધિકૃત</p>
-                    </div>
+                    <ShieldCheck className="w-5 h-5 text-secondary shrink-0" />
+                    <span>{isGujarati ? 'સંચાલક પ્રવેશ (Admin)' : 'Admin Login'}</span>
                   </Link>
 
-                  {/* 2. Language Switch Option */}
-                  <button
-                    onClick={() => {
-                      toggleLanguage();
-                      setSettingsDropdownOpen(false);
-                    }}
-                    className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition text-left"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                        <Globe className="w-4 h-4 text-gold-600" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-slate-800">
-                          {isGujarati ? 'ભાષા (Language)' : 'Language'}
-                        </p>
-                        <p className="text-[10px] text-slate-500 font-normal">
-                          {language === 'gu' ? 'હાલમાં: ગુજરાતી' : 'Current: English'}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-gold-100 text-navy-950 border border-gold-300">
-                      {language === 'gu' ? 'English' : 'ગુજરાતી'}
-                    </span>
-                  </button>
-
-                  {/* 3. Sampark (Contact) Option */}
                   <Link
                     to="/contact"
                     onClick={() => setSettingsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                    className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors duration-state-change"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4 text-gold-600" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-800">
-                        {isGujarati ? 'સંપર્ક (Sampark)' : 'Contact Us'}
-                      </p>
-                      <p className="text-[10px] text-slate-500 font-normal">ટ્રસ્ટ કાર્યાલય સરનામું અને ઈમેલ</p>
-                    </div>
+                    <Mail className="w-5 h-5 text-secondary shrink-0" />
+                    <span>{isGujarati ? 'સંપર્ક (Contact Us)' : 'Contact Us'}</span>
                   </Link>
 
-                  {/* 4. Support / Helpline Option */}
                   <a
                     href="tel:+919825012345"
                     onClick={() => setSettingsDropdownOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition border-t border-slate-50"
+                    className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-sm rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors duration-state-change"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                      <HelpCircle className="w-4 h-4 text-emerald-600" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-800">
-                        {isGujarati ? 'સહાય & હેલ્પલાઇન (Support)' : 'Support Helpline'}
-                      </p>
-                      <p className="text-[10px] text-emerald-700 font-normal">+91 98250 12345 (૨૪x૭)</p>
-                    </div>
+                    <PhoneCall className="w-5 h-5 text-secondary shrink-0" />
+                    <span>{isGujarati ? '૨૪x૭ હેલ્પલાઇન' : '24x7 Helpline'}</span>
                   </a>
                 </div>
               )}
             </div>
 
-            {/* Mobile Hamburger toggle */}
+            {/* Mobile Hamburger Toggle */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-navy-900 focus:outline-none"
+              className="lg:hidden inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded border border-outline bg-surface text-primary hover:bg-sand-tint transition-colors duration-state-change"
+              aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Main Desktop Navigation Bar */}
-        <nav className="hidden lg:block bg-navy-900/90 border-t border-navy-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between min-h-[48px] py-1 gap-2">
-              <div className="flex items-center space-x-0.5 xl:space-x-1">
-                <NavLink to="/" end className={navLinkClass}>
-                  {t('home')}
-                </NavLink>
+        {/* PRIMARY NAVIGATION MENU (Desktop) */}
+        <nav aria-label="Primary Navigation" className="hidden lg:block bg-surface-container border-t border-outline-subtle">
+          <div className="max-w-[1280px] mx-auto px-gutter-xl flex items-center justify-between gap-gutter-sm py-1.5">
+            <div className="flex items-center gap-0.5 xl:gap-1">
+              <NavLink to="/" end className={navLinkClass}>
+                <Home className="w-4 h-4 hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('home')}</span>
+              </NavLink>
 
-                {/* Society Info Dropdown */}
-                <div
-                  className="relative nav-dropdown-container"
-                  onMouseEnter={() => handleNavMouseEnter('about')}
-                  onMouseLeave={handleNavMouseLeave}
+              {/* About Dropdown */}
+              <div
+                className="relative nav-dropdown-container"
+                onMouseEnter={() => handleNavMouseEnter('about')}
+                onMouseLeave={handleNavMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleNavToggle('about')}
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-2.5 xl:px-3 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
+                    activeNavDropdown === 'about'
+                      ? 'bg-sand-tint text-primary'
+                      : 'text-on-surface hover:bg-sand-tint hover:text-primary'
+                  }`}
                 >
-                  <button
-                    onClick={() => handleNavToggle('about')}
-                    className={`px-2 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-sm font-medium rounded-lg flex items-center gap-1 transition whitespace-nowrap ${
-                      activeNavDropdown === 'about'
-                        ? 'text-gold-400 bg-navy-800/80 shadow-inner'
-                        : 'text-slate-200 hover:text-gold-400 hover:bg-navy-800/50'
+                  <span>{t('about')}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-150 ${
+                      activeNavDropdown === 'about' ? 'rotate-180 text-primary' : ''
                     }`}
-                  >
-                    <span>{t('about')}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeNavDropdown === 'about' ? 'rotate-180 text-gold-400' : ''}`} />
-                  </button>
+                  />
+                </button>
 
-                  <div
-                    className={`absolute left-0 top-full pt-1.5 w-52 z-50 transition-all duration-200 ${
-                      activeNavDropdown === 'about'
-                        ? 'opacity-100 visible translate-y-0 pointer-events-auto'
-                        : 'opacity-0 invisible -translate-y-2 pointer-events-none'
-                    }`}
-                  >
-                    <div className="rounded-xl bg-white shadow-elevated border border-slate-200 py-2">
-                      <Link
-                        to="/about"
-                        onClick={() => setActiveNavDropdown(null)}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition"
-                      >
-                        <Building2 className="w-4 h-4 text-gold-600" />
-                        {t('history')}
-                      </Link>
-                      <Link
-                        to="/committee"
-                        onClick={() => setActiveNavDropdown(null)}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition"
-                      >
-                        <ShieldCheck className="w-4 h-4 text-gold-600" />
-                        {t('committee')}
-                      </Link>
-                    </div>
+                <div
+                  className={`absolute left-0 top-full pt-1 w-56 z-50 transition-all duration-150 ${
+                    activeNavDropdown === 'about'
+                      ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                      : 'opacity-0 invisible -translate-y-1 pointer-events-none'
+                  }`}
+                >
+                  <div className="bg-surface border border-outline rounded p-gutter-xs flex flex-col gap-0.5">
+                    <Link
+                      to="/about"
+                      onClick={() => setActiveNavDropdown(null)}
+                      className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors"
+                    >
+                      <Building2 className="w-4 h-4 text-secondary shrink-0" />
+                      <span>{t('history')}</span>
+                    </Link>
+                    <Link
+                      to="/committee"
+                      onClick={() => setActiveNavDropdown(null)}
+                      className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors"
+                    >
+                      <ShieldCheck className="w-4 h-4 text-secondary shrink-0" />
+                      <span>{t('committee')}</span>
+                    </Link>
                   </div>
                 </div>
-
-                {/* Directory Dropdown */}
-                <div
-                  className="relative nav-dropdown-container"
-                  onMouseEnter={() => handleNavMouseEnter('directory')}
-                  onMouseLeave={handleNavMouseLeave}
-                >
-                  <button
-                    onClick={() => handleNavToggle('directory')}
-                    className={`px-2 xl:px-3 py-1.5 xl:py-2 text-xs xl:text-sm font-medium rounded-lg flex items-center gap-1 transition whitespace-nowrap ${
-                      activeNavDropdown === 'directory'
-                        ? 'text-gold-400 bg-navy-800/80 shadow-inner'
-                        : 'text-slate-200 hover:text-gold-400 hover:bg-navy-800/50'
-                    }`}
-                  >
-                    <span>{t('directory')}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeNavDropdown === 'directory' ? 'rotate-180 text-gold-400' : ''}`} />
-                  </button>
-
-                  <div
-                    className={`absolute left-0 top-full pt-1.5 w-52 z-50 transition-all duration-200 ${
-                      activeNavDropdown === 'directory'
-                        ? 'opacity-100 visible translate-y-0 pointer-events-auto'
-                        : 'opacity-0 invisible -translate-y-2 pointer-events-none'
-                    }`}
-                  >
-                    <div className="rounded-xl bg-white shadow-elevated border border-slate-200 py-2">
-                      <Link
-                        to="/members"
-                        onClick={() => setActiveNavDropdown(null)}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition"
-                      >
-                        <Users className="w-4 h-4 text-gold-600" />
-                        {t('members')}
-                      </Link>
-                      <Link
-                        to="/families"
-                        onClick={() => setActiveNavDropdown(null)}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition"
-                      >
-                        <Layers className="w-4 h-4 text-gold-600" />
-                        {t('families')}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                <NavLink to="/education" className={navLinkClass}>
-                  <GraduationCap className="w-4 h-4 text-gold-400 hidden xl:inline-block shrink-0" />
-                  <span>{t('education')}</span>
-                </NavLink>
-
-                <NavLink to="/business" className={navLinkClass}>
-                  <span>{t('business')}</span>
-                </NavLink>
-
-                <NavLink to="/events" className={navLinkClass}>
-                  <Calendar className="w-4 h-4 hidden xl:inline-block shrink-0" />
-                  <span>{t('events')}</span>
-                </NavLink>
-
-                <NavLink to="/news" className={navLinkClass}>
-                  <Newspaper className="w-4 h-4 hidden xl:inline-block shrink-0" />
-                  <span>{t('news')}</span>
-                </NavLink>
-
-                <NavLink to="/gallery" className={navLinkClass}>
-                  <Image className="w-4 h-4 hidden xl:inline-block shrink-0" />
-                  <span>{t('gallery')}</span>
-                </NavLink>
-
-                <NavLink to="/donations" className={navLinkClass}>
-                  <Sparkles className="w-4 h-4 text-gold-400 hidden xl:inline-block shrink-0" />
-                  <span>{t('donations')}</span>
-                </NavLink>
-
-                <NavLink to="/contact" className={navLinkClass}>
-                  <span>{t('contact')}</span>
-                </NavLink>
               </div>
 
-              {/* Quick Call-to-action on desktop */}
-              <Link
-                to="/donations"
-                className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 text-xs font-bold text-navy-950 bg-gradient-to-r from-gold-400 to-amber-300 rounded-lg hover:from-gold-300 hover:to-amber-200 transition shadow-sm whitespace-nowrap shrink-0"
+              {/* Directory Dropdown */}
+              <div
+                className="relative nav-dropdown-container"
+                onMouseEnter={() => handleNavMouseEnter('directory')}
+                onMouseLeave={handleNavMouseLeave}
               >
-                <Heart className="w-3.5 h-3.5 text-red-600 fill-red-600" />
-                <span>{t('donateNow')}</span>
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => handleNavToggle('directory')}
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-2.5 xl:px-3 rounded font-label text-label-md transition-colors duration-state-change whitespace-nowrap ${
+                    activeNavDropdown === 'directory'
+                      ? 'bg-sand-tint text-primary'
+                      : 'text-on-surface hover:bg-sand-tint hover:text-primary'
+                  }`}
+                >
+                  <Users className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                  <span>{t('directory')}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-150 ${
+                      activeNavDropdown === 'directory' ? 'rotate-180 text-primary' : ''
+                    }`}
+                  />
+                </button>
+
+                <div
+                  className={`absolute left-0 top-full pt-1 w-56 z-50 transition-all duration-150 ${
+                    activeNavDropdown === 'directory'
+                      ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                      : 'opacity-0 invisible -translate-y-1 pointer-events-none'
+                  }`}
+                >
+                  <div className="bg-surface border border-outline rounded p-gutter-xs flex flex-col gap-0.5">
+                    <Link
+                      to="/members"
+                      onClick={() => setActiveNavDropdown(null)}
+                      className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors"
+                    >
+                      <Users className="w-4 h-4 text-secondary shrink-0" />
+                      <span>{t('members')}</span>
+                    </Link>
+                    <Link
+                      to="/families"
+                      onClick={() => setActiveNavDropdown(null)}
+                      className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded hover:bg-sand-tint text-on-surface font-label text-label-md transition-colors"
+                    >
+                      <Layers className="w-4 h-4 text-secondary shrink-0" />
+                      <span>{t('families')}</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <NavLink to="/education" className={navLinkClass}>
+                <GraduationCap className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('education')}</span>
+              </NavLink>
+
+              <NavLink to="/business" className={navLinkClass}>
+                <Briefcase className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('business')}</span>
+              </NavLink>
+
+              <NavLink to="/events" className={navLinkClass}>
+                <Calendar className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('events')}</span>
+              </NavLink>
+
+              <NavLink to="/news" className={navLinkClass}>
+                <Newspaper className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('news')}</span>
+              </NavLink>
+
+              <NavLink to="/gallery" className={navLinkClass}>
+                <Images className="w-4 h-4 text-secondary hidden xl:inline-block shrink-0" aria-hidden="true" />
+                <span>{t('gallery')}</span>
+              </NavLink>
+
+              <NavLink to="/donations" className={navLinkClass}>
+                <span>{t('donations')}</span>
+              </NavLink>
+
+              <NavLink to="/contact" className={navLinkClass}>
+                <span>{t('contact')}</span>
+              </NavLink>
             </div>
+
+            {/* Donate Now CTA */}
+            <Link
+              to="/donations"
+              className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md xl:px-gutter-lg rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change font-label text-label-md whitespace-nowrap shrink-0"
+            >
+              <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+              <span>{t('donateNow')}</span>
+            </Link>
           </div>
         </nav>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-navy-950 border-t border-navy-800 px-4 pt-3 pb-6 space-y-2 max-h-[calc(100vh-110px)] overflow-y-auto animate-in slide-in-from-top-4 duration-200">
+          <div className="lg:hidden bg-surface border-t border-outline px-gutter-md pt-gutter-sm pb-gutter-lg space-y-1 max-h-[calc(100vh-110px)] overflow-y-auto">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
+              className="flex items-center gap-gutter-sm min-h-[48px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-lg"
             >
-              {t('home')}
+              <Home className="w-5 h-5 text-secondary" />
+              <span>{t('home')}</span>
             </Link>
 
-            <div className="border-t border-navy-800/80 my-2 pt-2">
-              <p className="px-3 text-xs font-semibold text-gold-400 uppercase tracking-wider">{t('about')}</p>
+            <div className="border-t border-outline-subtle my-gutter-xs pt-gutter-xs">
+              <p className="px-gutter-md py-1 font-label text-label-sm text-secondary uppercase tracking-wider">
+                {t('about')}
+              </p>
               <Link
                 to="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+                className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-md"
               >
                 {t('history')}
               </Link>
               <Link
                 to="/committee"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+                className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-md"
               >
                 {t('committee')}
               </Link>
             </div>
 
-            <div className="border-t border-navy-800/80 my-2 pt-2">
-              <p className="px-3 text-xs font-semibold text-gold-400 uppercase tracking-wider">{t('directory')}</p>
+            <div className="border-t border-outline-subtle my-gutter-xs pt-gutter-xs">
+              <p className="px-gutter-md py-1 font-label text-label-sm text-secondary uppercase tracking-wider">
+                {t('directory')}
+              </p>
               <Link
                 to="/members"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+                className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-md"
               >
                 {t('members')}
               </Link>
               <Link
                 to="/families"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+                className="flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-md"
               >
                 {t('families')}
               </Link>
             </div>
 
-            <Link
-              to="/education"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('education')}
-            </Link>
-
-            <Link
-              to="/business"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('business')}
-            </Link>
-
-            <Link
-              to="/events"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('events')}
-            </Link>
-
-            <Link
-              to="/news"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('news')}
-            </Link>
-
-            <Link
-              to="/gallery"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('gallery')}
-            </Link>
-
-            <Link
-              to="/donations"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('donations')}
-            </Link>
-
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-900 font-medium"
-            >
-              {t('contact')}
-            </Link>
+            {[
+              { to: '/education', label: t('education') },
+              { to: '/business', label: t('business') },
+              { to: '/events', label: t('events') },
+              { to: '/news', label: t('news') },
+              { to: '/gallery', label: t('gallery') },
+              { to: '/donations', label: t('donations') },
+              { to: '/contact', label: t('contact') },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-gutter-md rounded text-on-surface hover:bg-sand-tint font-label text-label-md"
+              >
+                {item.label}
+              </Link>
+            ))}
 
             {isAuthenticated ? (
-              <div className="pt-4 border-t border-navy-800">
+              <div className="pt-gutter-md border-t border-outline-subtle">
                 <Link
                   to={isAdmin ? '/admin' : '/dashboard'}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full py-2.5 px-4 text-center rounded-xl bg-gold-500 text-navy-950 font-bold"
+                  className="flex items-center justify-center w-full min-h-[48px] rounded bg-primary text-on-primary font-label text-label-lg"
                 >
                   {isAdmin ? t('adminDashboard') : t('memberDashboard')}
                 </Link>
               </div>
             ) : (
-              <div className="pt-4 border-t border-navy-800 space-y-2">
-                <div className="grid grid-cols-2 gap-2">
+              <div className="pt-gutter-md border-t border-outline-subtle space-y-gutter-sm">
+                <div className="grid grid-cols-2 gap-gutter-sm">
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2.5 px-3 text-center rounded-xl bg-navy-900 border border-navy-700 text-white font-bold text-xs"
+                    className="flex items-center justify-center min-h-[48px] rounded bg-surface border border-secondary text-secondary font-label text-label-md"
                   >
                     {isGujarati ? 'પ્રવેશ (Sign In)' : 'Sign In'}
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2.5 px-3 text-center rounded-xl bg-gradient-to-r from-gold-500 to-amber-400 text-navy-950 font-bold text-xs shadow-sm"
+                    className="flex items-center justify-center min-h-[48px] rounded bg-secondary text-on-secondary font-label text-label-md"
                   >
                     {isGujarati ? 'નોંધણી (Sign Up)' : 'Sign Up'}
                   </Link>
@@ -644,9 +615,9 @@ export default function Navbar() {
                 <Link
                   to="/login?type=admin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-2 px-4 text-center rounded-xl bg-navy-900 border border-gold-500/40 text-gold-400 font-bold text-xs"
+                  className="flex items-center justify-center gap-gutter-xs w-full min-h-[48px] rounded bg-sand-tint border border-outline text-primary font-label text-label-md"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
+                  <ShieldCheck className="w-4 h-4 text-secondary" />
                   <span>{isGujarati ? 'સંચાલક પ્રવેશ (Admin Login)' : 'Admin Login'}</span>
                 </Link>
               </div>
@@ -655,7 +626,6 @@ export default function Navbar() {
         )}
       </header>
 
-      {/* Global Search Modal */}
       <GlobalSearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}

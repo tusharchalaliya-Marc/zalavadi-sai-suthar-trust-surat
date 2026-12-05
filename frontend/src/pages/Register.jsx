@@ -124,22 +124,22 @@ export default function Register() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <div className="max-w-[960px] mx-auto px-gutter-md py-section-sm sm:py-section-lg space-y-6">
       <div className="text-center space-y-2">
-        <span className="px-3.5 py-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+        <span className="inline-block px-gutter-md py-gutter-xs rounded-full bg-sand-tint text-on-sand-tint border border-outline font-label text-label-sm uppercase tracking-wider">
           {t('register')}
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
+        <h1 className="font-display text-headline-lg-mobile sm:text-headline-lg text-primary">
           {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત - સભ્ય અને પરિવાર નોંધણી' : 'Zalavadi Sai Suthar Charitable Trust Surat - Member Registration'}
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
+        <p className="font-body text-body-md text-on-surface-muted max-w-xl mx-auto">
           {isGujarati
             ? 'મુખ્ય સભ્ય તરીકે નોંધણી કરાવવાથી આપના નામે પરિવારની ડિજિટલ નોંધણી થશે અને આપ પરિવારના સભ્યો ઉમેરી શકશો.'
             : 'Registering as the main member will create a family registry under your name, allowing you to add and manage family members.'}
         </p>
       </div>
 
-      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-elevated">
+      <div className="bg-surface rounded p-gutter-lg sm:p-gutter-xl border border-outline">
         {registeredSuccess ? (
           <div className="py-8 text-center space-y-4">
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-soft">

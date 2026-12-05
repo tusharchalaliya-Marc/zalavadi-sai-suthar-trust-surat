@@ -295,37 +295,37 @@ export default function MemberDashboard() {
   const member = user?.memberProfile || {};
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border-2 border-gold-500 shadow-elevated flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
+      <div className="bg-primary text-on-primary rounded p-5 sm:p-8 border border-outline flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
         <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left min-w-0 max-w-full">
           <img
             src={getMemberAvatar(member)}
             alt=""
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-gold-400 shadow-md shrink-0"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded object-cover border-2 border-sand shrink-0"
           />
           <div className="min-w-0 max-w-full">
             <div className="flex flex-wrap items-center gap-2 justify-center sm:justify-start">
-              <span className="text-[11px] sm:text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-gold-500 text-navy-950 flex items-center gap-1.5 max-w-full">
+              <span className="text-[11px] sm:text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-surface text-primary flex items-center gap-1.5 max-w-full">
                 <Mail className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{user?.email || member.email}</span>
               </span>
 
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-success-container text-success">
                 {user?.status === 'approved' ? 'માન્ય સભ્ય (Approved)' : 'ચકાસણી બાકી (Pending)'}
               </span>
 
               {isHeadOfFamily && (
-                <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-400 text-navy-950 flex items-center gap-1 shadow-sm">
-                  <Sparkles className="w-3 h-3 text-navy-950" />
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-sand text-primary flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-primary" />
                   <span>મુખ્ય સભ્ય (Family Head)</span>
                 </span>
               )}
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold mt-1">
+            <h1 className="font-headline text-xl sm:text-2xl font-bold mt-1.5">
               {member.fullNameGujarati || user?.email}
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-sand/90 mt-0.5">
               {member.nativeVillage ? `મૂળ ગામ: ${member.nativeVillage}` : ''} {member.kuldevi ? `• કુળદેવી: ${member.kuldevi}` : ''} • {user?.email}
             </p>
           </div>
@@ -334,14 +334,14 @@ export default function MemberDashboard() {
         <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
           <button
             onClick={() => setActiveTab('family')}
-            className="px-4 py-2 rounded-xl bg-gold-400 text-navy-950 font-bold text-xs hover:bg-gold-300 transition flex items-center gap-1.5 shadow-sm"
+            className="px-4 min-h-[44px] rounded bg-surface text-primary font-bold text-xs hover:bg-sand-tint transition flex items-center gap-1.5"
           >
             <Users className="w-4 h-4" />
             <span>મારો પરિવાર</span>
           </button>
           <button
             onClick={() => setActiveTab('id_card')}
-            className="px-4 py-2 rounded-xl bg-navy-800 text-gold-300 border border-gold-500/40 font-bold text-xs hover:bg-navy-700 transition flex items-center gap-1.5 shadow-sm"
+            className="px-4 min-h-[44px] rounded bg-maroon text-on-primary border border-outline/40 font-bold text-xs hover:bg-maroon/90 transition flex items-center gap-1.5"
           >
             <CreditCard className="w-4 h-4" />
             <span>ડિજિટલ ID</span>
@@ -351,13 +351,13 @@ export default function MemberDashboard() {
 
       {/* Pending Approval Notice if account is not yet approved */}
       {(user?.status === 'pending' || member?.status === 'pending') && (
-        <div className="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 flex items-start gap-4 shadow-soft">
-          <AlertCircle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-amber-950 space-y-1">
-            <h4 className="font-extrabold text-sm text-amber-900">
+        <div className="bg-warning-container border border-outline rounded p-5 flex items-start gap-4">
+          <AlertCircle className="w-6 h-6 text-warning shrink-0 mt-0.5" />
+          <div className="text-xs text-on-surface space-y-1">
+            <h4 className="font-bold text-sm text-warning">
               {isGujarati ? 'વહીવટી ચકાસણી પ્રક્રિયા હેઠળ (Pending Admin Approval)' : 'Account Under Admin Verification'}
             </h4>
-            <p className="text-slate-700 leading-relaxed">
+            <p className="text-on-surface-muted leading-relaxed">
               {isGujarati
                 ? 'આપની સભ્ય નોંધણી સફળતાપૂર્વક સબમિટ થઈ ગઈ છે. સમાજના સુરક્ષા નિયમો મુજબ, વહીવટી કમિટી (Admin) દ્વારા આપનું ખાતું મંજૂર (Approved) કરવામાં આવ્યા બાદ જ આપની પ્રોફાઇલ સભ્ય ડિરેક્ટરી અને વૈશ્વિક શોધ (Search) માં અન્ય સભ્યોને દેખાશે.'
                 : 'Your membership registration has been submitted. As per community security guidelines, your profile will become visible in the Member Directory and Search to other members once verified and approved by the Samaj Admin.'}
@@ -368,11 +368,11 @@ export default function MemberDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Navigation Sidebar (Horizontal scrollable tabs on mobile/tablet, vertical sidebar on lg) */}
-        <div className="lg:col-span-3 bg-white rounded-2xl lg:rounded-3xl p-2.5 lg:p-4 border border-slate-200 shadow-soft flex lg:flex-col overflow-x-auto no-scrollbar lg:overflow-visible gap-1.5 lg:gap-1">
+        <div className="lg:col-span-3 bg-surface rounded p-2.5 lg:p-4 border border-outline flex lg:flex-col overflow-x-auto no-scrollbar lg:overflow-visible gap-1.5 lg:gap-1">
           <button
             onClick={() => setActiveTab('profile')}
-            className={`lg:w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-              activeTab === 'profile' ? 'bg-navy-950 text-gold-400' : 'text-slate-600 hover:bg-slate-50'
+            className={`lg:w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              activeTab === 'profile' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
             }`}
           >
             <User className="w-4 h-4 shrink-0" />
@@ -381,18 +381,18 @@ export default function MemberDashboard() {
 
           <button
             onClick={() => setActiveTab('family')}
-            className={`lg:w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-              activeTab === 'family' ? 'bg-navy-950 text-gold-400' : 'text-slate-600 hover:bg-slate-50'
+            className={`lg:w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              activeTab === 'family' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
             }`}
           >
             <Users className="w-4 h-4 shrink-0" />
-            <span>👥 મારો પરિવાર (My Family)</span>
+            <span>મારો પરિવાર (My Family)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('id_card')}
-            className={`lg:w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-              activeTab === 'id_card' ? 'bg-navy-950 text-gold-400' : 'text-slate-600 hover:bg-slate-50'
+            className={`lg:w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              activeTab === 'id_card' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
             }`}
           >
             <CreditCard className="w-4 h-4 shrink-0" />
@@ -401,8 +401,8 @@ export default function MemberDashboard() {
 
           <button
             onClick={() => setActiveTab('privacy')}
-            className={`lg:w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-              activeTab === 'privacy' ? 'bg-navy-950 text-gold-400' : 'text-slate-600 hover:bg-slate-50'
+            className={`lg:w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              activeTab === 'privacy' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
             }`}
           >
             <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -411,8 +411,8 @@ export default function MemberDashboard() {
 
           <button
             onClick={() => setActiveTab('password')}
-            className={`lg:w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl lg:rounded-2xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
-              activeTab === 'password' ? 'bg-navy-950 text-gold-400' : 'text-slate-600 hover:bg-slate-50'
+            className={`lg:w-full flex items-center gap-2 px-3.5 min-h-[44px] rounded text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              activeTab === 'password' ? 'bg-primary text-on-primary' : 'text-on-surface-muted hover:bg-sand-tint hover:text-primary'
             }`}
           >
             <KeyRound className="w-4 h-4 shrink-0" />
@@ -421,17 +421,17 @@ export default function MemberDashboard() {
         </div>
 
         {/* Content Area */}
-        <div className="lg:col-span-9 bg-white rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 border border-slate-200 shadow-soft">
+        <div className="lg:col-span-9 bg-surface rounded p-4 sm:p-6 lg:p-8 border border-outline">
           {/* TAB 1: EDIT PROFILE */}
           {activeTab === 'profile' && (
             <form onSubmit={handleProfileSubmit} className="space-y-6 text-xs">
-              <div className="border-b pb-3">
-                <h3 className="text-lg font-bold text-navy-950">અંગત પ્રોફાઇલ વિગત અપડેટ</h3>
-                <p className="text-slate-500">તમારો પ્રોફાઇલ ફોટો, વ્યક્તિગત સરનામું, વ્યવસાય, શિક્ષણ અને માહિતી અપડેટ કરો.</p>
+              <div className="border-b border-outline-subtle pb-3">
+                <h3 className="font-headline text-lg font-bold text-primary">અંગત પ્રોફાઇલ વિગત અપડેટ</h3>
+                <p className="text-on-surface-muted">તમારો પ્રોફાઇલ ફોટો, વ્યક્તિગત સરનામું, વ્યવસાય, શિક્ષણ અને માહિતી અપડેટ કરો.</p>
               </div>
 
               {/* Profile Photo Change Section */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
+              <div className="p-4 rounded bg-surface-container border border-outline-subtle flex flex-col sm:flex-row items-center gap-5">
                 <div className="relative group shrink-0">
                   <img
                     src={getMemberAvatar({ photo: profileData.photo || member.photo, gender: profileData.gender || member.gender })}

@@ -109,22 +109,22 @@ export default function Login() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14 space-y-6">
+    <div className="max-w-[520px] mx-auto px-gutter-md py-section-sm sm:py-section-lg space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-2">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-gold-600 to-amber-400 flex items-center justify-center font-bold text-2xl text-navy-950 font-serif shadow-md border-2 border-gold-300">
+        <div className="w-14 h-14 mx-auto rounded bg-primary text-sand flex items-center justify-center font-headline text-headline-md border border-outline">
           ॐ
         </div>
-        <h1 className="text-2xl font-extrabold text-navy-950">
-          {isGujarati ? 'સમાજ પોર્ટલ પ્રવેશ (Login)' : 'Samaj Portal Login'}
+        <h1 className="font-display text-headline-lg-mobile sm:text-headline-lg text-primary">
+          {isGujarati ? 'સમાજ પોર્ટલ પ્રવેશ (Login)' : 'Sign In to Samaj Portal'}
         </h1>
-        <p className="text-xs text-slate-500">
+        <p className="font-body text-body-md text-on-surface-muted">
           {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત' : 'Zalavadi Sai Suthar Charitable Trust Surat'}
         </p>
       </div>
 
       {/* Two Types of Login Selector Pills */}
-      <div className="bg-slate-100 p-1.5 rounded-2xl border border-slate-200 grid grid-cols-2 gap-1 text-xs font-bold shadow-inner">
+      <div className="bg-surface-container p-1 rounded border border-outline-subtle grid grid-cols-2 gap-1 font-label text-label-md">
         <button
           type="button"
           onClick={() => {
@@ -132,10 +132,10 @@ export default function Login() {
             setIdentifier('');
             setPassword('');
           }}
-          className={`py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 ${
+          className={`min-h-[48px] px-3 rounded transition-colors flex items-center justify-center gap-2 ${
             loginType === 'member'
-              ? 'bg-navy-950 text-gold-400 shadow-sm'
-              : 'text-slate-600 hover:text-navy-950'
+              ? 'bg-primary text-on-primary'
+              : 'text-on-surface hover:text-primary'
           }`}
         >
           <User className="w-4 h-4" />
@@ -149,10 +149,10 @@ export default function Login() {
             setIdentifier('');
             setPassword('');
           }}
-          className={`py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-2 ${
+          className={`min-h-[48px] px-3 rounded transition-colors flex items-center justify-center gap-2 ${
             loginType === 'admin'
-              ? 'bg-navy-950 text-gold-400 shadow-sm'
-              : 'text-slate-600 hover:text-navy-950'
+              ? 'bg-primary text-on-primary'
+              : 'text-on-surface hover:text-primary'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -162,14 +162,14 @@ export default function Login() {
 
       {/* Redirect Notice if user was redirected from restricted community page */}
       {location.state?.authMessage && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-3 shadow-soft animate-in fade-in duration-200">
-          <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
-          <span className="font-medium">{location.state.authMessage}</span>
+        <div className="p-gutter-md rounded bg-warning-container border border-warning/40 text-on-warning-container font-body text-label-md flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-warning shrink-0" />
+          <span>{location.state.authMessage}</span>
         </div>
       )}
 
       {/* Main Login Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-elevated space-y-5">
+      <div className="bg-surface rounded p-gutter-lg sm:p-gutter-xl border border-outline space-y-5">
         <div className="border-b pb-3 flex items-center justify-between">
           <div>
             <h2 className="text-base font-bold text-navy-950">

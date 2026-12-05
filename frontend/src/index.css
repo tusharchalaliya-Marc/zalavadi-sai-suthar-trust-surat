@@ -7,7 +7,9 @@
   body {
     scroll-behavior: smooth;
     overflow-x: hidden;
-    font-family: 'Noto Sans Gujarati', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FBF9F6;
+    color: #2B2024;
+    font-family: 'Noto Sans', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
   }
 }
 
@@ -26,38 +28,37 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F5EFE8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: #DDC3A5;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #BA9A76;
 }
 
-/* Gujarati Toran / Border styling */
+/* Cultural Top Border */
 .toran-border {
-  background: linear-gradient(90deg, #ba9a76, #ddc3a5, #ba9a76);
-  height: 4px;
+  background: #DDC3A5;
+  height: 2px;
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #ba9a76 0%, #ddc3a5 50%, #cbaf8f 100%);
+  background: #DDC3A5;
 }
 
 .navy-gradient {
-  background: linear-gradient(135deg, #360c1f 0%, #4a152d 100%);
+  background: #360C1F;
 }
 
-/* Card hover animation */
+/* Flat tactile card transition per Stitch Design System */
 .hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -6px rgba(54, 12, 31, 0.14);
+  border-color: #360C1F;
 }
