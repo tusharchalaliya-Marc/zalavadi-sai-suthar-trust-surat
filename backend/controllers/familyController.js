@@ -37,7 +37,7 @@ exports.getFamilies = async (req, res) => {
     // If visitor is not logged in, mask contact phone
     const isLoggedIn = !!req.user;
     const sanitized = paginated.map(f => {
-      const copy = { ...f };
+      const copy = f.toObject ? f.toObject() : { ...f };
       if (!isLoggedIn) {
         copy.contactPhone = copy.contactPhone ? copy.contactPhone.replace(/(\d{2})\d{5}(\d{3})/, '$1*****$2') : '';
         copy.address = copy.currentCity ? `${copy.currentCity}, Gujarat` : '';
@@ -69,7 +69,7 @@ exports.getFamilyById = async (req, res) => {
     }
 
     const isLoggedIn = !!req.user;
-    const sanitized = { ...family };
+    const sanitized = family.toObject ? family.toObject() : { ...family };
     if (!isLoggedIn) {
       sanitized.contactPhone = sanitized.contactPhone ? sanitized.contactPhone.replace(/(\d{2})\d{5}(\d{3})/, '$1*****$2') : '';
       sanitized.address = sanitized.currentCity ? `${sanitized.currentCity}, Gujarat` : '';

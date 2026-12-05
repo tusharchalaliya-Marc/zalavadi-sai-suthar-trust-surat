@@ -36,7 +36,7 @@ exports.getDonations = async (req, res) => {
 
     // For public visitors, hide exact bank transaction reference IDs
     const safeDonations = donations.map(d => {
-      const copy = { ...d };
+      const copy = d.toObject ? d.toObject() : { ...d };
       if (!isAdmin) {
         delete copy.transactionReference;
         if (copy.isAnonymous) {

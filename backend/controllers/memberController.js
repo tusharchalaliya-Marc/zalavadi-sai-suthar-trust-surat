@@ -7,7 +7,7 @@ const applyPrivacyFilter = (member, requestingUser) => {
   const isAdmin = requestingUser && (requestingUser.role === 'admin' || requestingUser.role === 'super_admin');
   const isVerifiedMember = requestingUser && requestingUser.role === 'member' && requestingUser.status === 'approved';
 
-  const memberCopy = { ...member };
+  const memberCopy = member.toObject ? member.toObject() : { ...member };
 
   // If not admin and not self
   if (!isAdmin && !isSelf) {

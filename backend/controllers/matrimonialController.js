@@ -38,7 +38,7 @@ exports.getProfiles = async (req, res) => {
 
     // Mask direct contact number unless user is admin or has accepted contact request
     const sanitized = profiles.map(p => {
-      const copy = { ...p };
+      const copy = p.toObject ? p.toObject() : { ...p };
       const isOwner = String(p.userId) === String(req.user._id);
       const hasAcceptedRequest = p.contactRequests && p.contactRequests.some(
         r => String(r.requestedByUserId) === String(req.user._id) && r.status === 'accepted'
@@ -77,7 +77,7 @@ exports.getProfileById = async (req, res) => {
       r => String(r.requestedByUserId) === String(req.user._id) && r.status === 'accepted'
     );
 
-    const sanitized = { ...profile };
+    const sanitized = profile.toObject ? profile.toObject() : { ...profile };
     if (!isAdmin && !isOwner && !hasAcceptedRequest) {
       sanitized.contactPhone = 'Requires Contact Request';
       sanitized.contactEmail = 'Requires Contact Request';
