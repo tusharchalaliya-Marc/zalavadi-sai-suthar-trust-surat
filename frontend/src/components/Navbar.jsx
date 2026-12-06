@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   Menu,
   X,
@@ -39,6 +39,40 @@ export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { language, setLanguage, t, isGujarati } = useLanguage();
   const navigate = useNavigate();
+  const location = useLocation();
+  const navContainerRef = useRef(null);
+  const tabRefs = useRef({});
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
+
+  const getActiveNavKey = (pathname) => {
+    if (pathname === '/') return 'home';
+    if (pathname.startsWith('/about') || pathname.startsWith('/committee')) return 'about';
+    if (pathname.startsWith('/members') || pathname.startsWith('/families')) return 'directory';
+    if (pathname.startsWith('/education')) return 'education';
+    if (pathname.startsWith('/gallery')) return 'gallery';
+    if (pathname.startsWith('/contact')) return 'contact';
+    return null;
+  };
+
+  const activeNavKey = getActiveNavKey(location.pathname);
+
+  useLayoutEffect(() => {
+    const updatePill = () => {
+      const el = activeNavKey ? tabRefs.current[activeNavKey] : null;
+      if (el) {
+        setPillStyle({
+          left: el.offsetLeft,
+          width: el.offsetWidth,
+          opacity: 1,
+        });
+      } else {
+        setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+      }
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [activeNavKey, language]);
 
   const handleNavMouseEnter = (menu) => {
     if (navTimeoutRef.current) {
@@ -94,11 +128,11 @@ export default function Navbar() {
     navigate('/');
   };
 
-  const navLinkClass = ({ isActive }) =>
-    `inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
-      isActive
-        ? 'bg-primary text-on-primary shadow-sm'
-        : 'text-on-surface/85 hover:bg-sand-tint/80 hover:text-primary'
+  const navLinkClass = (key) =>
+    `relative z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-colors duration-200 whitespace-nowrap ${
+      activeNavKey === key
+        ? 'text-on-primary'
+        : 'text-on-surface/85 hover:text-primary'
     }`;
 
   return (
@@ -124,31 +158,58 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Center: Single-Row Inline Navigation Links (Desktop) */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            <NavLink to="/" end className={navLinkClass}>
+          {/* Center: Single-Row Inline Navigation Links with Sliding Burgundy Pill (Desktop) */}
+          <nav
+            ref={navContainerRef}
+            aria-label="Primary Navigation"
+            className="relative hidden lg:flex items-center gap-0.5 xl:gap-1"
+          >
+            {/* Animated Sliding Burgundy Selection Pill */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-xl bg-primary shadow-sm transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: `translateX(${pillStyle.left}px)`,
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.opacity,
+              }}
+            />
+
+            <NavLink
+              to="/"
+              end
+              ref={(el) => (tabRefs.current.home = el)}
+              className={() => navLinkClass('home')}
+            >
               <span>{t('home')}</span>
             </NavLink>
 
             {/* About Dropdown */}
             <div
-              className="relative nav-dropdown-container"
+              ref={(el) => (tabRefs.current.about = el)}
+              className="relative z-10 nav-dropdown-container"
               onMouseEnter={() => handleNavMouseEnter('about')}
               onMouseLeave={handleNavMouseLeave}
             >
               <button
                 type="button"
                 onClick={() => handleNavToggle('about')}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
-                  activeNavDropdown === 'about'
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-colors duration-200 whitespace-nowrap ${
+                  activeNavKey === 'about'
+                    ? 'text-on-primary'
+                    : activeNavDropdown === 'about'
                     ? 'bg-sand-tint/80 text-primary'
-                    : 'text-on-surface/85 hover:bg-sand-tint/80 hover:text-primary'
+                    : 'text-on-surface/85 hover:text-primary'
                 }`}
               >
                 <span>{t('about')}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                    activeNavDropdown === 'about' ? 'rotate-180 text-primary' : ''
+                    activeNavDropdown === 'about'
+                      ? activeNavKey === 'about'
+                        ? 'rotate-180 text-sand'
+                        : 'rotate-180 text-primary'
+                      : ''
                   }`}
                 />
               </button>
@@ -183,23 +244,30 @@ export default function Navbar() {
 
             {/* Directory Dropdown */}
             <div
-              className="relative nav-dropdown-container"
+              ref={(el) => (tabRefs.current.directory = el)}
+              className="relative z-10 nav-dropdown-container"
               onMouseEnter={() => handleNavMouseEnter('directory')}
               onMouseLeave={handleNavMouseLeave}
             >
               <button
                 type="button"
                 onClick={() => handleNavToggle('directory')}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-all duration-200 whitespace-nowrap ${
-                  activeNavDropdown === 'directory'
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-label text-xs xl:text-[13px] font-medium transition-colors duration-200 whitespace-nowrap ${
+                  activeNavKey === 'directory'
+                    ? 'text-on-primary'
+                    : activeNavDropdown === 'directory'
                     ? 'bg-sand-tint/80 text-primary'
-                    : 'text-on-surface/85 hover:bg-sand-tint/80 hover:text-primary'
+                    : 'text-on-surface/85 hover:text-primary'
                 }`}
               >
                 <span>{t('directory')}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                    activeNavDropdown === 'directory' ? 'rotate-180 text-primary' : ''
+                    activeNavDropdown === 'directory'
+                      ? activeNavKey === 'directory'
+                        ? 'rotate-180 text-sand'
+                        : 'rotate-180 text-primary'
+                      : ''
                   }`}
                 />
               </button>
@@ -232,13 +300,25 @@ export default function Navbar() {
               </div>
             </div>
 
-            <NavLink to="/education" className={navLinkClass}>
+            <NavLink
+              to="/education"
+              ref={(el) => (tabRefs.current.education = el)}
+              className={() => navLinkClass('education')}
+            >
               <span>{t('education')}</span>
             </NavLink>
-            <NavLink to="/gallery" className={navLinkClass}>
+            <NavLink
+              to="/gallery"
+              ref={(el) => (tabRefs.current.gallery = el)}
+              className={() => navLinkClass('gallery')}
+            >
               <span>{t('gallery')}</span>
             </NavLink>
-            <NavLink to="/contact" className={navLinkClass}>
+            <NavLink
+              to="/contact"
+              ref={(el) => (tabRefs.current.contact = el)}
+              className={() => navLinkClass('contact')}
+            >
               <span>{t('contact')}</span>
             </NavLink>
           </nav>
