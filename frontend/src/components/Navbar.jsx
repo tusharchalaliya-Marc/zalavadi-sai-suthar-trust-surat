@@ -140,13 +140,14 @@ export default function Navbar() {
       {/* FLOATING RAYCAST-STYLE LIQUID GLASS STICKY NAVBAR */}
       <header className="sticky top-3 z-40 w-full px-3 sm:px-6 mt-3 mb-2">
         <div className="max-w-[1280px] mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
-          {/* Left: Compact Om Emblem + Trust Name */}
+          {/* Left: Official Trust Logo + Trust Name */}
           <Link to="/" className="flex items-center gap-2.5 min-w-0 shrink-0 group">
-            <div
-              className="w-9 h-9 rounded-xl bg-primary text-sand flex items-center justify-center border border-outline/60 shrink-0 transition-transform duration-200 group-hover:scale-105"
-              aria-hidden="true"
-            >
-              <span className="font-headline text-xl font-bold leading-none">ॐ</span>
+            <div className="w-10 h-10 rounded-xl bg-white border border-outline/70 p-0.5 flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
+              <img
+                src="/logo.jpg"
+                alt="ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ લોગો"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-headline text-sm sm:text-base font-bold text-primary leading-tight truncate max-w-[165px] sm:max-w-[210px] xl:max-w-none group-hover:text-secondary transition-colors">

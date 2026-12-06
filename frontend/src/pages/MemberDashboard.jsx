@@ -894,8 +894,12 @@ export default function MemberDashboard() {
                 {/* Header Strip */}
                 <div className="flex items-center justify-between border-b border-gold-500/40 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-gold-400 text-navy-950 flex items-center justify-center font-bold font-serif text-lg">
-                      ॐ
+                    <div className="w-9 h-9 rounded-xl bg-white p-0.5 flex items-center justify-center overflow-hidden border border-gold-400/60 shrink-0">
+                      <img
+                        src="/logo.jpg"
+                        alt="Trust Logo"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-gold-300">ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત</h4>

@@ -12,8 +12,12 @@ export default function Footer() {
         {/* 1. Trust Info */}
         <div className="flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
-            <span className="w-10 h-10 rounded bg-secondary text-sand flex items-center justify-center border border-outline/40 font-headline text-title-lg shrink-0">
-              ॐ
+            <span className="w-11 h-11 rounded-xl bg-white border border-outline/60 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+              <img
+                src="/logo.jpg"
+                alt="ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ લોગો"
+                className="w-full h-full object-contain"
+              />
             </span>
             <div>
               <h3 className="font-headline text-title-md text-on-primary leading-snug">

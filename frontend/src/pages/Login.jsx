@@ -112,8 +112,12 @@ export default function Login() {
     <div className="max-w-[520px] mx-auto px-gutter-md py-section-sm sm:py-section-lg space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-2">
-        <div className="w-14 h-14 mx-auto rounded bg-primary text-sand flex items-center justify-center font-headline text-headline-md border border-outline">
-          ॐ
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-white border border-outline p-1 flex items-center justify-center overflow-hidden">
+          <img
+            src="/logo.jpg"
+            alt="ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ લોગો"
+            className="w-full h-full object-contain"
+          />
         </div>
         <h1 className="font-display text-headline-lg-mobile sm:text-headline-lg text-primary">
           {isGujarati ? 'સમાજ પોર્ટલ પ્રવેશ (Login)' : 'Sign In to Samaj Portal'}
