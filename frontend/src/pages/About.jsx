@@ -39,7 +39,7 @@ export default function About() {
         </h1>
         <p className="font-body text-body-md text-on-surface-muted">
           {isGujarati
-            ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની ગૌરવશાળી યાત્રા અને મૂલ્યો'
+            ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની ગૌરવશાળી યાત્રા અને મૂલ્યો'
             : 'The inspiring journey, vision, and core foundation of Zalavadi Sai Suthar Charitable Trust Surat.'}
         </p>
       </div>
@@ -56,7 +56,7 @@ export default function About() {
           </h2>
           <p className="font-body text-body-md text-on-surface leading-relaxed">
             {settings?.historyGujarati ||
-              'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની સ્થાપના જ્ઞાતિના વડીલો, શ્રેષ્ઠીઓ અને સેવાભાવી અગ્રણીઓના માર્ગદર્શન હેઠળ ઝાલાવાડ તથા સર્વત્ર વસતા સાઈ સુથાર પરિવારોને સંગઠિત કરવા, પરસ્પર સહયોગ વધારવા અને સમાજ ઉત્થાનના પવિત્ર ઉદ્દેશ્યથી કરવામાં આવી છે.'}
+              'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતની સ્થાપના જ્ઞાતિના વડીલો, શ્રેષ્ઠીઓ અને સેવાભાવી અગ્રણીઓના માર્ગદર્શન હેઠળ ઝાલાવાડ તથા સર્વત્ર વસતા સઈ સુથાર પરિવારોને સંગઠિત કરવા, પરસ્પર સહયોગ વધારવા અને સમાજ ઉત્થાનના પવિત્ર ઉદ્દેશ્યથી કરવામાં આવી છે.'}
           </p>
           <p className="font-body text-body-md text-on-surface-muted leading-relaxed">
             {isGujarati
@@ -69,7 +69,7 @@ export default function About() {
           <div className="rounded overflow-hidden border border-outline">
             <img
               src="/pictures/samaj-14.jpeg"
-              alt="ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
+              alt="ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
               className="w-full h-72 object-cover"
             />
           </div>

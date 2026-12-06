@@ -34,14 +34,6 @@ export default function Home() {
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [latestNews, setLatestNews] = useState([]);
   const [featuredPhotos, setFeaturedPhotos] = useState([]);
-  const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [homeSearchTerm, setHomeSearchTerm] = useState('');
-  const [selectedPill, setSelectedPill] = useState('Members');
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    setSearchModalOpen(true);
-  };
 
   useEffect(() => {
     api.get('/stats/public')
@@ -64,67 +56,8 @@ export default function Home() {
   const regularNews = latestNews.filter((n) => n.category !== 'besnu').slice(0, 2);
   const besnuNotices = latestNews.filter((n) => n.category === 'besnu').slice(0, 2);
 
-  const searchPills = [
-    { id: 'Members', label: isGujarati ? 'સભ્યો' : 'Members', icon: UserSearch },
-    { id: 'Families', label: isGujarati ? 'પરિવારો' : 'Families', icon: Trees },
-    { id: 'Business', label: isGujarati ? 'વેપાર' : 'Business', icon: Store },
-    { id: 'Events', label: isGujarati ? 'કાર્યક્રમો' : 'Events', icon: Calendar },
-  ];
-
   return (
     <div className="bg-background text-on-background">
-      {/* SECTION 1: CENTERED SEARCH WITH CATEGORY PILLS */}
-      <section className="bg-sand-tint border-b border-outline py-gutter-lg">
-        <div className="max-w-[920px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col items-center gap-gutter-md">
-          <div className="flex flex-wrap items-center justify-center gap-gutter-sm" role="tablist" aria-label="Search Category">
-            {searchPills.map((pill) => {
-              const Icon = pill.icon;
-              const isSelected = selectedPill === pill.id;
-              return (
-                <button
-                  key={pill.id}
-                  type="button"
-                  onClick={() => setSelectedPill(pill.id)}
-                  className={`min-h-[44px] sm:min-h-[48px] px-gutter-md sm:px-gutter-lg rounded-full font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change ${isSelected
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-surface text-on-surface border border-outline hover:border-primary'
-                    }`}
-                >
-                  <Icon className={`w-4 h-4 ${isSelected ? 'text-sand' : 'text-secondary'}`} aria-hidden="true" />
-                  <span>{pill.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <form
-            onSubmit={handleSearchSubmit}
-            className="w-full flex items-center gap-gutter-sm liquid-glass rounded p-gutter-xs transition-shadow duration-300 focus-within:border-primary"
-          >
-            <div className="relative flex-1 flex items-center min-w-0">
-              <Search className="w-5 h-5 text-on-surface-muted absolute left-gutter-md pointer-events-none" aria-hidden="true" />
-              <input
-                type="search"
-                value={homeSearchTerm}
-                onChange={(e) => setHomeSearchTerm(e.target.value)}
-                placeholder={
-                  isGujarati
-                    ? 'સભ્ય, પરિવાર, ગામ, વ્યવસાય કે સમાચાર શોધો...'
-                    : `Search ${selectedPill} by name, native village, blood group, or profession...`
-                }
-                className="w-full min-h-[48px] pl-11 pr-gutter-md bg-transparent text-on-surface text-body-md placeholder-on-surface-muted border-0 focus:ring-0 outline-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-md sm:px-gutter-lg rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change shrink-0 font-label text-label-lg"
-            >
-              <span>{t('search')}</span>
-            </button>
-          </form>
-        </div>
-      </section>
-
       {/* SECTION 2: HERO WITH COMMUNITY BHAVAN CARD */}
               <section className="py-section-sm sm:py-section-lg bg-background relative overflow-hidden">
                 {/* Subtle ambient warm glow behind Hero */}
@@ -135,7 +68,7 @@ export default function Home() {
                       <Sparkles className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
                       <span className="font-label text-label-sm sm:text-label-md">
                         {isGujarati
-                          ? 'સંગઠન એ જ શક્તિ • ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
+                          ? 'સંગઠન એ જ શક્તિ • ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
                           : 'Unity is Strength • Zalavadi Sai Suthar Charitable Trust Surat'}
                       </span>
                     </div>
@@ -148,7 +81,7 @@ export default function Home() {
 
                     <p className="font-body text-body-md sm:text-body-lg text-on-surface max-w-prose text-pretty">
                       {isGujarati
-                        ? 'ઝાલાવાડ તથા સમગ્ર વિશ્વમાં વસતા ઝાલાવાડી સાઈ સુથાર જ્ઞાતિ પરિવારોનું સત્તાવાર ડિજિટલ પોર્ટલ. સભ્ય નોંધણી, પારિવારિક વૃક્ષ, વિદ્યાર્થી શિષ્યવૃત્તિ, વ્યવસાય નેટવર્ક અને સમાજ કલ્યાણ પ્રવૃત્તિઓ.'
+                        ? 'ઝાલાવાડ તથા સમગ્ર વિશ્વમાં વસતા ઝાલાવાડી સઈ સુથાર જ્ઞાતિ પરિવારોનું સત્તાવાર ડિજિટલ પોર્ટલ. સભ્ય નોંધણી, પારિવારિક વૃક્ષ, વિદ્યાર્થી શિષ્યવૃત્તિ, વ્યવસાય નેટવર્ક અને સમાજ કલ્યાણ પ્રવૃત્તિઓ.'
                         : 'Welcome to the official digital home of Zalavadi Sai Suthar Charitable Trust Surat — connecting every generation with our verified family directory, student scholarships, community events, and transparent charitable seva.'}
                     </p>
 
@@ -183,7 +116,7 @@ export default function Home() {
                           <div className="overflow-hidden">
                             <img
                               src="/pictures/samaj-06.jpeg"
-                              alt="ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
+                              alt="ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત"
                               className="w-full h-64 sm:h-72 object-cover transition-transform duration-700 ease-out hover:scale-105"
                             />
                           </div>
@@ -191,7 +124,7 @@ export default function Home() {
                             <div className="flex items-start justify-between gap-gutter-sm">
                               <div>
                                 <h2 className="font-headline text-title-lg text-primary">
-                                  {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન' : 'Zalavadi Sai Suthar Samaj Bhavan'}
+                                  {isGujarati ? 'ઝાલાવાડી સઈ સુથાર સમાજ ભવન' : 'Zalavadi Sai Suthar Samaj Bhavan'}
                                 </h2>
                                 <p className="font-body text-body-md text-on-surface-muted">
                                   {isGujarati ? 'સુરત, ગુજરાત' : 'Surat, Gujarat'}
@@ -313,12 +246,12 @@ export default function Home() {
                                 </span>
                                 <h2 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
                                   {isGujarati
-                                    ? 'સમસ્ત ઝાલાવાડી સાઈ સુથાર પરિવારોનું ડિજિટલ ઘર'
+                                    ? 'સમસ્ત ઝાલાવાડી સઈ સુથાર પરિવારોનું ડિજિટલ ઘર'
                                     : 'A Warm Home for Every Zalavadi Sai Suthar Family'}
                                 </h2>
                                 <p className="font-body text-body-md text-on-surface text-pretty">
                                   {isGujarati
-                                    ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતના આ ડિજિટલ માધ્યમ દ્વારા આપણી જ્ઞાતિની પરંપરા, એકતા અને ભાવિ પેઢીના વિકાસનો સંકલ્પ સાકાર થઈ રહ્યો છે.'
+                                    ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરતના આ ડિજિટલ માધ્યમ દ્વારા આપણી જ્ઞાતિની પરંપરા, એકતા અને ભાવિ પેઢીના વિકાસનો સંકલ્પ સાકાર થઈ રહ્યો છે.'
                                     : 'Our Charitable Trust exists to honor elders with dignity, empower youth through education, and preserve our shared traditions across generations.'}
                                 </p>
                                 <div className="flex flex-wrap gap-gutter-md pt-gutter-xs">
@@ -710,12 +643,6 @@ export default function Home() {
                                   </div>
                                 </div>
                               </section>
-
-                              <GlobalSearchModal
-                                isOpen={searchModalOpen}
-                                onClose={() => setSearchModalOpen(false)}
-                                initialQuery={homeSearchTerm}
-                              />
                             </div>
                             );
 }

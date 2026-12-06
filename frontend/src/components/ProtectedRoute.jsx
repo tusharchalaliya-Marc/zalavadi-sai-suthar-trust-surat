@@ -60,7 +60,7 @@ export default function ProtectedRoute({ children, requiredRole, requireApproved
                 સંચાલક મંડળની મંજૂરી બાકી છે
               </h2>
               <p className="font-label text-label-md text-on-surface-muted">
-                ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત
+                ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત
               </p>
             </div>
 

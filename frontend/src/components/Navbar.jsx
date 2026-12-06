@@ -20,9 +20,9 @@ import {
   Mail,
   Home,
   Briefcase,
-  Megaphone,
   LayoutDashboard,
-  Shield
+  Shield,
+  Search
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -103,48 +103,8 @@ export default function Navbar() {
 
   return (
     <>
-      {/* GLOBAL TOP NOTICE STRIP */}
-      <div className="bg-primary text-on-primary border-b border-outline/30">
-        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-1.5 flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div className="flex items-center gap-gutter-sm min-w-0 flex-1">
-            <span className="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary border border-outline/40 shrink-0">
-              <Megaphone className="w-3 h-3" aria-hidden="true" />
-              <span className="font-label text-[11px] font-semibold">{t('urgentNotice')}</span>
-            </span>
-            <p className="font-label text-xs text-on-primary/95 truncate">
-              {isGujarati
-                ? 'વાર્ષિક સ્નેહ મિલન અને તેજસ્વી વિદ્યાર્થી સન્માન સમારોહ — સર્વ જ્ઞાતિજનોને હાર્દિક આમંત્રણ!'
-                : 'Annual Snehmilan & Education Scholarship Applications open — Warm welcome to all families!'}
-            </p>
-          </div>
-
-          <div className="hidden md:flex items-center gap-gutter-lg shrink-0">
-            <a
-              href="tel:+919825012345"
-              className="inline-flex items-center gap-1.5 text-on-primary hover:text-sand transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-sand" aria-hidden="true" />
-              <span className="font-label text-xs tabular-nums">
-                {isGujarati ? '૨૪x૭ હેલ્પલાઇન: +91 98250 12345' : '24x7 Helpline: +91 98250 12345'}
-              </span>
-            </a>
-
-            <Link
-              to="/admin/login"
-              className="inline-flex items-center gap-1.5 text-sand hover:text-on-primary transition-colors"
-              title="Administrator Portal"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="font-label text-xs">
-                {isGujarati ? 'સંચાલક પ્રવેશ' : 'Admin Portal'}
-              </span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* FLOATING RAYCAST-STYLE LIQUID GLASS STICKY NAVBAR */}
-      <header className="sticky top-3 z-40 w-full px-3 sm:px-6 my-2.5">
+      <header className="sticky top-3 z-40 w-full px-3 sm:px-6 mt-3 mb-2">
         <div className="max-w-[1280px] mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
           {/* Left: Compact Om Emblem + Trust Name */}
           <Link to="/" className="flex items-center gap-2.5 min-w-0 shrink-0 group">
@@ -156,7 +116,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-headline text-sm sm:text-base font-bold text-primary leading-tight truncate max-w-[165px] sm:max-w-[210px] xl:max-w-none group-hover:text-secondary transition-colors">
-                {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ટ્રસ્ટ' : 'Zalavadi Sai Suthar'}
+                {isGujarati ? 'ઝાલાવાડી સઈ સુથાર ટ્રસ્ટ' : 'Zalavadi Sai Suthar'}
               </span>
               <span className="hidden sm:block font-label text-[10px] text-secondary tracking-wide truncate">
                 {isGujarati ? 'સુરત • સંગઠન • સેવા' : 'Charitable Trust Surat'}
@@ -275,15 +235,6 @@ export default function Navbar() {
             <NavLink to="/education" className={navLinkClass}>
               <span>{t('education')}</span>
             </NavLink>
-            <NavLink to="/business" className={navLinkClass}>
-              <span>{t('business')}</span>
-            </NavLink>
-            <NavLink to="/events" className={navLinkClass}>
-              <span>{t('events')}</span>
-            </NavLink>
-            <NavLink to="/news" className={navLinkClass}>
-              <span>{t('news')}</span>
-            </NavLink>
             <NavLink to="/gallery" className={navLinkClass}>
               <span>{t('gallery')}</span>
             </NavLink>
@@ -292,8 +243,23 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Right: Log in + Donate CTA Pill + Settings + Mobile Toggle */}
+          {/* Right: Search + Log in + Settings + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchModalOpen(true);
+                setUserDropdownOpen(false);
+                setSettingsDropdownOpen(false);
+                setActiveNavDropdown(null);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 rounded-xl border border-outline bg-surface/65 text-primary hover:bg-sand-tint transition-colors font-label text-xs font-semibold"
+              aria-label={t('search')}
+              title={t('search')}
+            >
+              <Search className="w-4 h-4 text-primary shrink-0" />
+              <span className="hidden md:inline">{t('search')}</span>
+            </button>
             {isAuthenticated ? (
               <div className="relative user-dropdown-container">
                 <button
@@ -379,15 +345,6 @@ export default function Navbar() {
                 </Link>
               </div>
             )}
-
-            {/* Crisp Donate CTA Pill (Raycast-style right action button) */}
-            <Link
-              to="/donations"
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 rounded-xl bg-primary text-on-primary hover:bg-maroon transition-all duration-200 font-label text-xs font-bold whitespace-nowrap shadow-sm"
-            >
-              <HeartHandshake className="w-3.5 h-3.5 text-sand" aria-hidden="true" />
-              <span>{t('donateNow')}</span>
-            </Link>
 
             {/* Settings Button */}
             <div className="relative settings-dropdown-container">
@@ -538,11 +495,7 @@ export default function Navbar() {
 
             {[
               { to: '/education', label: t('education'), icon: GraduationCap },
-              { to: '/business', label: t('business'), icon: Briefcase },
-              { to: '/events', label: t('events'), icon: Calendar },
-              { to: '/news', label: t('news'), icon: Newspaper },
               { to: '/gallery', label: t('gallery'), icon: Images },
-              { to: '/donations', label: t('donations'), icon: HeartHandshake },
               { to: '/contact', label: t('contact'), icon: Mail },
             ].map((item) => {
               const Icon = item.icon;

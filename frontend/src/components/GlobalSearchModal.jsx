@@ -7,6 +7,7 @@ import { getMemberAvatar } from '../utils/avatar';
 
 export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }) {
   const [searchTerm, setSearchTerm] = useState(initialQuery || '');
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
@@ -55,38 +56,72 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
     navigate(link);
   };
 
+  const searchPills = [
+    { id: 'all', label: isGujarati ? 'બધું' : 'All', icon: Search },
+    { id: 'members', label: isGujarati ? 'સભ્યો' : 'Members', icon: Users },
+    { id: 'families', label: isGujarati ? 'પરિવારો' : 'Families', icon: Home },
+    { id: 'businesses', label: isGujarati ? 'વેપાર' : 'Business', icon: Briefcase },
+    { id: 'events', label: isGujarati ? 'કાર્યક્રમો' : 'Events', icon: Calendar },
+  ];
+
+  const showSection = (key) => selectedCategory === 'all' || selectedCategory === key;
+
   const hasResults = results && (
-    results.members.length > 0 ||
-    results.families.length > 0 ||
-    results.businesses.length > 0 ||
-    results.events.length > 0 ||
-    results.news.length > 0 ||
-    results.achievements.length > 0
+    (showSection('members') && results.members.length > 0) ||
+    (showSection('families') && results.families.length > 0) ||
+    (showSection('businesses') && results.businesses.length > 0) ||
+    (showSection('events') && results.events.length > 0) ||
+    (selectedCategory === 'all' && results.news.length > 0) ||
+    (selectedCategory === 'all' && results.achievements.length > 0)
   );
 
   return (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-primary/45 backdrop-blur-md flex items-start justify-center p-4 sm:p-6 md:p-20">
-          <div className="relative w-full max-w-2xl liquid-glass rounded border border-primary/50 overflow-hidden animate-modal-in">
-            {/* Search Input Bar */}
-              <div className="flex items-center px-gutter-md py-gutter-sm border-b border-outline bg-sand-tint/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-primary/45 backdrop-blur-md flex items-start justify-center p-4 sm:p-6 md:p-16">
+          <div className="relative w-full max-w-2xl liquid-glass rounded-2xl border border-primary/40 overflow-hidden animate-modal-in">
+            {/* Category Pills + Search Input Bar */}
+            <div className="p-gutter-md border-b border-outline bg-sand-tint/75 backdrop-blur-sm space-y-3">
+              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Search Category">
+                {searchPills.map((pill) => {
+                  const Icon = pill.icon;
+                  const isSelected = selectedCategory === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(pill.id)}
+                      className={`min-h-[36px] px-3 rounded-full font-label text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+                        isSelected
+                          ? 'bg-primary text-on-primary shadow-sm'
+                          : 'bg-surface/90 text-on-surface border border-outline hover:border-primary'
+                      }`}
+                    >
+                      <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-sand' : 'text-secondary'}`} aria-hidden="true" />
+                      <span>{pill.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center bg-surface rounded-xl border border-outline px-3">
                 <Search className="w-5 h-5 text-secondary shrink-0" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder={isGujarati ? "સભ્ય, પરિવાર, વ્યવસાય, ગામ કે સમાચાર શોધો..." : "Search members, families, business, events..."}
-                  className="w-full min-h-[48px] px-3 bg-transparent border-none text-on-surface text-body-md placeholder-on-surface-muted focus:outline-none focus:ring-0"
+                  placeholder={isGujarati ? "સભ્ય, પરિવાર, ગામ, વ્યવસાય કે સમાચાર શોધો..." : "Search members, families, village, business, events..."}
+                  className="w-full min-h-[46px] px-3 bg-transparent border-none text-on-surface text-body-md placeholder-on-surface-muted focus:outline-none focus:ring-0"
                 />
                 {loading && <Loader2 className="w-5 h-5 text-secondary animate-spin shrink-0 mr-2" />}
                 <button
                   onClick={onClose}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-on-surface-muted hover:text-primary hover:bg-surface transition-colors"
+                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-on-surface-muted hover:text-primary hover:bg-sand-tint transition-colors"
                   aria-label="Close Search"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
+            </div>
 
               {/* Results Area */}
               <div className="max-h-[60vh] overflow-y-auto p-4 space-y-4">
@@ -109,7 +144,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
                 )}
 
                 {/* Members */}
-                {results?.members?.length > 0 && (
+                {showSection('members') && results?.members?.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">
                       <Users className="w-3.5 h-3.5 text-gold-600" />
@@ -137,7 +172,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
                 )}
 
                 {/* Families */}
-                {results?.families?.length > 0 && (
+                {showSection('families') && results?.families?.length > 0 && (
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">
                       <Home className="w-3.5 h-3.5 text-gold-600" />
@@ -162,7 +197,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
                 )}
 
                 {/* Businesses */}
-                {results?.businesses?.length > 0 && (
+                {showSection('businesses') && results?.businesses?.length > 0 && (
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">
                       <Briefcase className="w-3.5 h-3.5 text-gold-600" />
@@ -187,7 +222,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
                 )}
 
                 {/* Events */}
-                {results?.events?.length > 0 && (
+                {showSection('events') && results?.events?.length > 0 && (
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">
                       <Calendar className="w-3.5 h-3.5 text-gold-600" />
@@ -212,7 +247,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
                 )}
 
                 {/* News */}
-                {results?.news?.length > 0 && (
+                {selectedCategory === 'all' && results?.news?.length > 0 && (
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2 text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">
                       <Newspaper className="w-3.5 h-3.5 text-gold-600" />
@@ -240,7 +275,7 @@ export default function GlobalSearchModal({ isOpen, onClose, initialQuery = '' }
               {/* Modal Footer */}
               <div className="px-4 py-2.5 bg-slate-100 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                 <span>{isGujarati ? 'Esc દબાવીને બંધ કરો' : 'Press ESC to close'}</span>
-                <span>{isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત સર્ચ' : 'Zalavadi Sai Suthar Search Surat'}</span>
+                <span>{isGujarati ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત સર્ચ' : 'Zalavadi Sai Suthar Search Surat'}</span>
               </div>
             </div>
           </div>

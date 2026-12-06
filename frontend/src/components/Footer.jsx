@@ -18,7 +18,7 @@ export default function Footer() {
             <div>
               <h3 className="font-headline text-title-md text-on-primary leading-snug">
                 {isGujarati
-                  ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
+                  ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત'
                   : 'Zalavadi Sai Suthar Charitable Trust Surat'}
               </h3>
               <p className="font-label text-label-sm text-sand">
@@ -98,7 +98,7 @@ export default function Footer() {
           </h3>
           <p className="font-body text-body-md text-on-primary/90">
             {isGujarati
-              ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન, સુરત, ગુજરાત.'
+              ? 'ઝાલાવાડી સઈ સુથાર સમાજ ભવન, સુરત, ગુજરાત.'
               : 'Zalavadi Sai Suthar Samaj Bhavan, Surat, Gujarat, India.'}
           </p>
           <a
@@ -132,7 +132,7 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()}{' '}
             {isGujarati
-              ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત. સર્વ હક સુરક્ષિત.'
+              ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત. સર્વ હક સુરક્ષિત.'
               : 'Zalavadi Sai Suthar Charitable Trust Surat. All rights reserved.'}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-gutter-md">

@@ -898,7 +898,7 @@ export default function MemberDashboard() {
                       ॐ
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-gold-300">ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત</h4>
+                      <h4 className="text-xs font-bold text-gold-300">ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત</h4>
                       <p className="text-[10px] text-slate-400">સભ્ય ડિજિટલ ઓળખપત્ર</p>
                     </div>
                   </div>

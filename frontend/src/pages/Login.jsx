@@ -119,7 +119,7 @@ export default function Login() {
           {isGujarati ? 'સમાજ પોર્ટલ પ્રવેશ (Login)' : 'Sign In to Samaj Portal'}
         </h1>
         <p className="font-body text-body-md text-on-surface-muted">
-          {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત' : 'Zalavadi Sai Suthar Charitable Trust Surat'}
+          {isGujarati ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત' : 'Zalavadi Sai Suthar Charitable Trust Surat'}
         </p>
       </div>
 

@@ -72,14 +72,14 @@ export default function Contact() {
         <div className="lg:col-span-5 space-y-gutter-lg">
           <div className="bg-primary text-on-primary rounded p-gutter-lg sm:p-gutter-xl space-y-5 border border-outline">
             <h3 className="font-headline text-title-lg text-on-primary">
-              {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર સમાજ ભવન સુરત' : 'Zalavadi Sai Suthar Samaj Bhavan Surat'}
+              {isGujarati ? 'ઝાલાવાડી સઈ સુથાર સમાજ ભવન સુરત' : 'Zalavadi Sai Suthar Samaj Bhavan Surat'}
             </h3>
 
             <div className="space-y-4 font-body text-body-md text-on-primary/90">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-sand shrink-0 mt-1" />
                 <span>
-                  ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ કાર્યાલય, સુરત, ગુજરાત, ભારત.
+                  ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ કાર્યાલય, સુરત, ગુજરાત, ભારત.
                 </span>
               </div>
 

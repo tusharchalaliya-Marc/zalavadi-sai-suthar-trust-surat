@@ -1,8 +1,8 @@
 export const translations = {
   gu: {
     // Brand & Trust
-    trustName: 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત',
-    siteSubtitle: 'ઝાલાવાડી સાઈ સુથાર જ્ઞાતિ પોર્ટલ',
+    trustName: 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત',
+    siteSubtitle: 'ઝાલાવાડી સઈ સુથાર જ્ઞાતિ પોર્ટલ',
 
     // Navigation
     home: 'મુખ્ય પૃષ્ઠ',

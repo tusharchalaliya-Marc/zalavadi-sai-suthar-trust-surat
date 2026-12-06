@@ -130,7 +130,7 @@ export default function Register() {
           {t('register')}
         </span>
         <h1 className="font-display text-headline-lg-mobile sm:text-headline-lg text-primary">
-          {isGujarati ? 'ઝાલાવાડી સાઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત - સભ્ય અને પરિવાર નોંધણી' : 'Zalavadi Sai Suthar Charitable Trust Surat - Member Registration'}
+          {isGujarati ? 'ઝાલાવાડી સઈ સુથાર ચેરીટેબલ ટ્રસ્ટ સુરત - સભ્ય અને પરિવાર નોંધણી' : 'Zalavadi Sai Suthar Charitable Trust Surat - Member Registration'}
         </h1>
         <p className="font-body text-body-md text-on-surface-muted max-w-xl mx-auto">
           {isGujarati
