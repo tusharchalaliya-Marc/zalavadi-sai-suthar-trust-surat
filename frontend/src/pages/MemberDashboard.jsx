@@ -25,6 +25,8 @@ import {
   Trash2,
   X,
   Sparkles,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -60,10 +62,50 @@ export default function MemberDashboard() {
   });
 
   const [passwordForm, setPasswordForm] = useState({
-    currentPassword: '',
     newPassword: '',
     confirmPassword: '',
   });
+  const [showNewPassword, setShowNewPassword] = useState(false);
+
+  const getPasswordStrength = (pwd) => {
+    if (!pwd) return { score: 0, label: '', color: 'bg-outline-subtle', textColor: 'text-on-surface-muted' };
+    let score = 0;
+    if (pwd.length >= 6) score += 1;
+    if (pwd.length >= 8 && /[a-z]/.test(pwd) && /[A-Z]/.test(pwd)) score += 1;
+    if (/\d/.test(pwd)) score += 1;
+    if (/[!@#$%^&*(),.?":{}|<>_\-]/.test(pwd)) score += 1;
+
+    if (score <= 1) {
+      return {
+        score: 1,
+        label: isGujarati ? 'નબળો (Weak)' : 'Weak',
+        color: 'bg-error',
+        textColor: 'text-error',
+      };
+    }
+    if (score === 2) {
+      return {
+        score: 2,
+        label: isGujarati ? 'મધ્યમ (Fair)' : 'Fair',
+        color: 'bg-warning',
+        textColor: 'text-warning',
+      };
+    }
+    if (score === 3) {
+      return {
+        score: 3,
+        label: isGujarati ? 'સારો (Good)' : 'Good',
+        color: 'bg-primary',
+        textColor: 'text-primary',
+      };
+    }
+    return {
+      score: 4,
+      label: isGujarati ? 'ખૂબ મજબૂત (Strong)' : 'Strong',
+      color: 'bg-success',
+      textColor: 'text-success',
+    };
+  };
 
   // Family State
   const [family, setFamily] = useState(null);
@@ -193,6 +235,10 @@ export default function MemberDashboard() {
 
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
+    if (passwordForm.newPassword.length < 6) {
+      error(isGujarati ? 'નવો પાસવર્ડ ઓછામાં ઓછો ૬ અક્ષરનો હોવો જોઈએ' : 'Password must be at least 6 characters');
+      return;
+    }
     if (passwordForm.newPassword !== passwordForm.confirmPassword) {
       error(isGujarati ? 'નવો પાસવર્ડ અને કન્ફર્મ પાસવર્ડ સરખા નથી' : 'Passwords do not match');
       return;
@@ -200,12 +246,11 @@ export default function MemberDashboard() {
 
     try {
       const res = await api.put('/auth/change-password', {
-        currentPassword: passwordForm.currentPassword,
         newPassword: passwordForm.newPassword,
       });
       if (res.success) {
         success(res.message);
-        setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+        setPasswordForm({ newPassword: '', confirmPassword: '' });
       }
     } catch (err) {
       error(err.message || 'Password change failed');
@@ -1016,54 +1061,111 @@ export default function MemberDashboard() {
           )}
 
           {/* TAB 5: CHANGE PASSWORD */}
-          {activeTab === 'password' && (
-            <form onSubmit={handlePasswordSubmit} className="space-y-4 text-xs max-w-md">
-              <div className="border-b pb-3">
-                <h3 className="text-lg font-bold text-navy-950">પાસવર્ડ બદલો</h3>
-                <p className="text-slate-500">તમારા ખાતાની સુરક્ષા માટે મજબૂત પાસવર્ડ રાખો.</p>
-              </div>
+          {activeTab === 'password' && (() => {
+            const strength = getPasswordStrength(passwordForm.newPassword);
+            const hasMinLen = passwordForm.newPassword.length >= 6;
+            const hasUpperLower = /[a-z]/.test(passwordForm.newPassword) && /[A-Z]/.test(passwordForm.newPassword);
+            const hasNumber = /\d/.test(passwordForm.newPassword);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>_\-]/.test(passwordForm.newPassword);
 
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">હાલનો પાસવર્ડ *</label>
-                <input
-                  type="password"
-                  required
-                  value={passwordForm.currentPassword}
-                  onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
-                />
-              </div>
+            return (
+              <form onSubmit={handlePasswordSubmit} className="space-y-4 text-xs max-w-md">
+                <div className="border-b border-outline-subtle pb-3">
+                  <h3 className="font-headline text-lg font-bold text-primary">
+                    {isGujarati ? 'પાસવર્ડ બદલો / સેટ કરો' : 'Set / Change Password'}
+                  </h3>
+                  <p className="text-on-surface-muted mt-0.5">
+                    {isGujarati
+                      ? 'હાલના પાસવર્ડ વગર સીધો નવો પાસવર્ડ સેટ કરો — જે ઈમેલ/મોબાઈલ લૉગિનમાં પણ ચાલશે.'
+                      : 'Set a new password directly without needing your old password — works for standard login too.'}
+                  </p>
+                </div>
 
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">નવો પાસવર્ડ (ઓછામાં ઓછા ૬ અક્ષર) *</label>
-                <input
-                  type="password"
-                  required
-                  value={passwordForm.newPassword}
-                  onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
-                />
-              </div>
+                <div>
+                  <label className="block font-semibold text-primary mb-1.5">
+                    {isGujarati ? 'નવો પાસવર્ડ (ઓછામાં ઓછા ૬ અક્ષર) *' : 'New Password (min 6 characters) *'}
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showNewPassword ? 'text' : 'password'}
+                      required
+                      minLength={6}
+                      value={passwordForm.newPassword}
+                      onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+                      placeholder="••••••••"
+                      className="w-full px-3.5 pr-10 min-h-[44px] text-sm rounded-xl border border-outline bg-background focus:outline-none focus:border-primary"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPassword(!showNewPassword)}
+                      className="absolute right-3 top-3 text-on-surface-muted hover:text-primary"
+                      aria-label="Toggle password visibility"
+                    >
+                      {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
 
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">નવો પાસવર્ડ કન્ફર્મ કરો *</label>
-                <input
-                  type="password"
-                  required
-                  value={passwordForm.confirmPassword}
-                  onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200"
-                />
-              </div>
+                  {/* Password Strength Meter */}
+                  {passwordForm.newPassword && (
+                    <div className="mt-2.5 space-y-2 p-3 rounded-xl bg-surface-container border border-outline-subtle">
+                      <div className="flex items-center justify-between text-[11px] font-bold">
+                        <span className="text-on-surface-muted">
+                          {isGujarati ? 'પાસવર્ડ મજબૂતી:' : 'Password Strength:'}
+                        </span>
+                        <span className={strength.textColor}>{strength.label}</span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {[1, 2, 3, 4].map((level) => (
+                          <div
+                            key={level}
+                            className={`h-1.5 rounded-full transition-colors ${
+                              strength.score >= level ? strength.color : 'bg-outline-subtle'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-2 gap-1 text-[11px] pt-1">
+                        <span className={hasMinLen ? 'text-success font-semibold' : 'text-on-surface-muted'}>
+                          {hasMinLen ? '✓' : '•'} {isGujarati ? '૬+ અક્ષરો' : '6+ characters'}
+                        </span>
+                        <span className={hasUpperLower ? 'text-success font-semibold' : 'text-on-surface-muted'}>
+                          {hasUpperLower ? '✓' : '•'} {isGujarati ? 'A-Z અને a-z' : 'Upper & lowercase'}
+                        </span>
+                        <span className={hasNumber ? 'text-success font-semibold' : 'text-on-surface-muted'}>
+                          {hasNumber ? '✓' : '•'} {isGujarati ? 'નંબર (0-9)' : 'Number (0-9)'}
+                        </span>
+                        <span className={hasSpecial ? 'text-success font-semibold' : 'text-on-surface-muted'}>
+                          {hasSpecial ? '✓' : '•'} {isGujarati ? 'ખાસ ચિહ્ન (@#$)' : 'Symbol (@#$)'}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
 
-              <button
-                type="submit"
-                className="px-6 py-2.5 rounded-xl bg-navy-950 text-gold-400 font-bold hover:bg-navy-900 transition"
-              >
-                પાસવર્ડ અપડેટ કરો
-              </button>
-            </form>
-          )}
+                <div>
+                  <label className="block font-semibold text-primary mb-1.5">
+                    {isGujarati ? 'નવો પાસવર્ડ કન્ફર્મ કરો *' : 'Confirm New Password *'}
+                  </label>
+                  <input
+                    type={showNewPassword ? 'text' : 'password'}
+                    required
+                    minLength={6}
+                    value={passwordForm.confirmPassword}
+                    onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
+                    placeholder="••••••••"
+                    className="w-full px-3.5 min-h-[44px] text-sm rounded-xl border border-outline bg-background focus:outline-none focus:border-primary"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="px-6 min-h-[46px] rounded-xl bg-primary text-on-primary font-bold text-sm hover:bg-maroon transition"
+                >
+                  {isGujarati ? 'પાસવર્ડ અપડેટ કરો' : 'Update Password'}
+                </button>
+              </form>
+            );
+          })()}
         </div>
       </div>
 

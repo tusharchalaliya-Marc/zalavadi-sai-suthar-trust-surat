@@ -449,42 +449,33 @@ exports.getMe = async (req, res) => {
   }
 };
 
-// @desc    Update password
+// @desc    Update password directly for authenticated user (no current password needed)
 // @route   PUT /api/auth/change-password
 // @access  Private
 exports.changePassword = async (req, res) => {
   try {
-    const { currentPassword, newPassword } = req.body;
+    const { newPassword } = req.body;
 
-    if (!currentPassword || !newPassword) {
+    if (!newPassword) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide current and new passwords',
+        message: 'કૃપા કરી નવો પાસવર્ડ દાખલ કરો (Please provide a new password)',
       });
     }
 
     if (newPassword.length < 6) {
       return res.status(400).json({
         success: false,
-        message: 'New password must be at least 6 characters long',
-      });
-    }
-
-    const user = await User.findById(req.user._id);
-    const isMatch = await User.comparePassword(currentPassword, user.password);
-    if (!isMatch) {
-      return res.status(400).json({
-        success: false,
-        message: 'Current password does not match',
+        message: 'નવો પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો હોવો જોઈએ (New password must be at least 6 characters long)',
       });
     }
 
     const hashedPassword = await User.hashPassword(newPassword);
-    await User.findByIdAndUpdate(user._id, { password: hashedPassword });
+    await User.findByIdAndUpdate(req.user._id, { password: hashedPassword });
 
     return res.status(200).json({
       success: true,
-      message: 'Password changed successfully',
+      message: 'પાસવર્ડ સફળતાપૂર્વક અપડેટ થઈ ગયો છે! હવે તમે નવા પાસવર્ડથી લૉગિન કરી શકો છો (Password updated successfully)',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
