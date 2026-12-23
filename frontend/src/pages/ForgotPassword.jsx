@@ -62,19 +62,19 @@ export default function ForgotPassword() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-navy-950 text-gold-400 font-bold text-sm hover:bg-navy-900 transition shadow-md"
+              className="w-full py-3 rounded-xl bg-navy-950 text-gold-400 font-bold text-sm hover:bg-navy-900 transition shadow-sm"
             >
-              પાસવર્ડ રીસેટ લિંક મોકલો
+              {isGujarati ? 'રીસેટ લિંક મોકલો' : 'Send Reset Link'}
             </button>
-
-            <div className="text-center pt-2">
-              <Link to="/login" className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-navy-950">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>લૉગિન પર પાછા ફરો</span>
-              </Link>
-            </div>
           </form>
         )}
+
+        <div className="text-center border-t pt-3">
+          <Link to="/login" className="inline-flex items-center gap-1 text-xs font-bold text-navy-800 hover:underline">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{isGujarati ? 'લૉગિન પેજ પર પાછા જાઓ' : 'Back to Login'}</span>
+          </Link>
+        </div>
       </div>
     </div>
   );
