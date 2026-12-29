@@ -179,8 +179,9 @@ const findUserByIdentifier = async (identifier) => {
   if (user) return user;
 
   // 2. Lookup by Member Code (e.g. SMJ-2026-0001)
+  const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const memberByCode = await Member.findOne({
-    memberCode: { $regex: new RegExp(`^${term}$`, 'i') }
+    memberCode: { $regex: new RegExp(`^${escapedTerm}$`, 'i') }
   });
   if (memberByCode && memberByCode.userId) {
     user = await User.findById(memberByCode.userId);
@@ -239,7 +240,7 @@ exports.login = async (req, res) => {
       });
     }
 
-    const isMatch = await User.comparePassword(password, user.password);
+    const isMatch = user.password ? await User.comparePassword(password, user.password) : false;
     if (!isMatch) {
       return res.status(401).json({
         success: false,
@@ -304,7 +305,7 @@ exports.memberLogin = async (req, res) => {
       });
     }
 
-    const isMatch = await User.comparePassword(password, user.password);
+    const isMatch = user.password ? await User.comparePassword(password, user.password) : false;
     if (!isMatch) {
       return res.status(401).json({
         success: false,
@@ -376,7 +377,7 @@ exports.adminLogin = async (req, res) => {
       });
     }
 
-    const isMatch = await User.comparePassword(password, user.password);
+    const isMatch = user.password ? await User.comparePassword(password, user.password) : false;
     if (!isMatch) {
       return res.status(401).json({
         success: false,
