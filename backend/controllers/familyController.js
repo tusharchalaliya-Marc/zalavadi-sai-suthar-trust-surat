@@ -1,6 +1,7 @@
 const Family = require('../models/Family');
 const Member = require('../models/Member');
 const { generateUniqueMemberCode, generateUniqueFamilyCode } = require('../utils/codeGenerator');
+const { deleteFamilyCascade } = require('../utils/cascadeDelete');
 
 // @desc    Get all families with search & village filter
 // @route   GET /api/families
@@ -147,11 +148,11 @@ exports.deleteFamily = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Family not found' });
     }
 
-    await Family.findByIdAndDelete(req.params.id);
+    await deleteFamilyCascade(family);
 
     return res.status(200).json({
       success: true,
-      message: 'Family deleted successfully',
+      message: 'Family and linked members deleted successfully',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

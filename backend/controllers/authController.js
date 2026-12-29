@@ -3,6 +3,7 @@ const Member = require('../models/Member');
 const Family = require('../models/Family');
 const { generateToken } = require('../middleware/auth');
 const { generateUniqueMemberCode, generateUniqueFamilyCode } = require('../utils/codeGenerator');
+const { deleteMemberCascade } = require('../utils/cascadeDelete');
 
 // @desc    Register a new user (with option to submit member registration)
 // @route   POST /api/auth/register
@@ -572,18 +573,21 @@ exports.deleteUser = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Cannot delete super admin' });
     }
 
-    await User.findByIdAndDelete(req.params.id);
-
-    // Also delete linked Member profile if any
+    let linkedMember = null;
     if (user.memberId) {
-      await Member.findByIdAndDelete(user.memberId);
+      linkedMember = await Member.findById(user.memberId);
     } else if (user.email) {
-      await Member.findOneAndDelete({ email: user.email.toLowerCase().trim() });
+      linkedMember = await Member.findOne({ email: user.email.toLowerCase().trim() });
     }
+
+    if (linkedMember) {
+      await deleteMemberCascade(linkedMember);
+    }
+    await User.findByIdAndDelete(req.params.id);
 
     return res.status(200).json({
       success: true,
-      message: 'User and linked member profile deleted successfully',
+      message: 'User, member profile, and family (if head) deleted successfully',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

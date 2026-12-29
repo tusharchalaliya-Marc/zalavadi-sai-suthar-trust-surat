@@ -1,6 +1,7 @@
 const Member = require('../models/Member');
 const User = require('../models/User');
 const { generateUniqueMemberCode } = require('../utils/codeGenerator');
+const { deleteMemberCascade } = require('../utils/cascadeDelete');
 
 // Helper to mask sensitive information for public visitors
 const applyPrivacyFilter = (member, requestingUser) => {
@@ -257,18 +258,11 @@ exports.deleteMember = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Member not found' });
     }
 
-    await Member.findByIdAndDelete(req.params.id);
-
-    // Also delete linked User account so the email can re-register cleanly
-    if (member.userId) {
-      await User.findByIdAndDelete(member.userId);
-    } else if (member.email) {
-      await User.findOneAndDelete({ email: member.email.toLowerCase().trim(), role: 'member' });
-    }
+    await deleteMemberCascade(member);
 
     return res.status(200).json({
       success: true,
-      message: 'Member and linked login account deleted successfully',
+      message: 'Member, linked family (if head), and login account deleted successfully',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
