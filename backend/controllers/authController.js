@@ -37,8 +37,10 @@ exports.register = async (req, res) => {
       });
     }
 
+    const cleanEmail = email.toLowerCase().trim();
+
     // Check if user already exists
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
+    const existingUser = await User.findOne({ email: cleanEmail });
     if (existingUser) {
       return res.status(400).json({
         success: false,
@@ -61,7 +63,7 @@ exports.register = async (req, res) => {
 
     // Create user with 'member' role and 'pending' status
     const newUser = await User.create({
-      email: email.toLowerCase(),
+      email: cleanEmail,
       password: hashedPassword,
       role: 'member',
       status: 'pending', // Requires admin approval
@@ -89,7 +91,7 @@ exports.register = async (req, res) => {
       currentCity: currentCity || nativeVillage,
       address: effectivePersonalAddress,
       phone,
-      email: email.toLowerCase(),
+      email: cleanEmail,
       education: education || '',
       profession: profession || '',
       mosalAtak: mosalAtak || '',
@@ -562,9 +564,16 @@ exports.deleteUser = async (req, res) => {
 
     await User.findByIdAndDelete(req.params.id);
 
+    // Also delete linked Member profile if any
+    if (user.memberId) {
+      await Member.findByIdAndDelete(user.memberId);
+    } else if (user.email) {
+      await Member.findOneAndDelete({ email: user.email.toLowerCase().trim() });
+    }
+
     return res.status(200).json({
       success: true,
-      message: 'User deleted successfully',
+      message: 'User and linked member profile deleted successfully',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

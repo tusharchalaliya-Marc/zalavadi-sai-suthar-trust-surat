@@ -259,9 +259,16 @@ exports.deleteMember = async (req, res) => {
 
     await Member.findByIdAndDelete(req.params.id);
 
+    // Also delete linked User account so the email can re-register cleanly
+    if (member.userId) {
+      await User.findByIdAndDelete(member.userId);
+    } else if (member.email) {
+      await User.findOneAndDelete({ email: member.email.toLowerCase().trim(), role: 'member' });
+    }
+
     return res.status(200).json({
       success: true,
-      message: 'Member deleted successfully',
+      message: 'Member and linked login account deleted successfully',
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
