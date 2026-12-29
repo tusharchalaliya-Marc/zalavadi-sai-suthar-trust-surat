@@ -2,11 +2,14 @@ const User = require('../models/User');
 const Member = require('../models/Member');
 const Family = require('../models/Family');
 const { generateToken } = require('../middleware/auth');
+const { generateUniqueMemberCode, generateUniqueFamilyCode } = require('../utils/codeGenerator');
 
 // @desc    Register a new user (with option to submit member registration)
 // @route   POST /api/auth/register
 // @access  Public
 exports.register = async (req, res) => {
+  let createdUserId = null;
+  let createdMemberId = null;
   try {
     const {
       email,
@@ -68,10 +71,10 @@ exports.register = async (req, res) => {
       role: 'member',
       status: 'pending', // Requires admin approval
     });
+    createdUserId = newUser._id;
 
     // Generate unique member code
-    const memberCount = await Member.countDocuments();
-    const memberCode = `SMJ-${new Date().getFullYear()}-${String(memberCount + 1).padStart(4, '0')}`;
+    const memberCode = await generateUniqueMemberCode();
 
     const effectivePersonalAddress = address || familyAddress || '';
     const effectiveFamilyAddress = familyAddress || address || '';
@@ -107,8 +110,8 @@ exports.register = async (req, res) => {
     });
 
     // Create Family record in their name
-    const familyCount = await Family.countDocuments();
-    const familyCode = `FAM-${String(familyCount + 1).padStart(4, '0')}`;
+    createdMemberId = newMember._id;
+    const familyCode = await generateUniqueFamilyCode();
     const newFamily = await Family.create({
       familyCode,
       familyNameGujarati: `${fullNameGujarati} પરિવાર`,
@@ -163,6 +166,13 @@ exports.register = async (req, res) => {
       },
     });
   } catch (error) {
+    // Rollback partial User / Member if registration failed mid-way
+    if (createdMemberId) {
+      await Member.findByIdAndDelete(createdMemberId).catch(() => {});
+    }
+    if (createdUserId) {
+      await User.findByIdAndDelete(createdUserId).catch(() => {});
+    }
     console.error('Registration error:', error);
     return res.status(500).json({
       success: false,
@@ -608,8 +618,7 @@ exports.firebaseLogin = async (req, res) => {
       });
 
       // Also create linked Member profile
-      const memberCount = await Member.countDocuments();
-      const memberCode = `SMJ-${new Date().getFullYear()}-${String(memberCount + 1).padStart(4, '0')}`;
+      const memberCode = await generateUniqueMemberCode();
       
       const newMember = await Member.create({
         memberCode,
@@ -635,8 +644,7 @@ exports.firebaseLogin = async (req, res) => {
       });
 
       // Auto-create Family record for Google login user
-      const familyCount = await Family.countDocuments();
-      const familyCode = `FAM-${String(familyCount + 1).padStart(4, '0')}`;
+      const familyCode = await generateUniqueFamilyCode();
       const newFamily = await Family.create({
         familyCode,
         familyNameGujarati: `${displayName || 'જ્ઞાતિ સભ્ય'} પરિવાર`,

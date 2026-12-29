@@ -1,5 +1,6 @@
 const Family = require('../models/Family');
 const Member = require('../models/Member');
+const { generateUniqueMemberCode, generateUniqueFamilyCode } = require('../utils/codeGenerator');
 
 // @desc    Get all families with search & village filter
 // @route   GET /api/families
@@ -89,8 +90,7 @@ exports.getFamilyById = async (req, res) => {
 // @access  Private (Admin or Member)
 exports.createFamily = async (req, res) => {
   try {
-    const count = await Family.countDocuments();
-    const familyCode = `FAM-${String(count + 1).padStart(4, '0')}`;
+    const familyCode = await generateUniqueFamilyCode();
 
     const newFamily = await Family.create({
       ...req.body,
@@ -187,8 +187,7 @@ exports.getMyFamily = async (req, res) => {
 
     // If family doesn't exist yet, initialize it automatically for this member
     if (!family) {
-      const count = await Family.countDocuments();
-      const familyCode = `FAM-${String(count + 1).padStart(4, '0')}`;
+      const familyCode = await generateUniqueFamilyCode();
       family = await Family.create({
         familyCode,
         familyNameGujarati: `${member.fullNameGujarati || 'જ્ઞાતિજન'} પરિવાર`,
@@ -406,8 +405,7 @@ exports.addFamilyMember = async (req, res) => {
       });
     }
 
-    const memberCount = await Member.countDocuments();
-    const memberCode = `SMJ-${new Date().getFullYear()}-${String(memberCount + 1).padStart(4, '0')}`;
+    const memberCode = await generateUniqueMemberCode();
 
     let computedAge = age ? Number(age) : null;
     if (!computedAge && dob) {

@@ -1,5 +1,6 @@
 const Member = require('../models/Member');
 const User = require('../models/User');
+const { generateUniqueMemberCode } = require('../utils/codeGenerator');
 
 // Helper to mask sensitive information for public visitors
 const applyPrivacyFilter = (member, requestingUser) => {
@@ -151,8 +152,7 @@ exports.getMemberById = async (req, res) => {
 // @access  Admin or Authenticated User
 exports.createMember = async (req, res) => {
   try {
-    const memberCount = await Member.countDocuments();
-    const memberCode = `SMJ-${new Date().getFullYear()}-${String(memberCount + 1).padStart(4, '0')}`;
+    const memberCode = await generateUniqueMemberCode();
 
     const newMember = await Member.create({
       ...req.body,
