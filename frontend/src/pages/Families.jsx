@@ -21,12 +21,13 @@ export default function Families() {
   const [families, setFamilies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [village, setVillage] = useState('');
   const [selectedFamily, setSelectedFamily] = useState(null);
 
-  const fetchFamilies = () => {
+  const fetchFamilies = (searchQuery = appliedSearch) => {
     setLoading(true);
-    api.get('/families', { search, village })
+    api.get('/families', { search: searchQuery, village })
       .then(res => {
         if (res.success && res.families) {
           setFamilies(res.families);
@@ -37,12 +38,12 @@ export default function Families() {
   };
 
   useEffect(() => {
-    fetchFamilies();
-  }, [village]);
+    fetchFamilies(appliedSearch);
+  }, [village, appliedSearch]);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    fetchFamilies();
+    setAppliedSearch(search.trim());
   };
 
   return (

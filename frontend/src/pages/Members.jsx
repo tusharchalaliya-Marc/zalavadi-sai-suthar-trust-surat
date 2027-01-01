@@ -28,6 +28,7 @@ export default function Members() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [village, setVillage] = useState('');
   const [profession, setProfession] = useState('');
   const [bloodGroup, setBloodGroup] = useState('');
@@ -61,10 +62,10 @@ export default function Members() {
   }, []);
 
   // Fetch members
-  const fetchMembers = () => {
+  const fetchMembers = (searchQuery = appliedSearch) => {
     setLoading(true);
     api.get('/members', {
-      search,
+      search: searchQuery,
       village,
       profession,
       bloodGroup,
@@ -83,17 +84,19 @@ export default function Members() {
   };
 
   useEffect(() => {
-    fetchMembers();
-  }, [page, village, profession, bloodGroup]);
+    fetchMembers(appliedSearch);
+  }, [page, village, profession, bloodGroup, appliedSearch]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
+    const trimmed = search.trim();
     setPage(1);
-    fetchMembers();
+    setAppliedSearch(trimmed);
   };
 
   const handleReset = () => {
     setSearch('');
+    setAppliedSearch('');
     setVillage('');
     setProfession('');
     setBloodGroup('');
