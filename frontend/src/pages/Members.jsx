@@ -109,7 +109,7 @@ export default function Members() {
             {t('directory')}
           </span>
           <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary mt-2">
-            {isGujarati ? 'સભ્ય ડિરેક્ટરી (Member Directory)' : 'Member Directory'}
+            {isGujarati ? 'સભ્ય ડિરેક્ટરી' : 'Member Directory'}
           </h1>
           <p className="text-body-md text-on-surface-muted mt-1">
             {isGujarati
@@ -166,7 +166,7 @@ export default function Members() {
               onChange={(e) => { setVillage(e.target.value); setPage(1); }}
               className="w-full px-3 min-h-[44px] text-sm rounded border border-outline bg-background focus:outline-none focus:border-primary"
             >
-              <option value="">{isGujarati ? 'બધા ગામો (All Villages)' : 'All Villages'}</option>
+              <option value="">{isGujarati ? 'બધા ગામો' : 'All Villages'}</option>
               {filterLists.villages.map((v, i) => (
                 <option key={i} value={v}>{v}</option>
               ))}
@@ -180,7 +180,7 @@ export default function Members() {
               onChange={(e) => { setProfession(e.target.value); setPage(1); }}
               className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white"
             >
-              <option value="">{isGujarati ? 'બધા વ્યવસાયો (All Professions)' : 'All Professions'}</option>
+              <option value="">{isGujarati ? 'બધા વ્યવસાયો' : 'All Professions'}</option>
               {filterLists.professions.map((p, i) => (
                 <option key={i} value={p}>{p}</option>
               ))}
@@ -194,7 +194,7 @@ export default function Members() {
               onChange={(e) => { setBloodGroup(e.target.value); setPage(1); }}
               className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white"
             >
-              <option value="">{isGujarati ? 'બ્લડ ગ્રૂપ (Blood Group)' : 'Blood Group'}</option>
+              <option value="">{isGujarati ? 'બ્લડ ગ્રૂપ' : 'Blood Group'}</option>
               {filterLists.bloodGroups.map((b, i) => (
                 <option key={i} value={b}>{b}</option>
               ))}
@@ -234,77 +234,81 @@ export default function Members() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="bg-surface rounded-2xl border border-outline divide-y divide-outline-subtle overflow-hidden">
           {members.map(member => (
             <div
               key={member._id}
-              className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-card hover-lift flex flex-col justify-between space-y-4"
+              className="p-4 sm:px-6 sm:py-4 hover:bg-sand-tint/45 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
-              <div className="space-y-3">
-                {/* Header: Photo + Name + Badge */}
-                <div className="flex items-start gap-3.5">
-                  <img
-                    src={getMemberAvatar(member)}
-                    alt={member.fullNameGujarati}
-                    className="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shrink-0 shadow-sm"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-navy-50 text-navy-800 font-medium truncate max-w-[150px] inline-block" title={member.email}>
-                      {member.email}
-                    </span>
-                    <h3 className="font-bold text-sm text-navy-950 truncate mt-1" title={member.fullNameGujarati}>
-                      {member.fullNameGujarati}
-                    </h3>
-                    <p className="text-xs text-slate-500 truncate" title={member.fullNameEnglish}>
-                      {member.fullNameEnglish}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Details Breakdown */}
-                <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-gold-600 shrink-0" />
-                    <span className="font-medium">{member.nativeVillage}</span>
-                    <span className="text-slate-400">•</span>
-                    <span className="text-slate-500 truncate">{member.currentCity}</span>
-                  </div>
-
-                  {member.profession && (
-                    <div className="flex items-center gap-2 truncate">
-                      <Briefcase className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{member.profession}</span>
-                    </div>
-                  )}
-
-                  {member.education && (
-                    <div className="flex items-center gap-2 truncate">
-                      <GraduationCap className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{member.education}</span>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700">
-                      <Heart className="w-3 h-3 text-red-500 fill-red-500" />
-                      <span>{member.bloodGroup || 'Unknown'}</span>
-                    </span>
-
-                    <span className="text-[11px] text-slate-400">
-                      {member.gender || 'Male'}
-                    </span>
-                  </div>
+              {/* Left: Avatar + Name + Email */}
+              <div className="flex items-center gap-3.5 min-w-0 md:w-[32%]">
+                <img
+                  src={getMemberAvatar(member)}
+                  alt={member.fullNameGujarati}
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-outline shrink-0"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-headline font-bold text-base text-primary truncate" title={member.fullNameGujarati}>
+                    {member.fullNameGujarati}
+                  </h3>
+                  <p className="text-xs text-on-surface-muted truncate" title={member.fullNameEnglish}>
+                    {member.fullNameEnglish}
+                  </p>
+                  <span className="text-[11px] font-mono text-secondary truncate block mt-0.5" title={member.email}>
+                    {member.email}
+                  </span>
                 </div>
               </div>
 
-              {/* View Profile Action */}
-              <button
-                onClick={() => setSelectedMember(member)}
-                className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-navy-950 hover:text-gold-400 text-slate-700 font-bold text-xs transition flex items-center justify-center gap-1.5 border border-slate-200"
-              >
-                <Eye className="w-3.5 h-3.5" />
-                <span>{isGujarati ? 'સંપૂર્ણ પ્રોફાઇલ જુઓ' : 'View Full Profile'}</span>
-              </button>
+              {/* Middle: Village, City, Profession, Education, Blood Group & Gender */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-on-surface-muted flex-1">
+                <div className="inline-flex items-center gap-1.5 min-w-[140px]">
+                  <MapPin className="w-3.5 h-3.5 text-secondary shrink-0" />
+                  <span className="font-semibold text-on-surface">{member.nativeVillage}</span>
+                  {member.currentCity && (
+                    <>
+                      <span>•</span>
+                      <span className="truncate">{member.currentCity}</span>
+                    </>
+                  )}
+                </div>
+
+                {member.profession && (
+                  <div className="inline-flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
+                    <span>{member.profession}</span>
+                  </div>
+                )}
+
+                {member.education && (
+                  <div className="inline-flex items-center gap-1.5">
+                    <GraduationCap className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
+                    <span>{member.education}</span>
+                  </div>
+                )}
+
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-error-container text-error">
+                  <Heart className="w-3 h-3 fill-current" />
+                  <span>{member.bloodGroup || (isGujarati ? 'અજ્ઞાત' : 'Unknown')}</span>
+                </span>
+
+                <span className="text-[11px] px-2 py-0.5 rounded bg-surface-container text-primary font-medium border border-outline-subtle">
+                  {isGujarati
+                    ? (member.gender === 'Female' ? 'સ્ત્રી' : 'પુરુષ')
+                    : (member.gender || 'Male')}
+                </span>
+              </div>
+
+              {/* Right: View Profile Action */}
+              <div className="shrink-0">
+                <button
+                  onClick={() => setSelectedMember(member)}
+                  className="w-full md:w-auto min-h-[42px] px-4 rounded-xl bg-surface hover:bg-primary hover:text-on-primary text-primary font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-outline"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>{isGujarati ? 'સંપૂર્ણ પ્રોફાઇલ જુઓ' : 'View Full Profile'}</span>
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -376,22 +380,22 @@ export default function Members() {
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <p className="text-slate-400 font-medium">{t('profession')}</p>
-                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.profession || 'N/A'}</p>
+                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.profession || (isGujarati ? 'ઉપલબ્ધ નથી' : 'N/A')}</p>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <p className="text-slate-400 font-medium">{t('educationLevel')}</p>
-                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.education || 'N/A'}</p>
+                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.education || (isGujarati ? 'ઉપલબ્ધ નથી' : 'N/A')}</p>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <p className="text-slate-400 font-medium">{t('bloodGroup')}</p>
-                <p className="font-bold text-red-600 text-sm mt-0.5">{selectedMember.bloodGroup || 'N/A'}</p>
+                <p className="font-bold text-red-600 text-sm mt-0.5">{selectedMember.bloodGroup || (isGujarati ? 'અજ્ઞાત' : 'N/A')}</p>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                 <p className="text-slate-400 font-medium">{t('maritalStatusText')}</p>
-                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.maritalStatus || 'Married'}</p>
+                <p className="font-bold text-navy-950 text-sm mt-0.5">{selectedMember.maritalStatus || (isGujarati ? 'પરિણીત' : 'Married')}</p>
               </div>
             </div>
 
@@ -409,11 +413,11 @@ export default function Members() {
                 </p>
                 <p>
                   <strong className="text-slate-900">{t('email')}:</strong>{' '}
-                  <span>{selectedMember.email || 'Private'}</span>
+                  <span>{selectedMember.email || (isGujarati ? 'ખાનગી' : 'Private')}</span>
                 </p>
                 <p>
-                  <strong className="text-slate-900">સરનામું:</strong>{' '}
-                  <span>{selectedMember.address || `${selectedMember.currentCity}, Gujarat`}</span>
+                  <strong className="text-slate-900">{isGujarati ? 'સરનામું:' : 'Address:'}</strong>{' '}
+                  <span>{selectedMember.address || `${selectedMember.currentCity}, ${isGujarati ? 'ગુજરાત' : 'Gujarat'}`}</span>
                 </p>
               </div>
             </div>
